@@ -13,7 +13,7 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 ## Installed RC4 and development source
 
-RC4 can omit a long job from a short incident query because it forwards the start filter. Use the [RC4 workaround](docs/OPERATIONS.md#short-incident-windows). Compact text can also hide a late trigger. Check `logs` for context. Malformed optional metadata can block an overview. Try a targeted command or object lookup. These paths have corrections in development. Existing downloads retain their original behavior. A successful snapshot sample cannot establish continued camera availability.
+RC4 can omit a long job from a short incident query because it forwards the start filter. Use the [RC4 workaround](docs/OPERATIONS.md#short-incident-windows). Compact text can also hide a late trigger. Check `logs` for context. Malformed optional metadata can block an overview. Try a targeted command or object lookup. These paths have corrections in development. Existing downloads retain their original behavior. The [operational review](docs/OPERATIONAL_QUALIFICATION.md#incident-reconstruction) recovered four recorded outcomes in source. One undated interruption lacked a usable end time. Eight camera images decoded once. Continued availability and image freshness remain unverified.
 
 ## Client qualification
 

@@ -264,3 +264,18 @@ Instrumentation showed two object-list reads per fresh overview and first tool-c
 A sampled timestamped lead lost its trigger after truncation. The latest three Klipper log lines on four controllers had no interpreted time. A fixture also showed one malformed camera entry could break the entire overview. Both new tests failed initially. Compact excerpts now retain the matching region, time-bounded logs report untimed exclusions and discovery isolates damaged optional data. The scanner rules were not tuned to the review set. Keep all previously reported false positives and misses in scope for independent evaluation.
 
 The interim suite passed 217 tests. The expanded Windows run passed 219 with lint, formatting, dependency checks, two-printer demo, 18 unchanged signatures and both reference catalogs identical to RC4. A source recheck passed 101 comparable reads without repeating the eight image requests. The source and installed runtime each recovered on the next call after 50 injected faults across 1,000 loopback calls. No live actions. Next verify the published revision independently, including packaging, recovery and the [remaining release checks](KNOWN_ISSUES.md).
+
+## 26 · Independent operational qualification
+
+Checked the original read-only acceptance criteria against [5fa1e60](https://github.com/khisanthax/Klipper-MCP/commit/5fa1e60fbc77c330f7bf8fe20c70e70eabfe8ef6) from a fresh, unauthenticated public clone. This is a separate verification pass by the implementer. It provides no third-party field labels. Reviewed the time predicates, refresh and cache lock ordering, partial failure paths and simulation boundaries. Reconciled native launches, tools, configured routes, backups, per-profile results, incident matches and the release comparison against private records. See [all 18 interfaces](docs/OPERATIONAL_QUALIFICATION.md), including the installed workaround and the separation of real and simulated calls.
+
+A development-environment slowdown could have been mistaken for a code regression. Alternating the source and installed versions with the same interpreter produced first-diagnosis medians within two milliseconds after rounding. The final measurement retained a trigger in all 18 sampled timed previews. It did not demonstrate a general improvement in latency, payload size or causal accuracy. Use the smaller state tool for state-only questions. No further source regression emerged.
+
+| Environment | Passed | Skipped | Additional results |
+| --- | ---: | ---: | --- |
+| Windows public clone | 219 | 0 | Dependency, lint, format, demo, history scan, diagnostic report, wheel, source archive and isolated uvx passed |
+| [Windows CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334/job/150820565647) | 219 | 0 | All steps passed |
+| [Ubuntu CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334/job/150820565957) | 214 | 5 | Four display checks and Windows-only SSH skipped |
+| [macOS CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334/job/150820565953) | 218 | 1 | Windows-only SSH skipped |
+
+[All jobs](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334) passed with packaging, the two-fixture demo, the diagnostic report and 100 mixed loopback calls each. Test builds stayed local or in CI. The installed preview and its release assets were preserved. No public package publication. Desktop account tests, separate hardware consent, Windows distribution decisions and long-running field checks remain [open](docs/OPERATIONAL_QUALIFICATION.md#recovery-and-remaining-gates).

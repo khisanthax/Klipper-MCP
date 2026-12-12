@@ -2,7 +2,7 @@
 
 **[Download Windows x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/Klipper-MCP-1.0.0rc4-Windows-x64.exe)** · [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/klipper_fleet_mcp-1.0.0rc4-py3-none-any.whl) · [SHA-256 checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/SHA256SUMS.txt)
 
-[Windows setup and first printer](docs/QUICKSTART.md) · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility)
+[Windows setup and first printer](docs/QUICKSTART.md) · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility) · [Operational qualification](docs/OPERATIONAL_QUALIFICATION.md)
 
 [![Simulation and repository checks](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml)
 

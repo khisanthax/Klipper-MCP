@@ -31,7 +31,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Operational adoption
 
-Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. Keep RC4 and its verified profiles in place. Qualify a versioned build before proposing a switch to the corrected source.
+Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. Keep RC4 and its verified profiles in place. Qualify a versioned build before proposing a switch to the corrected source.
 
 ## Next approved qualification
 

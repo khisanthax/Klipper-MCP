@@ -6,6 +6,8 @@
 
 ## Operational evidence
 
+[All 18 interfaces and evidence by tool](docs/OPERATIONAL_QUALIFICATION.md#what-passed) · [Timing, requests and token estimates](docs/OPERATIONAL_QUALIFICATION.md#cost-and-consistency) · [Recovery and external gates](docs/OPERATIONAL_QUALIFICATION.md#recovery-and-remaining-gates)
+
 [Pass 24](REVIEW_REPORT.md#24--operational-adoption) exercised 15 tool interfaces through the installed server on real profiles, including eight image decodes, four configured host and archive routes and both MMU families. Three further interfaces used [isolated simulation](TEST_PLAN.md#operational-regression). Discovery alone counts separately. [Pass 25](REVIEW_REPORT.md#25--critical-review) corrects partial discovery and diagnostic windows in source. Installed RC4 needs the [time filter workaround](docs/OPERATIONS.md#short-incident-windows).
 
 ## AI client compatibility

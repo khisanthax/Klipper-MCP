@@ -35,6 +35,10 @@ Only `url` is essential. Profile names use letters, numbers, underscores and das
 4. Log sources include console, klippy, moonraker, journal, recorder and other filenames under logs. Since is inclusive and before exclusive in Unix seconds. Window controls bytes from the tail of a file. Filter expressions are case insensitive. Untimed lines are excluded when a time bound is present. Unzoned ISO dates are assumed UTC. Use the full file or journal when clock alignment matters. Current sensors cannot identify a past cause alone.
 5. Use history, trends and configuration history to compare good and failed jobs. Correlate service start times and software versions via discover overview, machine system_info, update status with refresh disabled and SSH Git history when available. Trends counts explicit error-line matches only. Logs can roll over and multiple lines can represent one incident.
 
+### Choose the smallest relevant read
+
+Use a single compact `fleet_status` for a fleet question. For one target supply its profile name. Check errors on each result. Use `filament` for a lane or spool question. Inspect a known command directly and use filtered `discover` for an unknown name. Add `locate` only when the file location matters. Use `configuration` with `compare_loaded` for active settings, `backups` for saved IDs and `history` for archive revisions. Prefer configured routes through `host_command` when a host read is necessary. See [measured costs](OPERATIONAL_QUALIFICATION.md#cost-and-consistency).
+
 ### Short incident windows
 
 Choose a job from `history` first. Native Moonraker filtering requires a start later than `since` and an end earlier than `before`. **On installed RC4**, `diagnose` and `trends` inherit those filters. For a long print, set `since` one second before the job started and `before` just after its recorded end. Narrow `logs` separately if needed. An interrupted job can lack an end time. Do not invent one.
