@@ -6,7 +6,7 @@
 
 ## AI client compatibility
 
-[Release candidate 1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · [Windows and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48985237700) · [Audit](REVIEW_REPORT.md#10--release-verification)
+[Release candidate 1.0.0-rc.2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48990670706) · [Audit](REVIEW_REPORT.md#14--release-qualification)
 
 [Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
 

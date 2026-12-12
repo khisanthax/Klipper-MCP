@@ -30,15 +30,38 @@ def install(dest):
     assert (dest / "server.py").is_file()
 
 
+GUI_CHECK = """
+import tkinter as tk
+from pathlib import Path
+from installer.clients import runtime,discover
+from installer.gui import Manager
+root=tk.Tk()
+root.withdraw()
+try:
+    run=runtime()
+    assert run.python.name=="python.exe"
+    assert run.profiles==Path.home()/".klipper-mcp"/"printers.json"
+    screen=Manager(root,discover(),run)
+    root.update_idletasks()
+    assert len(screen.tabs.tabs())==2
+    assert not any(flag.get() for flag in screen.selected.values())
+    editor=screen.editor
+    if not run.profiles.exists():
+        editor.fields["name"].set("fixture")
+        editor.fields["url"].set("http://demo.invalid")
+        editor.buttons["Save printer"].invoke()
+    assert editor.db.rows=={"fixture":{"url":"http://demo.invalid"}}
+    Path("gui-passed").touch()
+finally:
+    root.destroy()
+"""
+
+
 def check():
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         dest = home / "Isolated installation"
-        install(dest)
-        profile = home / "data" / "printers.json"
-        profile.parent.mkdir()
-        profile.write_bytes(b'{"fixture":{"url":"http://demo.invalid"}}')
-        install(dest)
+        profile = home / ".klipper-mcp" / "printers.json"
         env = {
             "USERPROFILE": tmp,
             "HOME": tmp,
@@ -48,17 +71,13 @@ def check():
             "SYSTEMROOT": os.environ["SYSTEMROOT"],
         }
         tool = dest / "python.exe"
-        subprocess.run(
-            [
-                tool,
-                "-B",
-                "-c",
-                "import tkinter as t; root=t.Tk();root.withdraw();from installer.gui import Manager;from installer.clients import runtime;Manager(root,[],runtime());root.update_idletasks();root.destroy()",
-            ],
-            cwd=home,
-            env=env,
-            check=True,
-        )
+        for _ in range(2):
+            install(dest)
+            subprocess.run(
+                [dest / "pythonw.exe", "-B", "-c", GUI_CHECK], cwd=home, env=env, check=True, timeout=45
+            )
+            (home / "gui-passed").unlink()
+        saved = profile.read_bytes()
         for op in ["register", "update", "remove"]:
             subprocess.run(
                 [
@@ -97,7 +116,7 @@ def check():
         subprocess.run(
             [uninstaller, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], check=True, timeout=90
         )
-        assert not tool.exists() and profile.read_bytes() == b'{"fixture":{"url":"http://demo.invalid"}}'
+        assert not tool.exists() and profile.read_bytes() == saved
         print(
             "Windows install, repeat, Tk, client lifecycle, 18 tools, 2 status results and uninstall passed."
         )

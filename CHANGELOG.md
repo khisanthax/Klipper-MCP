@@ -2,6 +2,8 @@
 
 ## 1.0.0-rc.2 · Compatibility preview · 2026-12-12
 
+[Release assets](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) · [Windows installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/Klipper-MCP-1.0.0rc2-Windows-x64.exe) · [Wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/klipper_fleet_mcp-1.0.0rc2-py3-none-any.whl) · [Checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
+
 Firmware discovery now reports gaps and recovers independent sources. Local clients coordinate conflicting configuration writes.
 
 Added the graphical profile editor, offline x64 setup builder, packaged server and manager commands, and native CLI evidence. Added a macOS CI runner.

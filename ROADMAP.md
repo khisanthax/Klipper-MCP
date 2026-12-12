@@ -9,19 +9,20 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 | Qualification and recovery | Completed for read operations and simulation | Repeated installation tests, live reads, partial recovery and backup verification. Hardware acceptance remains separate. |
 | [Public review preview](https://github.com/khisanthax/Klipper-MCP/milestone/1) | [Released v1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) | [#1](https://github.com/khisanthax/Klipper-MCP/issues/1) closed after privacy review, reproducible demonstration, CI, public links and versioned release. |
 | [Shared installer](https://github.com/khisanthax/Klipper-MCP/issues/9) | Clean setup and native removal audit complete for the documented subset | One runtime, a shared profile path, selectable clients, reversible settings and separate evidence for native discovery and invocation. |
-| [Compatibility and qualification](https://github.com/khisanthax/Klipper-MCP/milestone/2) | Next milestone | Extend [native client checks](https://github.com/khisanthax/Klipper-MCP/issues/10) and assess optional ChatGPT access separately. Resolve or explicitly document firmware, camera, test and platform gaps before stable release. |
+| [Compatibility and qualification](https://github.com/khisanthax/Klipper-MCP/milestone/2) | In progress | Extend [native client checks](https://github.com/khisanthax/Klipper-MCP/issues/10) and assess optional ChatGPT access separately. Resolve or explicitly document firmware, camera, test and platform gaps before stable release. |
 | [Future adapter investigations](https://github.com/khisanthax/Klipper-MCP/milestone/3) | Research backlog | Bambu Lab and resin compatibility notes only. No adapter implementation authorized. |
 
 ## Compatibility delivery
 
-Implemented the compatibility fixtures in [#2](https://github.com/khisanthax/Klipper-MCP/issues/2). The simulated variants exercise missing registries, help omissions, template inference and unrestricted dispatch. Continue with [Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11), [distribution and concurrency](https://github.com/khisanthax/Klipper-MCP/issues/12) and [migration](https://github.com/khisanthax/Klipper-MCP/issues/13). Review the remaining work in [known issues](KNOWN_ISSUES.md) and the [test plan](TEST_PLAN.md).
+[Release candidate 2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
 
-No stable release is scheduled. The preview demonstrates software behavior. Hardware acceptance, diagnostic accuracy and the remaining native client checks are open. See [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) for the client qualification checklist.
+| Completed issue | Qualification |
+| --- | --- |
+| [#2 Firmware variants](https://github.com/khisanthax/Klipper-MCP/issues/2) | Absent, partial and split-query results, runtime-only macros, source labels and unrestricted dispatch. |
+| [#11 Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11) | Downloaded setup, windowed editor, profile retention, registration, status and uninstall. |
+| [#12 Packaging and coordination](https://github.com/khisanthax/Klipper-MCP/issues/12) | Three-platform wheel and uvx checks, competing MCP processes and stale-write protection. |
+| [#13 Migration](https://github.com/khisanthax/Klipper-MCP/issues/13) | Verified the staged server against the private installation and rehearsed rollback. Original registration retained. |
 
-The first desktop editor and offline x64 build passed an isolated local rehearsal. Next verify packaged deployment parity, screenshots and three-platform workflows before releasing the next preview.
+## Next approved qualification
 
-[Beginner instructions](docs/QUICKSTART.md) include both tabs and a synthetic discovery result. The [three platform jobs](https://github.com/khisanthax/Klipper-MCP/actions/runs/48989159124) passed the wheel and uvx checks. Continue the release audit and verify the migration.
-
-### Migration and qualification
-
-[#2](https://github.com/khisanthax/Klipper-MCP/issues/2) closed after split-query, partial-registry and object-only checks. A copy of the existing deployment matched the installed candidate in [migration](docs/MIGRATION.md). Four native CLI hosts reached two fixtures. Next verify release assets and public downloads. Desktop qualification continues under [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). The [license decision](docs/LICENSING.md) stays with the owner.
+Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. Physical acceptance, camera reliability, benchmark coverage and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.

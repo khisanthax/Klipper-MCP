@@ -4,7 +4,7 @@ The Windows [first-run guide](QUICKSTART.md) covers the standalone installer. Th
 
 ## Try the release wheel
 
-Download the wheel from [GitHub Releases](https://github.com/khisanthax/Klipper-MCP/releases) and verify its checksum. In the download directory on Windows, Linux or macOS, use [uv tools](https://docs.astral.sh/uv/guides/tools/) to try the manager without changing any configuration.
+Download the [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/klipper_fleet_mcp-1.0.0rc2-py3-none-any.whl) and verify its [checksum](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/SHA256SUMS.txt). The [source archive](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/klipper_fleet_mcp-1.0.0rc2.tar.gz) is available separately. In the download directory on Windows, Linux or macOS, use [uv tools](https://docs.astral.sh/uv/guides/tools/) to try the manager without changing any configuration.
 
 ```sh
 uvx --isolated --from ./klipper_fleet_mcp-1.0.0rc2-py3-none-any.whl klipper-mcp-setup list

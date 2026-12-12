@@ -1,12 +1,14 @@
 # Klipper MCP
 
-**[Windows setup and first printer](docs/QUICKSTART.md)** · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility)
+**[Download Windows x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/Klipper-MCP-1.0.0rc2-Windows-x64.exe)** · [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/klipper_fleet_mcp-1.0.0rc2-py3-none-any.whl) · [SHA-256 checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)
+
+[Windows setup and first printer](docs/QUICKSTART.md) · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility)
 
 [![Simulation and repository checks](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml)
 
 Run one local MCP server for multiple Klipper printers. Your MCP client can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.
 
-**[Release candidate 1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
+**[Release candidate 1.0.0-rc.2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
 
 | Start here | Implementation | Review and release |
 | --- | --- | --- |

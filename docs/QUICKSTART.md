@@ -2,9 +2,9 @@
 
 ## 1. Install on Windows
 
-Open [Klipper MCP releases](https://github.com/khisanthax/Klipper-MCP/releases) and find the preview with **Windows x64** in its assets. Download the file ending in **Windows-x64.exe**. The ZIP named Source code is for development. The setup includes Python, the graphical interface and all required runtime packages. You do not need to install Git, Python, pip or a compiler.
+[Download Klipper MCP for Windows x64](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/Klipper-MCP-1.0.0rc2-Windows-x64.exe) from [release candidate 2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2). The ZIP named Source code is for development. The setup includes Python, the graphical interface and all required runtime packages. You do not need to install Git, Python, pip or a compiler.
 
-The preview is unsigned. Check that the download came from the project release. To check integrity, open PowerShell in Downloads and run `Get-FileHash .\Klipper-MCP-1.0.0rc2-Windows-x64.exe`. Compare the SHA-256 value with the release checksum file. If your computer blocks unsigned apps, follow your organization's policy.
+The preview is unsigned. Check that the download came from the project release. To check integrity, open PowerShell in Downloads and run `Get-FileHash .\Klipper-MCP-1.0.0rc2-Windows-x64.exe`. Compare the SHA-256 value with the [release checksum file](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/SHA256SUMS.txt). If your computer blocks unsigned apps, follow your organization's policy.
 
 Double-click setup, keep the default location and choose **Install**. Open **Klipper MCP** from the last screen or from the Start menu. It installs for your account. Existing users should [review migration](MIGRATION.md) before changing an existing registration.
 

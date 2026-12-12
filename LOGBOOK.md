@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T10:25-05:00 · Pass 14 · Verify the release from public downloads
+
+- **Objective and work.** Released [v1.0.0-rc.2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) from [1ea0764](https://github.com/khisanthax/Klipper-MCP/commit/1ea076425675dc376832d30185792cd36d797e13). Updated scripts/windows_check.py, README, illustrated guide, distribution instructions, test plan, roadmap, capability matrix, known issues, changelog and review. Closed [#11](https://github.com/khisanthax/Klipper-MCP/issues/11), [#12](https://github.com/khisanthax/Klipper-MCP/issues/12) and [#13](https://github.com/khisanthax/Klipper-MCP/issues/13).
+- **Findings and improvements.** The source scanner flagged generated setup.cfg. Verified the egg metadata separately. Raw-blob comparison failed on PowerShell line endings. Repeated against Git archive and checkout bytes. Replaced a console-only GUI check with windowed profile creation, repeat install and byte comparison after uninstall.
+- **Results.** [Hosted checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48990670706) passed 154 Windows, 153 macOS and 151 Ubuntu tests with one and three platform skips respectively on macOS and Ubuntu. Wheel and uvx status passed on all three. Four anonymous downloads, checksums and 77 source files matched. The downloaded installer repeated setup, launched both tabs, retained the test profile and returned both simulated jobs. No new hardware claims.
+- **Next step and blockers.** Test individual native desktop sessions for [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Stable release still needs hardware, camera and benchmark evidence. Distribution is unsigned. No PyPI upload or license decision. The private deployment remains unchanged.
+
 ## 2026-12-12T10:18-05:00 · Pass 13 · Packaged migration and client qualification
 
 - **Objective.** Review [a12f4db](https://github.com/khisanthax/Klipper-MCP/commit/a12f4db943a0550d80f2f671c3ef0195d911d49d) and [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Added migration modules, registration data binding, scripts/native.py, two-process and migration tests, licensing and packaging guides. Updated setup, architecture, review and project records. Closed [#2](https://github.com/khisanthax/Klipper-MCP/issues/2).
