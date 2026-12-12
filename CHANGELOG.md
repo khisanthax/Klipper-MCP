@@ -2,6 +2,8 @@
 
 ## 1.0.0-rc.1 · Public review preview · 2026-12-12
 
+[Source release](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · [Tested commit 1df083b](https://github.com/khisanthax/Klipper-MCP/commit/1df083b2af6fc458874c8068344b05527ca6997f)
+
 - Fixed removal when Klipper is the only Codex server. Tested removing the last entry across all nine target formats.
 - Preserved comments in managed JSON settings, reused the existing shared path on reopening and made the generic Moonraker JSON input portable across schema readers.
 - Added a shared graphical and headless installer for eight named client targets and generic JSON. Documented independent registration, backups, removal, native testing and optional ChatGPT transport research.

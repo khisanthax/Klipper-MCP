@@ -4,7 +4,7 @@
 
 Run one local MCP server for multiple Klipper printers. Your MCP client can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.
 
-**Public review preview · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
+**[Release candidate 1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
 
 | Start here | Implementation | Review and release |
 | --- | --- | --- |

@@ -6,6 +6,8 @@
 
 ## AI client compatibility
 
+[Release candidate 1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · [Windows and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48985237700) · [Audit](REVIEW_REPORT.md#10--release-verification)
+
 [Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
 
 **Verified** applies only to the step shown. **Theoretical** means the configuration or transport is plausible but a native end-to-end result is missing. **Unsupported** means this distribution offers no such connection. Each of the nine local settings recipes passed SDK discovery of 18 tools and an actual `fleet_status` call against two loopback fixtures. Those SDK tests launch the generated command, arguments and environment directly. They do not exercise proprietary client behavior. Native checks below used isolated Windows settings on 2026-12-12.

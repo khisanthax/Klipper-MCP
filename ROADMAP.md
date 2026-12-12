@@ -7,7 +7,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 | Discovery and implementation | Completed | Multi-profile transport, command discovery, configuration management, administration, simulation and Codex registration |
 | Critical review | Completed | Controller-aware evidence, command-path corrections, configuration verification, comparisons and trends |
 | Qualification and recovery | Completed for read operations and simulation | Repeated installation tests, live reads, partial recovery and backup verification. Hardware acceptance remains separate. |
-| [Public review preview](https://github.com/khisanthax/Klipper-MCP/milestone/1) | Source published, preview qualification underway | [#1](https://github.com/khisanthax/Klipper-MCP/issues/1) tracks privacy review, reproducible demonstration, CI, public links and versioned release. |
+| [Public review preview](https://github.com/khisanthax/Klipper-MCP/milestone/1) | [Released v1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) | [#1](https://github.com/khisanthax/Klipper-MCP/issues/1) closed after privacy review, reproducible demonstration, CI, public links and versioned release. |
 | [Shared installer](https://github.com/khisanthax/Klipper-MCP/issues/9) | Clean setup and native removal audit complete for the documented subset | One runtime, a shared profile path, selectable clients, reversible settings and separate evidence for native discovery and invocation. |
 | [Compatibility and qualification](https://github.com/khisanthax/Klipper-MCP/milestone/2) | Next milestone | Extend [native client checks](https://github.com/khisanthax/Klipper-MCP/issues/10) and assess optional ChatGPT access separately. Resolve or explicitly document firmware, camera, test and platform gaps before stable release. |
 | [Future adapter investigations](https://github.com/khisanthax/Klipper-MCP/milestone/3) | Research backlog | Bambu Lab and resin compatibility notes only. No adapter implementation authorized. |
@@ -16,4 +16,4 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 Extend the compatibility fixtures in [#2](https://github.com/khisanthax/Klipper-MCP/issues/2). Simulate a missing command registry and firmware-specific help omissions, check the catalog against loaded definitions, preserve unknown parameter labels and demonstrate that native dispatch remains available. Review the remaining work in [known issues](KNOWN_ISSUES.md) and the [test plan](TEST_PLAN.md).
 
-No stable release is scheduled. A preview can demonstrate software behavior while the hardware acceptance and diagnostic accuracy records remain open.
+No stable release is scheduled. The preview demonstrates software behavior. Hardware acceptance, diagnostic accuracy and the remaining native client checks are open. See [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) for the client qualification checklist.
