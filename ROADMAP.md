@@ -17,3 +17,5 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 Implemented the compatibility fixtures in [#2](https://github.com/khisanthax/Klipper-MCP/issues/2). The simulated variants exercise missing registries, help omissions, template inference and unrestricted dispatch. Continue with [Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11), [distribution and concurrency](https://github.com/khisanthax/Klipper-MCP/issues/12) and [migration](https://github.com/khisanthax/Klipper-MCP/issues/13). Review the remaining work in [known issues](KNOWN_ISSUES.md) and the [test plan](TEST_PLAN.md).
 
 No stable release is scheduled. The preview demonstrates software behavior. Hardware acceptance, diagnostic accuracy and the remaining native client checks are open. See [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) for the client qualification checklist.
+
+The first desktop editor and offline x64 build passed an isolated local rehearsal. Next verify packaged deployment parity, screenshots and three-platform workflows before releasing the next preview.

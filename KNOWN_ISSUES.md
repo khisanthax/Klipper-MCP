@@ -25,3 +25,5 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 - HTTP or WebSocket loss can leave an operation in an unknown state. Inspect live state before retrying.
 - Generic raw APIs and SSH can return sensitive data. Text masking is partial. Keep results in ignored storage.
 - No project software license has been approved. See [provenance](THIRD_PARTY.md).
+
+The x64 setup candidate is unsigned. Shell integration, native desktop AI hosts and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.

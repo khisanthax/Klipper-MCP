@@ -20,3 +20,5 @@ The implementation grew from 17 to 18 tools. The predecessor suite progressed th
 ## Compatibility preview
 
 Firmware discovery now reports gaps and recovers independent sources. Local clients coordinate conflicting configuration writes.
+
+Added the graphical profile editor, offline x64 setup builder, packaged server and manager commands, and native CLI evidence. Added a macOS CI runner.

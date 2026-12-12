@@ -451,5 +451,16 @@ async def host_command(printer: str, command: str, timeout: float = 30) -> dict[
     return await (await fleet.get(printer)).ssh(command, timeout)
 
 
-if __name__ == "__main__":
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profiles", type=Path, help="Shared printer profiles")
+    args = parser.parse_args()
+    if args.profiles:
+        fleet.path = args.profiles.expanduser().resolve()
     mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

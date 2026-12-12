@@ -6,6 +6,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from fleet.transport import LOCAL
+
 from .settings import NAME, Conflict, apply, decode, managed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,13 +44,11 @@ def saved_profile(clients):
 
 
 def runtime(profiles=None, clients=()):
-    path = (
-        profiles
-        or os.getenv("KLIPPER_PROFILES")
-        or saved_profile(clients)
-        or ROOT / "local" / "printers.json"
-    )
-    return Runtime(Path(path).expanduser().resolve())
+    path = profiles or os.getenv("KLIPPER_PROFILES") or saved_profile(clients) or LOCAL / "printers.json"
+    exe = Path(sys.executable)
+    if exe.name.lower() == "pythonw.exe":
+        exe = exe.with_name("python.exe")
+    return Runtime(Path(path).expanduser().resolve(), python=exe.absolute())
 
 
 @dataclass(frozen=True)

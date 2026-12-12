@@ -1,0 +1,5 @@
+include docs/klipper.json docs/moonraker.json THIRD_PARTY.md
+prune local
+prune .venv
+prune tests
+global-exclude *.pyc

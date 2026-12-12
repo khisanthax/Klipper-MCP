@@ -6,6 +6,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from .clients import configure, custom
+from .editor import Editor
 
 
 class Manager:
@@ -17,10 +18,23 @@ class Manager:
         self.selected = {}
         self.states = {}
         self.locations = {}
-        root.title("Klipper MCP  •  Client setup")
+        root.title("Klipper MCP")
         root.columnconfigure(0, weight=1)
-        box = ttk.Frame(root, padding=(24, 18))
-        box.grid(sticky="nsew")
+        root.rowconfigure(1, weight=1)
+        head = ttk.Frame(root, padding=(18, 12))
+        head.grid(sticky="ew")
+        head.columnconfigure(1, weight=1)
+        self.profiles = tk.StringVar(value=str(run.profiles))
+        ttk.Label(head, text="Shared profiles").grid(row=0, column=0)
+        ttk.Entry(head, textvariable=self.profiles, width=54).grid(row=0, column=1, sticky="ew", padx=8)
+        ttk.Button(head, text="Browse…", command=self.browse).grid(row=0, column=2)
+        self.tabs = ttk.Notebook(root)
+        self.tabs.grid(row=1, column=0, sticky="nsew", padx=10, pady=(0, 10))
+        self.editor = Editor(self.tabs, self.profiles, self.refresh)
+        ttk.Button(head, text="Reload", command=self.editor.reload).grid(row=0, column=3, padx=6)
+        self.tabs.add(self.editor, text="   Printers   ")
+        box = ttk.Frame(self.tabs, padding=(18, 14))
+        self.tabs.add(box, text="   AI clients   ")
         box.columnconfigure(3, weight=1)
         ttk.Label(box, text="Connect your AI clients", font=("TkDefaultFont", 18, "bold")).grid(
             row=0, column=0, columnspan=5, sticky="w"
@@ -28,12 +42,6 @@ class Manager:
         ttk.Label(
             box, text="One Klipper MCP installation   /   Select only the settings you want to change."
         ).grid(row=1, column=0, columnspan=5, sticky="w", pady=(2, 14))
-        self.profiles = tk.StringVar(value=str(run.profiles))
-        ttk.Label(box, text="Shared printer profiles").grid(row=2, column=0, sticky="w")
-        ttk.Entry(box, textvariable=self.profiles, width=54).grid(
-            row=2, column=1, columnspan=3, sticky="ew", padx=6
-        )
-        ttk.Button(box, text="Browse…", command=self.browse).grid(row=2, column=4)
         ttk.Separator(box).grid(row=3, column=0, columnspan=5, sticky="ew", pady=12)
         for i, text in enumerate(("Client", "Detection", "Klipper MCP", "Settings file")):
             ttk.Label(box, text=text, font=("TkDefaultFont", 9, "bold")).grid(
@@ -84,6 +92,7 @@ class Manager:
         )
         if path:
             self.profiles.set(path)
+            self.editor.reload()
 
     def choose(self, key):
         path = filedialog.asksaveasfilename(

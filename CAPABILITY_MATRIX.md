@@ -16,9 +16,9 @@
 | --- | --- | --- |
 | Codex CLI 0.177.3 app-server | Discovered 18 tools and invoked `fleet_status`. Expected standby and printing states returned. | Other versions and app surfaces need checks. |
 | Claude Desktop | Settings lifecycle only, via fixtures | Theoretical native discovery and calls. No native desktop session tested. |
-| Claude Code 2.1.346 | Connected. Observed a native `tools/list` request. | Tool invocation theoretical. Workspace trust required for the test. |
-| Gemini CLI 0.73.0 | `mcp list` reported connected in a trusted test folder. | Native list contents and invocation unverified. |
-| GitHub Copilot CLI 1.0.125 | `mcp get` reported the enabled local user registration. | Discovery and calls theoretical. |
+| Claude Code 2.1.346 | Native status discovery and invocation against both fixtures. | Test provider, isolated home and status permission only. |
+| Gemini CLI 0.73.0 | Native discovery and status invocation on both fixtures. | Explicit trust for fixture server. Later removal needs a clean CLI check. |
+| GitHub Copilot CLI 1.0.125 | Offline provider mode exposed and invoked the status tool on both fixtures. | No GitHub-hosted model or desktop qualification. |
 | GitHub Copilot in VS Code | Editor detected. Settings tested with JSONC fixtures. | Copilot, extension policy and invocation unverified. |
 | Cursor | Editor detected. Settings tested with fixtures. | Native discovery and calls theoretical. |
 | Windsurf | Legacy settings tested with fixtures. | Theoretical. Confirm file location for the installed release. |
@@ -26,6 +26,8 @@
 | ChatGPT direct local stdio | None | Unsupported by this installer. No ChatGPT desktop-file registration. |
 | ChatGPT via Secure MCP Tunnel | [Transport research only](docs/CLIENTS.md#chatgpt-is-optional) | Theoretical, optional. No credentials, connection or tunnel created. |
 | HTTP-only clients without a bridge | None | Unsupported. This server exposes stdio. |
+
+Pass 12 used actual Windows CLI processes with temporary user settings at the paths in the client guide. The Claude, Gemini and Copilot test providers returned a synthetic request for the advertised tool and received both fixture results. Codex used direct app-server calls. This tests the client protocol rather than cloud inference.
 
 After the single-entry TOML fix, Codex, Claude Code, Gemini CLI and Copilot CLI each reported the registration absent after removal in an isolated home. A credential-free installation also verified that removing Cursor and Windsurf left the other registrations intact.
 

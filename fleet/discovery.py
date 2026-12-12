@@ -12,6 +12,8 @@ def now():
 
 def references(file):
     path = ROOT / "docs" / file
+    if not path.is_file():
+        path = ROOT / "fleet" / "catalogs" / file
     return json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
 
 

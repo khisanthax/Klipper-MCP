@@ -4,6 +4,7 @@ Heuristics flag candidate files without printing any matching lines. Review find
 """
 
 import argparse
+import io
 import posixpath
 import re
 import subprocess
@@ -59,13 +60,27 @@ def check(history=False):
         revs += git("rev-list", "--all").decode().splitlines()
     failures = set()
     seen = set()
-    for rev in revs:
-        files = dict(entries(rev))
+    snapshots = [(rev, dict(entries(rev))) for rev in revs]
+    ids = {oid for _, tree in snapshots for oid in tree.values()}
+    stream = io.BytesIO(
+        subprocess.check_output(
+            ["git", "cat-file", "--batch"], input="".join(oid + "\n" for oid in ids).encode()
+        )
+    )
+    blobs = {}
+    for _ in ids:
+        oid, kind, size = stream.readline().split()
+        if kind != b"blob":
+            raise SystemExit("Unexpected Git object type")
+        blobs[oid.decode()] = stream.read(int(size))
+        if stream.read(1) != b"\n":
+            raise SystemExit("Incomplete Git object")
+    for rev, files in snapshots:
         for name, oid in files.items():
             if (name, oid) in seen:
                 continue
             seen.add((name, oid))
-            data = git("cat-file", "blob", oid)
+            data = blobs[oid]
             for flag in inspect(name, data):
                 failures.add(f"{name} ({flag})")
             if rev is None and name.endswith(".md"):

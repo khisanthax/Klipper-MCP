@@ -15,7 +15,13 @@ from websockets.asyncio.client import connect
 from .locking import Failure, lease
 
 ROOT = Path(__file__).resolve().parent.parent
-LOCAL = ROOT / "local"
+# Installed runtimes keep user files independent of upgrades and package caches.
+DEFAULT_LOCAL = (
+    ROOT / "local"
+    if (ROOT / "install.py").is_file() and (ROOT / "AGENTS.md").is_file()
+    else Path.home() / ".klipper-mcp"
+)
+LOCAL = Path(os.environ.get("KLIPPER_DATA", DEFAULT_LOCAL)).expanduser()
 PROFILES = Path(os.environ.get("KLIPPER_PROFILES", LOCAL / "printers.json"))
 
 
@@ -51,7 +57,13 @@ class Printer:
         self.name, self.profile = name, profile
         self.url = profile["url"].rstrip("/")
         u = urlsplit(self.url)
-        if not u.hostname or u.scheme not in ("http", "https") or u.username or u.query or u.fragment:
+        if (
+            not u.hostname
+            or u.scheme not in ("http", "https")
+            or u.username is not None
+            or u.query
+            or u.fragment
+        ):
             raise ValueError("Use a Moonraker base URL without credentials or query")
         self.headers = {}
         for key, header, prefix in (
