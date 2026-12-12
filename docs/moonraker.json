@@ -1,0 +1,2769 @@
+{
+  "GET /api/currentuser": {
+    "evidence": "upstream code",
+    "group": "octoprint_compat",
+    "http": [
+      "GET /api/currentuser"
+    ],
+    "parameters": "inspect handler",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/job": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/job"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/login": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/login"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/printer": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/printer"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/printerprofiles": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/printerprofiles"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/server": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/server"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/settings": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/settings"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /api/version": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /api/version"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /machine/timelapse/lastframeinfo": {
+    "evidence": "optional timelapse interface",
+    "group": "timelapse",
+    "http": [
+      "GET /machine/timelapse/lastframeinfo"
+    ],
+    "parameters": "extension dependent",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /machine/timelapse/settings": {
+    "evidence": "optional timelapse interface",
+    "group": "timelapse",
+    "http": [
+      "GET /machine/timelapse/settings"
+    ],
+    "parameters": "extension dependent",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "GET /server/files/klippy.log": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/klippy.log"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "file_manager"
+  },
+  "GET /server/files/moonraker.log": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/moonraker.log"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "file_manager"
+  },
+  "GET /server/files/{root}/{filename}": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/{root}/{filename}"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "file_manager"
+  },
+  "GET /server/zeroconf/ssdp": {
+    "evidence": "upstream code",
+    "group": "zeroconf",
+    "http": [
+      "GET /server/zeroconf/ssdp"
+    ],
+    "parameters": "inspect handler",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /api/files/local": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /api/files/local"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "file_manager"
+  },
+  "POST /api/files/moonraker/(?P<relative_path>.+)": {
+    "evidence": "upstream code",
+    "group": "octoprint_compat",
+    "http": [
+      "POST /api/files/moonraker/(?P<relative_path>.+)"
+    ],
+    "parameters": "inspect handler",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /api/login": {
+    "evidence": "upstream code",
+    "group": "octoprint_compat",
+    "http": [
+      "POST /api/login"
+    ],
+    "parameters": "inspect handler",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /api/printer/command": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /api/printer/command"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /machine/timelapse/render": {
+    "evidence": "optional timelapse interface",
+    "group": "timelapse",
+    "http": [
+      "POST /machine/timelapse/render"
+    ],
+    "parameters": "extension dependent",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /machine/timelapse/saveframes": {
+    "evidence": "optional timelapse interface",
+    "group": "timelapse",
+    "http": [
+      "POST /machine/timelapse/saveframes"
+    ],
+    "parameters": "extension dependent",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /machine/timelapse/settings": {
+    "evidence": "optional timelapse interface",
+    "group": "timelapse",
+    "http": [
+      "POST /machine/timelapse/settings"
+    ],
+    "parameters": "extension dependent",
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "POST /server/files/upload": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/upload"
+    ],
+    "parameters": [
+      "checksum",
+      "path",
+      "print",
+      "root"
+    ],
+    "returns": [
+      "action",
+      "item",
+      "modified",
+      "path",
+      "permissions",
+      "print_queued ",
+      "print_started",
+      "root",
+      "size"
+    ],
+    "tool": "file_manager"
+  },
+  "access.delete_user": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "DELETE /access/user"
+    ],
+    "parameters": [
+      "username"
+    ],
+    "returns": [
+      "action",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.get_api_key": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "GET /access/api_key"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "access.get_user": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "GET /access/user"
+    ],
+    "parameters": [],
+    "returns": [
+      "created_on",
+      "source",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.info": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "GET /access/info"
+    ],
+    "parameters": [],
+    "returns": [
+      "available_sources",
+      "default_source",
+      "login_required",
+      "trusted"
+    ],
+    "tool": "moonraker"
+  },
+  "access.login": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/login"
+    ],
+    "parameters": [
+      "password",
+      "source",
+      "username"
+    ],
+    "returns": [
+      "action",
+      "refresh_token",
+      "source",
+      "token",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.logout": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/logout"
+    ],
+    "parameters": [],
+    "returns": [
+      "action",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.oneshot_token": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "GET /access/oneshot_token"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "access.post_api_key": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/api_key"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "access.post_user": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/user"
+    ],
+    "parameters": [
+      "password",
+      "username"
+    ],
+    "returns": [
+      "action",
+      "refresh_token",
+      "source",
+      "token",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.refresh_jwt": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/refresh_jwt"
+    ],
+    "parameters": [
+      "refresh_token"
+    ],
+    "returns": [
+      "action",
+      "source",
+      "token",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.user.password": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "POST /access/user/password"
+    ],
+    "parameters": [
+      "new_password",
+      "password"
+    ],
+    "returns": [
+      "action",
+      "username"
+    ],
+    "tool": "moonraker"
+  },
+  "access.users.list": {
+    "evidence": "upstream docs",
+    "group": "authorization",
+    "http": [
+      "GET /access/users/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "created_on",
+      "source",
+      "username",
+      "users"
+    ],
+    "tool": "moonraker"
+  },
+  "connection.register_remote_method": {
+    "evidence": "upstream docs",
+    "group": "extensions",
+    "http": [],
+    "parameters": [
+      "method_name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "connection.send_event": {
+    "evidence": "upstream docs",
+    "group": "extensions",
+    "http": [],
+    "parameters": [
+      "data",
+      "event"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "debug.database.delete_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "DELETE /debug/database/item"
+    ],
+    "parameters": [
+      "key",
+      "namespace"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "debug.database.get_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "GET /debug/database/item"
+    ],
+    "parameters": [
+      "key",
+      "namespace"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "debug.database.list": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "GET /debug/database/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "backups",
+      "namespaces",
+      "tables"
+    ],
+    "tool": "moonraker"
+  },
+  "debug.database.post_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "POST /debug/database/item"
+    ],
+    "parameters": [
+      "namespace"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "debug.database.table": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "GET /debug/database/table"
+    ],
+    "parameters": [
+      "table"
+    ],
+    "returns": [
+      "rows",
+      "table_name"
+    ],
+    "tool": "moonraker"
+  },
+  "debug.notifiers.test": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /debug/notifiers/test"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": [
+      "cancelled",
+      "complete",
+      "current_layer",
+      "error",
+      "filament_used",
+      "filename",
+      "info",
+      "message",
+      "paused",
+      "print_duration",
+      "printing",
+      "standby",
+      "state",
+      "stats",
+      "status",
+      "total_duration",
+      "total_layer"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.device_power.devices": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/device_power/devices"
+    ],
+    "parameters": [],
+    "returns": [
+      "device",
+      "devices",
+      "error",
+      "gpio",
+      "homeassistant",
+      "homeseer",
+      "http",
+      "hue",
+      "init",
+      "klipper_device",
+      "locked_while_printing",
+      "loxonev1",
+      "mqtt",
+      "off",
+      "on",
+      "rf",
+      "shelly",
+      "smartthings",
+      "status",
+      "tasmota",
+      "tplink_smartplug",
+      "type",
+      "uhubctl"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.device_power.get_device": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/device_power/device"
+    ],
+    "parameters": [
+      "device"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.device_power.off": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/device_power/off"
+    ],
+    "parameters": [
+      "dev_one",
+      "dev_two"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.device_power.on": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/device_power/on"
+    ],
+    "parameters": [
+      "dev_one",
+      "dev_two"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.device_power.post_device": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/device_power/device"
+    ],
+    "parameters": [
+      "action",
+      "device",
+      "off",
+      "on",
+      "toggle"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.device_power.status": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/device_power/status"
+    ],
+    "parameters": [
+      "dev_one",
+      "dev_two"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.peripherals.canbus": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/peripherals/canbus"
+    ],
+    "parameters": [
+      "interface"
+    ],
+    "returns": [
+      "application",
+      "can_uuids",
+      "uuid"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.peripherals.serial": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/peripherals/serial"
+    ],
+    "parameters": [],
+    "returns": [
+      "device_name",
+      "device_path",
+      "device_type",
+      "driver_name",
+      "path_by_hardware",
+      "path_by_id",
+      "serial_devices",
+      "usb_location"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.peripherals.usb": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/peripherals/usb"
+    ],
+    "parameters": [],
+    "returns": [
+      "bus_num",
+      "class",
+      "description",
+      "device_num",
+      "manufacturer",
+      "product",
+      "product_id",
+      "protocol",
+      "subclass",
+      "usb_devices",
+      "usb_location",
+      "vendor_id"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.peripherals.video": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/peripherals/video"
+    ],
+    "parameters": [],
+    "returns": [
+      "alt_name",
+      "camera_name",
+      "capabilities",
+      "description",
+      "device_name",
+      "device_path",
+      "driver_name",
+      "flags",
+      "format",
+      "hardware_bus",
+      "libcamera_devices",
+      "libcamera_id",
+      "model",
+      "modes",
+      "path_by_hardware",
+      "path_by_id",
+      "resolutions",
+      "usb_location",
+      "v4l2_devices",
+      "version"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.proc_stats": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/proc_stats"
+    ],
+    "parameters": [],
+    "returns": [
+      "available",
+      "bandwidth",
+      "bits",
+      "cpu",
+      "cpuX",
+      "cpu_temp",
+      "cpu_usage",
+      "flags",
+      "mem_units",
+      "memory",
+      "moonraker_stats",
+      "network",
+      "rx_bytes",
+      "rx_drop",
+      "rx_errs",
+      "rx_packets",
+      "system_cpu_usage",
+      "system_memory",
+      "system_uptime",
+      "throttled_state",
+      "time",
+      "total",
+      "tx_bytes",
+      "tx_drop",
+      "tx_errs",
+      "tx_packets",
+      "used",
+      "websocket_connections"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.reboot": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/reboot"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.services.restart": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/services/restart"
+    ],
+    "parameters": [
+      "service"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.services.start": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/services/start"
+    ],
+    "parameters": [
+      "service"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.services.stop": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/services/stop"
+    ],
+    "parameters": [
+      "service"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.shutdown": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/shutdown"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.sudo.info": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/sudo/info"
+    ],
+    "parameters": [
+      "check_access"
+    ],
+    "returns": [
+      "linux_user",
+      "request_messages",
+      "sudo_access",
+      "sudo_requested"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.sudo.password": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "POST /machine/sudo/password"
+    ],
+    "parameters": [
+      "password"
+    ],
+    "returns": [
+      "is_restarting",
+      "sudo_responses"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.system_info": {
+    "evidence": "upstream docs",
+    "group": "machine",
+    "http": [
+      "GET /machine/system_info"
+    ],
+    "parameters": [],
+    "returns": [
+      "active_state",
+      "address",
+      "available_services",
+      "bitrate",
+      "bits",
+      "canbus",
+      "capacity",
+      "codename",
+      "container",
+      "cpu_count",
+      "cpu_desc",
+      "cpu_info",
+      "distribution",
+      "driver",
+      "family",
+      "hardware_desc",
+      "id",
+      "instance_ids",
+      "ip_addresses",
+      "is_link_local",
+      "klipper",
+      "like",
+      "mac_address",
+      "manufacturer",
+      "manufacturer_date",
+      "manufacturer_id",
+      "memory_units",
+      "model",
+      "moonraker",
+      "name",
+      "network",
+      "none",
+      "oem_id",
+      "product_name",
+      "product_revision",
+      "provider",
+      "python",
+      "release_info",
+      "sd_info",
+      "serial_number",
+      "service_state",
+      "sub_state",
+      "supervisord_cli",
+      "system_info",
+      "systemd_cli",
+      "systemd_dbus",
+      "total_bytes",
+      "total_memory",
+      "tx_queue_len",
+      "version",
+      "version_parts",
+      "version_string",
+      "virt_id",
+      "virt_type",
+      "virtualization",
+      "vm"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.td1.data": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /machine/td1/data"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.td1.reboot": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /machine/td1/reboot"
+    ],
+    "parameters": [
+      "serial"
+    ],
+    "returns": [
+      "status"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.update.client": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/client"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.full": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/full"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.klipper": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/klipper"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.moonraker": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/moonraker"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.recover": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/recover"
+    ],
+    "parameters": [
+      "hard",
+      "hard == false",
+      "hard == true",
+      "name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.refresh": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/refresh"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.rollback": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/rollback"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.status": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "GET /machine/update/status"
+    ],
+    "parameters": [
+      "refresh"
+    ],
+    "returns": [
+      "anomalies",
+      "author",
+      "beta",
+      "branch",
+      "busy",
+      "changelog_url",
+      "channel",
+      "channel_invalid",
+      "commits_behind",
+      "commits_behind_count",
+      "configured_type",
+      "corrupt",
+      "current_hash",
+      "date",
+      "debug_enabled",
+      "detached",
+      "detected_type",
+      "dev",
+      "full_version_string",
+      "git_messages",
+      "git_repo",
+      "github_limit_reset_time",
+      "github_rate_limit",
+      "github_requests_remaining",
+      "info_tags",
+      "is_dirty",
+      "is_valid",
+      "last_error",
+      "message",
+      "name",
+      "owner",
+      "package_count",
+      "package_list",
+      "pristine",
+      "python",
+      "recovery_url",
+      "remote_alias",
+      "remote_hash",
+      "remote_url",
+      "remote_version",
+      "repo_detected",
+      "repo_name",
+      "rollback_version",
+      "sha",
+      "stable",
+      "subject",
+      "system",
+      "tag",
+      "version",
+      "version_info",
+      "warnings",
+      "web",
+      "zip"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.update.system": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/system"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.update.upgrade": {
+    "evidence": "upstream docs",
+    "group": "update_manager",
+    "http": [
+      "POST /machine/update/upgrade"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.get_strip": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/wled/strip"
+    ],
+    "parameters": [
+      "strip"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.off": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/wled/off"
+    ],
+    "parameters": [
+      "desk",
+      "lights"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.on": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/wled/on"
+    ],
+    "parameters": [
+      "desk",
+      "lights"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.post_strip": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/wled/strip"
+    ],
+    "parameters": [
+      "action",
+      "brightness",
+      "control",
+      "intensity",
+      "off",
+      "on",
+      "preset",
+      "speed",
+      "strip",
+      "toggle"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.status": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/wled/status"
+    ],
+    "parameters": [
+      "desk",
+      "lights"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "machine.wled.strips": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /machine/wled/strips"
+    ],
+    "parameters": [],
+    "returns": [
+      "brightness",
+      "chain_count",
+      "error",
+      "intensity",
+      "preset",
+      "speed",
+      "status",
+      "strip",
+      "strips"
+    ],
+    "tool": "moonraker"
+  },
+  "machine.wled.toggle": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /machine/wled/toggle"
+    ],
+    "parameters": [
+      "desk",
+      "lights"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "notify_active_spool_set": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_agent_event": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_announcement_dismissed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_announcement_update": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_announcement_wake": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_button_event": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_cpu_throttled": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_filelist_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_gcode_response": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_history_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_job_queue_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_klippy_disconnected": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_klippy_ready": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_klippy_shutdown": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_proc_stat_update": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_sensor_update": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_service_state_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_spoolman_status_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_status_update": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_sudo_alert": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_update_refreshed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_update_response": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_user_created": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_user_deleted": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_user_logged_out": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "notify_webcams_changed": {
+    "evidence": "upstream docs",
+    "group": "jsonrpc_notifications",
+    "http": [],
+    "parameters": "broadcast",
+    "returns": "positional event data",
+    "tool": "moonraker (observe WebSocket)"
+  },
+  "printer.emergency_stop": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/emergency_stop"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.firmware_restart": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/firmware_restart"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.gcode.help": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "GET /printer/gcode/help"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.gcode.script": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/gcode/script"
+    ],
+    "parameters": [
+      "script"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.info": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "GET /printer/info"
+    ],
+    "parameters": [],
+    "returns": [
+      "configfile",
+      "cpu_info",
+      "error",
+      "group_id",
+      "hostname",
+      "klipper_path",
+      "log_file",
+      "process_id",
+      "python_path",
+      "ready",
+      "shutdown",
+      "software_version",
+      "startup",
+      "state",
+      "state_message",
+      "user_id"
+    ],
+    "tool": "moonraker"
+  },
+  "printer.objects.list": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "GET /printer/objects/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "objects"
+    ],
+    "tool": "moonraker"
+  },
+  "printer.objects.query": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "GET /printer/objects/query",
+      "POST /printer/objects/query"
+    ],
+    "parameters": [
+      "objects"
+    ],
+    "returns": [
+      "eventtime",
+      "status"
+    ],
+    "tool": "moonraker"
+  },
+  "printer.objects.subscribe": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [],
+    "parameters": [
+      "gcode_move",
+      "objects",
+      "toolhead"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.print.cancel": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/print/cancel"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.print.pause": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/print/pause"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.print.resume": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/print/resume"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.print.start": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/print/start"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.query_endstops.status": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "GET /printer/query_endstops/status"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "printer.restart": {
+    "evidence": "upstream docs",
+    "group": "printer",
+    "http": [
+      "POST /printer/restart"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.analysis.dump_config": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /server/analysis/dump_config"
+    ],
+    "parameters": [
+      "dest_config"
+    ],
+    "returns": [
+      "dest_config",
+      "dest_root",
+      "klipper_estimator_config"
+    ],
+    "tool": "moonraker"
+  },
+  "server.analysis.estimate": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /server/analysis/estimate"
+    ],
+    "parameters": [
+      "estimator_config",
+      "filename"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.analysis.process": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /server/analysis/process"
+    ],
+    "parameters": [
+      "estimator_config",
+      "filename",
+      "force"
+    ],
+    "returns": [
+      "bypassed",
+      "prev_processed",
+      "version"
+    ],
+    "tool": "moonraker"
+  },
+  "server.analysis.status": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /server/analysis/status"
+    ],
+    "parameters": [],
+    "returns": [
+      "estimator_config_exists",
+      "estimator_executable",
+      "estimator_ready",
+      "estimator_version",
+      "using_default_config"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.delete_feed": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "DELETE /server/announcements/feed"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": [
+      "action",
+      "feed"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.dismiss": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "POST /server/announcements/dismiss"
+    ],
+    "parameters": [
+      "entry_id",
+      "wake_time"
+    ],
+    "returns": [
+      "entry_id"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.feeds": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "GET /server/announcements/feeds"
+    ],
+    "parameters": [],
+    "returns": [
+      "feeds"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.list": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "GET /server/announcements/list"
+    ],
+    "parameters": [
+      "include_dismissed"
+    ],
+    "returns": [
+      "date",
+      "date_dismissed",
+      "description",
+      "dismiss_wake",
+      "dismissed",
+      "entries",
+      "entry_id",
+      "feed",
+      "feeds",
+      "high",
+      "internal",
+      "moonlight",
+      "normal",
+      "priority",
+      "source",
+      "title",
+      "url"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.post_feed": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "POST /server/announcements/feed"
+    ],
+    "parameters": [
+      "name"
+    ],
+    "returns": [
+      "action",
+      "added",
+      "feed",
+      "skipped"
+    ],
+    "tool": "moonraker"
+  },
+  "server.announcements.update": {
+    "evidence": "upstream docs",
+    "group": "announcements",
+    "http": [
+      "POST /server/announcements/update"
+    ],
+    "parameters": [],
+    "returns": [
+      "entries",
+      "modified"
+    ],
+    "tool": "moonraker"
+  },
+  "server.config": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "GET /server/config"
+    ],
+    "parameters": [],
+    "returns": [
+      "config",
+      "filename",
+      "files",
+      "orig",
+      "sections"
+    ],
+    "tool": "moonraker"
+  },
+  "server.connection.identify": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [],
+    "parameters": [
+      "access_token",
+      "agent",
+      "api_key",
+      "bot",
+      "client_name",
+      "desktop",
+      "display",
+      "mobile",
+      "other",
+      "type",
+      "url",
+      "version",
+      "web"
+    ],
+    "returns": [
+      "connection_id"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.compact": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "POST /server/database/compact"
+    ],
+    "parameters": [],
+    "returns": [
+      "new_size",
+      "previous_size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.delete_backup": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "DELETE /server/database/backup"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": [
+      "backup_path"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.delete_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "DELETE /server/database/item"
+    ],
+    "parameters": [
+      "key",
+      "namespace"
+    ],
+    "returns": [
+      "key",
+      "namespace",
+      "value"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.get_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "GET /server/database/item"
+    ],
+    "parameters": [
+      "key",
+      "namespace"
+    ],
+    "returns": [
+      "key",
+      "namespace",
+      "value"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.list": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "GET /server/database/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "backups",
+      "namespaces"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.post_backup": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "POST /server/database/backup"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": [
+      "backup_path"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.post_item": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "POST /server/database/item"
+    ],
+    "parameters": [
+      "key",
+      "namespace",
+      "value"
+    ],
+    "returns": [
+      "key",
+      "namespace",
+      "value"
+    ],
+    "tool": "moonraker"
+  },
+  "server.database.restore": {
+    "evidence": "upstream docs",
+    "group": "database",
+    "http": [
+      "POST /server/database/restore"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": [
+      "restored_namespaces",
+      "restored_tables"
+    ],
+    "tool": "moonraker"
+  },
+  "server.extensions.list": {
+    "evidence": "upstream docs",
+    "group": "extensions",
+    "http": [
+      "GET /server/extensions/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "agents",
+      "name",
+      "type",
+      "url",
+      "version"
+    ],
+    "tool": "moonraker"
+  },
+  "server.extensions.request": {
+    "evidence": "upstream docs",
+    "group": "extensions",
+    "http": [
+      "POST /server/extensions/request"
+    ],
+    "parameters": [
+      "agent",
+      "arguments",
+      "method"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.files.copy": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/copy"
+    ],
+    "parameters": [
+      "dest",
+      "source"
+    ],
+    "returns": [
+      "action",
+      "create_dir",
+      "create_file",
+      "item",
+      "modified",
+      "modify_file",
+      "path",
+      "permissions",
+      "root",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.delete_directory": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "DELETE /server/files/directory"
+    ],
+    "parameters": [
+      "force",
+      "path"
+    ],
+    "returns": [
+      "action",
+      "item",
+      "modified",
+      "path",
+      "permissions",
+      "root",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.delete_file": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "DELETE /server/files/{root}/{filename}"
+    ],
+    "parameters": [
+      "path"
+    ],
+    "returns": [
+      "action",
+      "item",
+      "modified",
+      "path",
+      "permissions",
+      "root",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.get_directory": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/directory"
+    ],
+    "parameters": [
+      "extended",
+      "path"
+    ],
+    "returns": [
+      "dirname",
+      "dirs",
+      "disk_usage",
+      "filename",
+      "files",
+      "free",
+      "modified",
+      "name",
+      "permissions",
+      "root_info",
+      "size",
+      "total",
+      "used"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.list": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/list"
+    ],
+    "parameters": [
+      "root"
+    ],
+    "returns": [
+      "modified",
+      "path",
+      "permissions",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.metadata": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/metadata"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": [
+      "chamber_temp",
+      "estimated_time",
+      "extruder_colors",
+      "field",
+      "filament_change_count",
+      "filament_colors",
+      "filament_name",
+      "filament_temps",
+      "filament_total",
+      "filament_type",
+      "filament_weight_total",
+      "filament_weights",
+      "file_processors",
+      "filename",
+      "first_layer_bed_temp",
+      "first_layer_extr_temp",
+      "first_layer_height",
+      "gcode_int_byte",
+      "gcode_start_byte",
+      "height",
+      "job_id",
+      "klipper_estimator",
+      "layer_height",
+      "message",
+      "mmu_print",
+      "modified",
+      "nozzle_diameter",
+      "object_height",
+      "parsing_errors",
+      "preprocess_cancellation",
+      "print_start_time",
+      "printer_model",
+      "printer_variant",
+      "printer_vendor",
+      "profile_version",
+      "referenced_tools",
+      "relative_path",
+      "size",
+      "slicer",
+      "slicer_version",
+      "thumbnails",
+      "uuid",
+      "width"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.metascan": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/metascan"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.files.move": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/move"
+    ],
+    "parameters": [
+      "dest",
+      "source"
+    ],
+    "returns": [
+      "action",
+      "item",
+      "modified",
+      "path",
+      "permissions",
+      "root",
+      "size",
+      "source_item"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.post_directory": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/directory"
+    ],
+    "parameters": [
+      "path"
+    ],
+    "returns": [
+      "action",
+      "item",
+      "modified",
+      "path",
+      "permissions",
+      "root",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.roots": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/roots"
+    ],
+    "parameters": [],
+    "returns": [
+      "name",
+      "path",
+      "permissions"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.thumbnails": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "GET /server/files/thumbnails"
+    ],
+    "parameters": [
+      "filename"
+    ],
+    "returns": [
+      "height",
+      "size",
+      "thumbnail_path",
+      "width"
+    ],
+    "tool": "moonraker"
+  },
+  "server.files.zip": {
+    "evidence": "upstream docs",
+    "group": "file_manager",
+    "http": [
+      "POST /server/files/zip"
+    ],
+    "parameters": [
+      "dest",
+      "items",
+      "store_only"
+    ],
+    "returns": [
+      "action",
+      "destination",
+      "modified",
+      "path",
+      "permissions",
+      "root",
+      "size"
+    ],
+    "tool": "moonraker"
+  },
+  "server.gcode_store": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "GET /server/gcode_store"
+    ],
+    "parameters": [
+      "count"
+    ],
+    "returns": [
+      "gcode_store",
+      "message",
+      "time",
+      "type"
+    ],
+    "tool": "moonraker"
+  },
+  "server.history.delete_job": {
+    "evidence": "upstream docs",
+    "group": "history",
+    "http": [
+      "DELETE /server/history/job"
+    ],
+    "parameters": [
+      "all",
+      "uid"
+    ],
+    "returns": [
+      "deleted_jobs"
+    ],
+    "tool": "moonraker"
+  },
+  "server.history.get_job": {
+    "evidence": "upstream docs",
+    "group": "history",
+    "http": [
+      "GET /server/history/job"
+    ],
+    "parameters": [
+      "uid"
+    ],
+    "returns": [
+      "job"
+    ],
+    "tool": "moonraker"
+  },
+  "server.history.list": {
+    "evidence": "upstream docs",
+    "group": "history",
+    "http": [
+      "GET /server/history/list"
+    ],
+    "parameters": [
+      "before",
+      "limit",
+      "order",
+      "since",
+      "start"
+    ],
+    "returns": [
+      "auxiliary_data",
+      "cancelled",
+      "completed",
+      "count",
+      "description",
+      "end_time",
+      "error",
+      "exists",
+      "filament_used",
+      "filename",
+      "in_progress",
+      "interrupted",
+      "job_id",
+      "jobs",
+      "klippy_disconnect",
+      "klippy_shutdown",
+      "metadata",
+      "name",
+      "print_duration",
+      "provider",
+      "start_time",
+      "status",
+      "total_duration",
+      "units",
+      "user",
+      "value"
+    ],
+    "tool": "moonraker"
+  },
+  "server.history.reset_totals": {
+    "evidence": "upstream docs",
+    "group": "history",
+    "http": [
+      "POST /server/history/reset_totals"
+    ],
+    "parameters": [],
+    "returns": [
+      "last_auxiliary_totals",
+      "last_totals"
+    ],
+    "tool": "moonraker"
+  },
+  "server.history.totals": {
+    "evidence": "upstream docs",
+    "group": "history",
+    "http": [
+      "GET /server/history/totals"
+    ],
+    "parameters": [],
+    "returns": [
+      "auxiliary_totals",
+      "field",
+      "job_totals",
+      "longest_job",
+      "longest_print",
+      "maximum",
+      "provider",
+      "total",
+      "total_filament_used",
+      "total_jobs",
+      "total_print_time",
+      "total_time"
+    ],
+    "tool": "moonraker"
+  },
+  "server.info": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "GET /server/info"
+    ],
+    "parameters": [],
+    "returns": [
+      "api_version",
+      "api_version_string",
+      "components",
+      "disconnected",
+      "error",
+      "failed_components",
+      "klippy_connected",
+      "klippy_state",
+      "moonraker_version",
+      "ready",
+      "registered_directories",
+      "shutdown",
+      "startup",
+      "warnings",
+      "websocket_count"
+    ],
+    "tool": "moonraker"
+  },
+  "server.job_queue.delete_job": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "DELETE /server/job_queue/job"
+    ],
+    "parameters": [
+      "all",
+      "job_ids"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.job_queue.jump": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "POST /server/job_queue/jump"
+    ],
+    "parameters": [
+      "job_id"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.job_queue.pause": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "POST /server/job_queue/pause"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.job_queue.post_job": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "POST /server/job_queue/job"
+    ],
+    "parameters": [
+      "filenames",
+      "reset"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.job_queue.start": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "POST /server/job_queue/start"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.job_queue.status": {
+    "evidence": "upstream docs",
+    "group": "job_queue",
+    "http": [
+      "GET /server/job_queue/status"
+    ],
+    "parameters": [],
+    "returns": [
+      "filename",
+      "job_id",
+      "queue_state",
+      "queued_jobs",
+      "time_added",
+      "time_in_queue"
+    ],
+    "tool": "moonraker"
+  },
+  "server.logs.rollover": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "POST /server/logs/rollover"
+    ],
+    "parameters": [
+      "application"
+    ],
+    "returns": [
+      "failed",
+      "rolled_over"
+    ],
+    "tool": "moonraker"
+  },
+  "server.mqtt.publish": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /server/mqtt/publish"
+    ],
+    "parameters": [
+      "payload",
+      "qos",
+      "retain",
+      "timeout",
+      "topic"
+    ],
+    "returns": [
+      "topic"
+    ],
+    "tool": "moonraker"
+  },
+  "server.mqtt.subscribe": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "POST /server/mqtt/subscribe"
+    ],
+    "parameters": [
+      "qos",
+      "timeout",
+      "topic"
+    ],
+    "returns": [
+      "payload",
+      "topic"
+    ],
+    "tool": "moonraker"
+  },
+  "server.notifiers.list": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /server/notifiers/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "attach",
+      "body",
+      "cancelled",
+      "complete",
+      "error",
+      "events",
+      "name",
+      "notifiers",
+      "paused",
+      "resumed",
+      "standby",
+      "started",
+      "title",
+      "url"
+    ],
+    "tool": "moonraker"
+  },
+  "server.restart": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "POST /server/restart"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.sensors.info": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /server/sensors/info"
+    ],
+    "parameters": [
+      "extended",
+      "sensor"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.sensors.list": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /server/sensors/list"
+    ],
+    "parameters": [
+      "extended"
+    ],
+    "returns": [
+      "accumulate",
+      "average",
+      "basic",
+      "collect",
+      "delta",
+      "description",
+      "exclude_paused",
+      "field",
+      "friendly_name",
+      "history_fields",
+      "id",
+      "init_tracker",
+      "maximum",
+      "minimum",
+      "name",
+      "parameter",
+      "parameter_info",
+      "precision",
+      "provider",
+      "report_maximum",
+      "report_total",
+      "sensors",
+      "strategy",
+      "type",
+      "units",
+      "values"
+    ],
+    "tool": "moonraker"
+  },
+  "server.sensors.measurements": {
+    "evidence": "upstream docs",
+    "group": "devices",
+    "http": [
+      "GET /server/sensors/measurements"
+    ],
+    "parameters": [],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.spoolman.get_spool_id": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /server/spoolman/spool_id"
+    ],
+    "parameters": [],
+    "returns": [
+      "spool_id"
+    ],
+    "tool": "moonraker"
+  },
+  "server.spoolman.post_spool_id": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /server/spoolman/spool_id"
+    ],
+    "parameters": [
+      "spool_id"
+    ],
+    "returns": [
+      "spool_id"
+    ],
+    "tool": "moonraker"
+  },
+  "server.spoolman.proxy": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "POST /server/spoolman/proxy"
+    ],
+    "parameters": [
+      "body",
+      "path",
+      "query",
+      "request_method",
+      "use_v2_response"
+    ],
+    "returns": "native result",
+    "tool": "moonraker"
+  },
+  "server.spoolman.status": {
+    "evidence": "upstream docs",
+    "group": "integrations",
+    "http": [
+      "GET /server/spoolman/status"
+    ],
+    "parameters": [],
+    "returns": [
+      "filament_used",
+      "pending_reports",
+      "spool_id",
+      "spoolman_connected"
+    ],
+    "tool": "moonraker"
+  },
+  "server.temperature_store": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [
+      "GET /server/temperature_store"
+    ],
+    "parameters": [
+      "include_monitors"
+    ],
+    "returns": [
+      "powers",
+      "speeds",
+      "targets",
+      "temperatures"
+    ],
+    "tool": "moonraker"
+  },
+  "server.webcams.delete_item": {
+    "evidence": "upstream docs",
+    "group": "webcams",
+    "http": [
+      "DELETE /server/webcams/item"
+    ],
+    "parameters": [
+      "name",
+      "uid"
+    ],
+    "returns": [
+      "webcam"
+    ],
+    "tool": "moonraker"
+  },
+  "server.webcams.get_item": {
+    "evidence": "upstream docs",
+    "group": "webcams",
+    "http": [
+      "GET /server/webcams/item"
+    ],
+    "parameters": [
+      "name",
+      "uid"
+    ],
+    "returns": [
+      "webcam"
+    ],
+    "tool": "moonraker"
+  },
+  "server.webcams.list": {
+    "evidence": "upstream docs",
+    "group": "webcams",
+    "http": [
+      "GET /server/webcams/list"
+    ],
+    "parameters": [],
+    "returns": [
+      "aspect_ratio",
+      "config",
+      "database",
+      "enabled",
+      "extra_data",
+      "flip_horizontal",
+      "flip_vertical",
+      "icon",
+      "location",
+      "name",
+      "rotation",
+      "service",
+      "snapshot_url",
+      "source",
+      "stream_url",
+      "target_fps",
+      "target_fps_idle",
+      "uid",
+      "webcams"
+    ],
+    "tool": "moonraker"
+  },
+  "server.webcams.post_item": {
+    "evidence": "upstream docs",
+    "group": "webcams",
+    "http": [
+      "POST /server/webcams/item"
+    ],
+    "parameters": [
+      "name",
+      "snapshot_url",
+      "stream_url"
+    ],
+    "returns": [
+      "webcam"
+    ],
+    "tool": "moonraker"
+  },
+  "server.webcams.test": {
+    "evidence": "upstream docs",
+    "group": "webcams",
+    "http": [
+      "POST /server/webcams/test"
+    ],
+    "parameters": [
+      "name",
+      "uid"
+    ],
+    "returns": [
+      "name",
+      "snapshot_reachable",
+      "snapshot_url",
+      "stream_url"
+    ],
+    "tool": "moonraker"
+  },
+  "server.websocket.id": {
+    "evidence": "upstream docs",
+    "group": "server",
+    "http": [],
+    "parameters": [],
+    "returns": [
+      "websocket_id"
+    ],
+    "tool": "moonraker"
+  }
+}

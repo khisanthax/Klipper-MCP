@@ -1,0 +1,9 @@
+{
+  "bench": {
+    "url": "http://bench.example.invalid:7125"
+  },
+  "enclosed": {
+    "url": "http://shared.example.invalid:7128",
+    "ssh": "example-host"
+  }
+}

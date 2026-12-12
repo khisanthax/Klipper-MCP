@@ -1,0 +1,60 @@
+# Implementation and publication review
+
+This is a record of repeated technical self-review. Historical read evidence came from a separate deployment. Public CI and the loopback demo supply repeatable software evidence. An external human audit and physical write qualification have not been performed.
+
+## Original development passes
+
+### 1 · Implementation
+
+**Scope and baseline.** Compared existing utilities and multiple machine profiles with the command, telemetry, configuration, MMU and administration requirements. The previous utility covered four machines and specialized read workflows. No MCP test baseline existed.
+
+**Findings and fixes.** An additional active instance had two URLs. Historical filament records conflicted with live controllers. One firmware omitted the normal command registry. Used one profile per instance, merged help and loaded macros with registered names and separated feed evidence from inventory assignment. Built a standalone stdio server.
+
+**Result.** 34 automated tests passed. Codex discovered 17 tools and read five machines. Active include captures totaled 79 files. Diagnostic size, parameter discovery, races and interrupted command handling needed review.
+
+### 2 · Technical review
+
+**Scope and baseline.** Rechecked 34 passing tests against request encoding, controller variation, configuration updates, archive history, error isolation and response size.
+
+**Findings and fixes.** Multi-ID queue deletion needed comma separation. Parallel writes needed serialization and detection of competing edits. Optional globs could resemble missing files. Some reports were oversized and one camera proxy failed. Corrected request formatting, split optional and required includes, added local checks, reduced summaries, supported alternate camera sources and added loaded comparisons, verification and trends.
+
+**Result.** 68 tests passed and tool count reached 18. Field snapshots worked on five profiles using available sources. The original camera path remained unreliable. Installed command signatures and cross-environment startup needed qualification.
+
+### 3 · Installation and independent client qualification
+
+**Scope and baseline.** Revisited the upstream interfaces, the 68-test suite, a separate environment, client negotiation, optional SSH and installed-source discovery.
+
+**Findings and fixes.** The first subprocess qualification failed both SSH and history on four profiles. Windows OpenSSH exited 255 when the minimal client environment omitted PROGRAMDATA. Added a scoped subprocess fallback. Learned a second controller handler format, separated scalar hints from unknown expressions, verified structured return schemas and made timeout additions idempotent.
+
+**Result.** 76 tests passed. A new client exercised discovery and live reads. Partial restores and a journal failure still warranted more scrutiny. This client test was independent of the original server process.
+
+### 4 · Recovery audit
+
+**Scope and baseline.** Rechecked 76 tests, offline Klippy, file reads, partial backups and journal evidence.
+
+**Findings and fixes.** Disk inspection needed a fallback for a disconnected controller. Backup read the same file twice. A stricter service check then exposed insufficient journal access on one profile. Marked assumed entries, eliminated duplicate active-file reads and supported a fixed noninteractive journal read where existing permissions allowed it. No host permissions were changed.
+
+**Result.** 79 tests passed in two environments. The final predecessor read run passed 163 checks across five profiles, including the optional SSH and archive checks on four. All 79 captured file hashes matched. A status check from a new Codex process succeeded. Control tests remained simulated.
+
+## Historical performance evidence
+
+The [aggregate sample](docs/benchmark.json) records five status comparisons and three diagnostic comparisons. HTTP calls count workstation requests. Timing includes response parsing. Each workflow took one user-facing call. The baseline launched a new Python process while the MCP reused a running stdio session. The MCP startup took 1,586 ms separately. Each diagnostic also used one SSH request.
+
+| Workflow | Median ms | HTTP requests | Estimated compact tokens |
+| --- | ---: | ---: | ---: |
+| Earlier status utility, four profiles | 652 | 8 | 373 |
+| MCP status, five profiles | 392 | 5 | 507 |
+| Earlier tool-change report | 956 | 5 | 6,527 |
+| MCP tool-change report | 307 | 10 | 3,813 |
+
+The first MCP diagnosis used 13 HTTP calls before caches warmed. The broader status payload cost more tokens. Estimates use compact JSON and o200k_base without envelopes, schemas or prompts. All 23 comparable state pairs agreed. These comparisons measure state agreement and timing, not causal accuracy. There was no labeled field failure set. The historical utility and deployment are not public prerequisites.
+
+## Public preparation
+
+### 5 · Privacy and portability
+
+**Scope and baseline.** Inspected the three historical source revisions, operator documentation, generators, test data, dependency metadata and upstream references. The predecessor suite had 79 passing tests.
+
+**Findings and fixes.** Historical inventories could identify individual equipment. Some scripts embedded profile choices, produced field reports in documentation or relied on a specific Git mirror. Started independent history, moved generated field results into ignored storage, made archive and benchmark profiles configurable, replaced machine examples with reserved domains and added a loopback demo. Limited generated defaults to scalar facts and labels. Kept the project's license undecided.
+
+**Result.** 84 tests passed in the new Windows environment. The demo listed 18 tools and returned the expected synthetic job state and progress. Dependency checks passed. Publication and remote CI are tracked by [#1](https://github.com/khisanthax/Klipper-MCP/issues/1).

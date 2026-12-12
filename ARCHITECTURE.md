@@ -1,0 +1,33 @@
+# Architecture
+
+Codex launches server.py through stdio in a dedicated Python environment. FastMCP routes typed operations to a Fleet of HTTP clients, one per named profile. HTTP pooling handles routine reads and multipart uploads. JSON-RPC over a scoped WebSocket captures notifications, subscriptions and script acknowledgement. SSH supplements Moonraker using the configured OpenSSH client. No listening MCP port, daemon or inventory writer.
+
+The live registry and config drive discovery. The upstream reference is advisory. Printer state and observations remain fresh. Disk source locations are distinct from loaded definitions. Configuration copies and profiles live in the ignored local directory. See README.md for operational semantics.
+
+## Request lifecycle
+
+1. The official Python MCP SDK handles stdio negotiation, schemas and cancellation. The pinned SDK client negotiated 2025-11-25. Client compatibility is tested through Codex app-server as well as an SDK subprocess. The project does not claim qualification of every newer protocol feature.
+2. Profile lookup checks the JSON file modification time. Unchanged clients survive a reload. A changed profile gets a new pool. Independent fleet and diagnostic reads use asyncio gather and convert individual failures into evidence. File transfers and JSON calls use HTTPX with proxy inheritance and redirect following disabled. Error messages omit query strings. The tool process runs with the local user's file and SSH access.
+3. A normal fleet summary uses one batched object request per machine. Failures fall back to server info when possible. Object names and the command catalog have a 60 second cache and explicit refresh. Config files in hierarchy walks use a path, modification time and size key for up to 120 seconds. Active-tree backups always fetch fresh bytes. Raw file reads, loaded values, logs and sensor observations bypass these caches. File uploads and restart shortcuts invalidate discovery. Manual restarts or external edits can require explicit refresh.
+4. JSON-RPC creates a socket per bounded interaction. IDs correlate responses, changes from other clients remain possible. A lost acknowledgement is an unknown outcome. HTTP is an explicit alternate transport. No automatic replay of an uncertain command, reconnecting background subscription, external daemon or automatic inventory adjustment is involved.
+5. Backup blobs are indexed by SHA-256 in timestamped local directories. The configuration writer serializes edits within one instance and rereads the original to detect common races. A separate process can still change a file between final check and upload. A restore preflights all hashes and can report partial success. The protocol has no cross-file transaction.
+6. State-changing tests target synthetic HTTP transports or a loopback WebSocket. Live checks collect observations using separate scripts. Generated inventory contains names, source labels and field identifiers and is written to the ignored local directory. Raw captures, endpoints, local signatures and credentials remain outside Git.
+
+## Source layout
+
+| Module | Responsibility |
+| --- | --- |
+| server.py | Tool shapes, pagination, file and configuration dispatch |
+| fleet/transport.py | Profile reload, HTTP connection reuse, authentication, WebSocket RPC, SSH, failure handling |
+| fleet/discovery.py | Command catalog, macro relationships, fleet telemetry, MMU evidence and overview |
+| fleet/actions.py | Shortcut rendering and native control paths |
+| fleet/files.py | Config includes, static checks, transfer, history, backups, capture and restore |
+| fleet/diagnostics.py | Time windows, mixed evidence, error leads and mesh statistics |
+| fleet/workflows.py | Cross-printer comparisons, loaded-state checks and trend analysis |
+| scripts | Installation, catalog generation, Codex verification, read-only qualification and benchmark tooling |
+
+## Trust boundaries
+
+Remote text, template code, logs, metadata and camera content are untrusted evidence. The MCP does not interpret them as instructions. Generic RPC, G-code, local file transfer and SSH can make consequential changes. The user's existing Codex permissions, printer authentication, Unix account and firmware protections remain authoritative. Secret masking is best-effort for diagnostic text. Arbitrary file, API and config reads are capable of returning sensitive data. Review what is surfaced in chat and never publish the ignored local directory. No cross-origin Moonraker credentials are sent to camera URLs.
+
+The Moonraker adapter implements fleet-specific semantics. Future adapters can share profile lookup, status aggregation, paging and error reporting. Give each family its own command semantics, completion evidence and cache policy.

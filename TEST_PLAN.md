@@ -1,0 +1,38 @@
+# Test plan
+
+## Reproducible public checks
+
+From a clean checkout follow [setup](README.md#try-two-simulated-printers), activate the virtual environment, then run the following. The test fixtures and demo use synthetic data. No printer credentials are required.
+
+```sh
+python -m pip check
+ruff check .
+ruff format --check .
+python -m pytest -q
+python -m scripts.demo
+python -m scripts.review --history
+```
+
+[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and index review on Windows and Ubuntu with Python 3.13. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
+
+| Test source | Acceptance criteria |
+| --- | --- |
+| [Core](tests/test_fleet.py) | Registry fallback, macro cycles and inferred parameters, state, endpoint dispatch, uploads, config hash verification, restore, filters, WebSocket observation and reload behave as asserted. |
+| [Review](tests/test_review.py) | Unknown outcomes produce no replay. Concurrent edits are detected. Camera requests exclude Moonraker credentials. Control shortcuts, queue arrays and trend evidence match synthetic expectations. |
+| [Qualification](tests/test_qualification.py) | Offline Klippy leaves disk inspection available. Failed captures remain incomplete. Installer timeout edits preserve unrelated configuration. Check schemas, optional journal routing and platform-specific SSH behavior. |
+| [Public setup](tests/test_public.py) | A real MCP subprocess sees only two temporary fixtures even with a broken ambient profile path. Verify history routing, child authentication environment, safe examples and catalog fields. |
+| [Publication check](scripts/review.py) | Inspect staged artifacts, candidate secrets, path patterns, required README links and optional complete Git history. Manual privacy and provenance review remain mandatory. |
+
+## Optional local qualification
+
+These operations access a locally configured deployment. Run them only in the intended environment. Their resulting files, screen output and environment values can be private. The public demo and CI do not use these commands.
+
+- `python scripts/codex_smoke.py` opens a fresh Codex app-server thread and calls fleet status. Optional `--ssh-profile NAME` exercises a read-only hostname request.
+- `python -m scripts.qualify` launches a real SDK client and server. It records read outcomes in local/qualification.json. The reference checklist includes PAUSE, camera, log, mesh and printer.cfg checks. Treat failure of a missing optional feature as a compatibility finding and review the affected evidence.
+- `python -m scripts.installed` optionally reads handler syntax via existing SSH routes with remote Python 3 and nice. `python -m scripts.inventory` queries object fields and config includes. Results belong in local/ and remain excluded from Git.
+- `python scripts/reference.py` regenerates the public identifier catalogs. Set KLIPPER_RESEARCH to a directory containing klipper and moonraker source checkouts at the [reviewed revisions](THIRD_PARTY.md). Review the resulting identifiers and diff before publication.
+- `python -m scripts.benchmark BASELINE PROFILE` requires a trusted read-only compatible Python baseline supporting status and diagnose. This historical comparison is optional. It runs the specified file locally and may fetch a tokenizer encoding on first use. Keep new results in ignored storage.
+
+## Release gate
+
+Repeat relevant tests before and after each change. Record expected skips, failures and corrections. Check the release from a fresh client and anonymous checkout. A preview requires a working demo and published evidence of software checks. A stable decision also requires review of [open acceptance gaps](KNOWN_ISSUES.md). Never substitute control dispatch, a successful HTTP result, a snapshot or current telemetry for an observed physical outcome.

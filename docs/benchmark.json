@@ -1,0 +1,33 @@
+{
+  "startup_ms": 1586,
+  "matching_state_pairs": 23,
+  "pairs": 23,
+  "printerctl": {
+    "ms": 651.57,
+    "http": 8,
+    "compact_tokens": 373,
+    "printers_ok": 4,
+    "runs": 5
+  },
+  "mcp": {
+    "ms": 392.22,
+    "http": 5,
+    "compact_tokens": 507,
+    "printers_ok": 5,
+    "runs": 5
+  },
+  "mcp_toolchange": {
+    "ms": 306.87,
+    "http": 10,
+    "compact_tokens": 3813,
+    "printers_ok": 1,
+    "runs": 3
+  },
+  "printerctl_toolchange": {
+    "ms": 955.82,
+    "http": 5,
+    "compact_tokens": 6527,
+    "printers_ok": 1,
+    "runs": 3
+  }
+}

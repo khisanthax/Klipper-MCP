@@ -1,0 +1,66 @@
+# Capability matrix
+
+[Tool reference](docs/OPERATIONS.md) · [Klipper command catalog](docs/klipper.json) · [Moonraker API catalog](docs/moonraker.json) · [Evidence and defects](REVIEW_REPORT.md)
+
+**Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
+
+## Printer and command coverage
+
+| Capability | Tool and inputs | Returned information | Dependency | Evidence and limit |
+| --- | --- | --- | --- | --- |
+| Fleet availability, active job, layer, object, progress, ETA, heaters and messages | fleet_status, optional printer and detail | Per-profile status or error, linear ETA for active jobs | Klippy and status objects | Field read and simulation. Progress can be approximate. |
+| Software, components, installed extensions, services, roots and warnings | discover overview, refresh | Versions, active components, counts and errors | Server info, machine, update manager | Field read. Installed packages alone do not determine the controller. |
+| Objects and field names | discover objects or fields, search, offset, limit | Names and current field identifiers | Live object registry | Field read and simulation. Empty objects can be valid. |
+| Arbitrary telemetry including runtime variables | query_objects, object to fields map, watch_seconds | Batched state or initial state and updates | HTTP or scoped WebSocket subscription | Field read and simulation. Unknown fields may be omitted. |
+| MCU, CAN, steppers, CPU, memory, storage, temperatures and fans | query_objects, detailed fleet_status, moonraker machine methods | Hardware statistics and state | Corresponding configured modules and host services | Field reads on available devices. Exact fields vary. |
+| Bed leveling, probe, homing, endstops and Z offset | bed_mesh, query_objects, moonraker | Height extrema, spread, row and column means, probe and motion state | Active samples or saved profile | Simulated and field read. A response without samples cannot diagnose a bed. |
+| Speed, flow, velocity, pressure advance and input shaping | query_objects and control | Current settings or command result | Klipper handlers and objects | Reads observed. Adjustments simulated. |
+| Command and macro discovery | discover commands, macros or upstream, search and refresh | Names from registry, help and loaded config, plus advisory reference | gcode.commands, help, configfile | Simulation and field read. Older firmware can omit the registry. |
+| Macro dependencies, defaults and runtime variables | inspect_command, name, locate | Body, inferred parameters, references, callers, state and source locations | Loaded sections and disk access | Simulation and field read. Dynamic Jinja calls can evade literal analysis. |
+| Standard, extended, extension-specific and multiline G-code | gcode, script, params, verify, wait_moves | Acknowledgement, WebSocket events, optional motion barrier and post-query | Target accepts the script | Simulated. Unknown names are forwarded. Physical completion is separate. |
+| Job start, pause, resume, cancel, immediate emergency stop | control, action and native params | Endpoint acknowledgement | Printer and job state | Simulated. Emergency stop uses the dedicated native endpoint. |
+| Movement, homing, extrusion, retraction, motors, heating, cooling, lighting, fan and tool selection | control shortcuts or gcode | Script acknowledgement and events | Mechanics, firmware and active modules | Simulated, no physical acceptance. |
+| Mesh, gantry, probe, PID, resonance, object exclusion | control or gcode with native fields | Command response and optional telemetry | Module and calibration prerequisites | Simulated routing. Calibration quality untested. |
+
+## Filament and accessories
+
+| Family | Discovery and observation | Actions | Evidence and limitations |
+| --- | --- | --- | --- |
+| Happy Hare | filament, mmu, gate_status, ttg_map, loaded state, endless-spool settings and sensors | Advertised MMU commands through gcode, load, unload, tool | Field observations and simulated selection. Exact arguments depend on installed handlers. |
+| AFC and ViViD | AFC lanes, mappings, prep, load, hub, buffer, tool_loaded, bypass and feed path | Controller commands and tool shortcuts | Field reads and simulated calls. Inventory assignment is independent of feed evidence. |
+| Custom MMU, tool changers, cutters, servos, lights, purge and runout | Discover their objects, macro graphs, sections and runtime fields | Native commands or macros | Generic paths implemented. No universal hardware semantics or per-device acceptance. |
+| Spoolman | Native status and active spool when available | Explicit Moonraker integration methods and proxy | Read evidence. No automatic assignment or inventory migration. Writes unverified. |
+| Webcams, snapshots, power and sensors | discover overview, snapshot by camera, device API | Native methods and power shortcut | Snapshot reads observed. Feed failures tracked in [#4](https://github.com/khisanthax/Klipper-MCP/issues/4). Power simulated. |
+| Other printer families | Future Bambu Lab, AMS, Bambuddy and Elegoo research | None | Planned investigations only. |
+
+## Configuration, files and administration
+
+| Capability | Inputs and execution | Result | Evidence and limits |
+| --- | --- | --- | --- |
+| Hierarchy, conflict review and syntax | configuration inspect or check with optional proposed text | Include tree, repeated options, globs, missing references, loaded warnings | Field read and simulation. Static analysis cannot certify firmware compatibility. |
+| Comparison and history | compare, compare_loaded, other_printer, paths, search, history | Unified diff or Git log from configured SSH host | Field comparisons and simulated routing. History needs an external repository. |
+| Create, edit and verify macros or config | configuration write, text and optional expected_sha256, explicit restart and verify | Local original, disk hash, ready state and exact setting comparisons | Simulated writes. Restart and live activation untested. |
+| Capture and restore | backup_config, optional all_files, configuration restore with backup_id | Hash-indexed files, failures and remaining paths | Local captures from field reads, simulated restore. No atomic multi-file transaction. |
+| Files, directories, uploads, downloads, search, metadata and thumbnails | file_manager with root-prefixed path and operation | Lines, descriptors, binary transfer or native response | Field reads and simulated transfers. Some operations have routing coverage only. |
+| Queues, history, database and updates | control shortcuts, history, moonraker HTTP or RPC | Jobs, counts, management results | Field reads and synthetic requests. No live update, destructive operation or inventory write tested. |
+| Service, firmware, power and host administration | control or host_command through configured route | Acknowledgement or exit code, stdout and stderr | SSH reads observed previously. Mutations simulated or untested. |
+| Diagnostics | diagnose by topic, logs by source, regex, Unix time and byte window | Job, macro, sensor and configuration evidence, time-ordered matches, leads | Field read and synthetic cases. Untimed evidence cannot establish causality. |
+| Failure and trend analysis | trends by source, limit and time | Durations, outcomes and explicit tool-change error counts | Simulated and field read. Repeated lines can describe one event. |
+
+## Catalog boundaries
+
+The advisory Klipper index has **210 command records**. The Moonraker index has **186 entries**, including 26 events. These are reference counts, not a promise that any device implements every method. Each API entry records its group, method or route, parameter hints, result hints, implementation path and origin.
+
+| Moonraker group | Records | Execution |
+| --- | ---: | --- |
+| Printer, server | 14 + 8 | Native and generic calls, object subscription |
+| Files, database | 16 + 13 | HTTP files, native methods and JSON-RPC |
+| Machine, authorization | 13 + 12 | Service and native administration under existing credentials |
+| Devices, integrations | 18 + 21 | Optional sensors, power, spool management and integrations |
+| History, queue | 5 + 6 | Queries, management and queue shortcuts |
+| Updates, announcements | 10 + 6 | Component-dependent native methods |
+| Webcams, timelapse | 5 + 5 | Snapshot and native routes |
+| Extensions, compatibility, zeroconf | 4 + 3 + 1 | Method- and transport-dependent |
+| Notifications | 26 | Bounded WebSocket observation, no permanent listener |
+
+For a machine-specific inventory, follow [the test plan](TEST_PLAN.md). Local evidence includes live configuration identifiers and must stay private. The public matrix describes common functionality and evidence quality without reconstructing any personal setup.

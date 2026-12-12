@@ -1,0 +1,1776 @@
+{
+  "ABORT": {
+    "module": "temperature_probe",
+    "names": [],
+    "source": "documented"
+  },
+  "ACCELEROMETER_DEBUG_READ": {
+    "inferred_defaults": {
+      "REG": "required or dynamic"
+    },
+    "module": "adxl345",
+    "names": [
+      "CHIP",
+      "REG"
+    ],
+    "source": "documented"
+  },
+  "ACCELEROMETER_DEBUG_WRITE": {
+    "inferred_defaults": {
+      "REG": "required or dynamic",
+      "VAL": "required or dynamic"
+    },
+    "module": "adxl345",
+    "names": [
+      "CHIP",
+      "REG",
+      "VAL"
+    ],
+    "source": "documented"
+  },
+  "ACCELEROMETER_MEASURE": {
+    "inferred_defaults": {
+      "NAME": "expression"
+    },
+    "module": "adxl345",
+    "names": [
+      "CHIP",
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "ACCELEROMETER_QUERY": {
+    "module": "adxl345",
+    "names": [
+      "CHIP",
+      "RATE"
+    ],
+    "source": "documented"
+  },
+  "ACCEPT": {
+    "module": "bed_screws",
+    "names": [],
+    "source": "source inspection"
+  },
+  "ACTIVATE_EXTRUDER": {
+    "module": "extruder",
+    "names": [
+      "EXTRUDER"
+    ],
+    "source": "documented"
+  },
+  "ADJUSTED": {
+    "module": "bed_screws",
+    "names": [],
+    "source": "source inspection"
+  },
+  "ANGLE_CALIBRATE": {
+    "module": "angle",
+    "names": [
+      "CHIP"
+    ],
+    "source": "documented"
+  },
+  "ANGLE_CHIP_CALIBRATE": {
+    "module": "angle",
+    "names": [
+      "CHIP"
+    ],
+    "source": "documented"
+  },
+  "ANGLE_DEBUG_READ": {
+    "inferred_defaults": {
+      "REG": "required or dynamic"
+    },
+    "module": "angle",
+    "names": [
+      "CHIP",
+      "REG"
+    ],
+    "source": "documented"
+  },
+  "ANGLE_DEBUG_WRITE": {
+    "inferred_defaults": {
+      "REG": "required or dynamic",
+      "VAL": "required or dynamic"
+    },
+    "module": "angle",
+    "names": [
+      "CHIP",
+      "REG",
+      "VAL"
+    ],
+    "source": "documented"
+  },
+  "AXIS_TWIST_COMPENSATION_CALIBRATE": {
+    "inferred_defaults": {
+      "AXIS": "expression",
+      "SAMPLE_COUNT": "expression"
+    },
+    "module": "axis_twist_compensation",
+    "names": [
+      "AXIS",
+      "MANUAL_METHOD",
+      "SAMPLE_COUNT"
+    ],
+    "source": "documented"
+  },
+  "BED_MESH_CALIBRATE": {
+    "inferred_defaults": {
+      "PROFILE": "expression"
+    },
+    "module": "bed_mesh",
+    "names": [
+      "ADAPTIVE",
+      "ADAPTIVE_MARGIN",
+      "HORIZONTAL_MOVE_Z",
+      "METHOD",
+      "PROFILE"
+    ],
+    "source": "documented"
+  },
+  "BED_MESH_CLEAR": {
+    "module": "bed_mesh",
+    "names": [],
+    "source": "documented"
+  },
+  "BED_MESH_MAP": {
+    "module": "bed_mesh",
+    "names": [],
+    "source": "documented"
+  },
+  "BED_MESH_OFFSET": {
+    "inferred_defaults": {
+      "ZFADE": null
+    },
+    "module": "bed_mesh",
+    "names": [
+      "X",
+      "Y",
+      "ZFADE"
+    ],
+    "source": "documented"
+  },
+  "BED_MESH_OUTPUT": {
+    "inferred_defaults": {
+      "PGP": 0
+    },
+    "module": "bed_mesh",
+    "names": [
+      "PGP"
+    ],
+    "source": "documented"
+  },
+  "BED_MESH_PROFILE": {
+    "module": "bed_mesh",
+    "names": [
+      "LOAD",
+      "REMOVE",
+      "SAVE"
+    ],
+    "source": "documented"
+  },
+  "BED_SCREWS_ADJUST": {
+    "module": "bed_screws",
+    "names": [],
+    "source": "documented"
+  },
+  "BED_TILT_CALIBRATE": {
+    "module": "bed_tilt",
+    "names": [
+      "HORIZONTAL_MOVE_Z",
+      "METHOD"
+    ],
+    "source": "documented"
+  },
+  "BLTOUCH_DEBUG": {
+    "inferred_defaults": {
+      "COMMAND": null
+    },
+    "module": "bltouch",
+    "names": [
+      "COMMAND"
+    ],
+    "source": "documented"
+  },
+  "BLTOUCH_STORE": {
+    "inferred_defaults": {
+      "MODE": null
+    },
+    "module": "bltouch",
+    "names": [
+      "MODE"
+    ],
+    "source": "documented"
+  },
+  "CALC_MEASURED_SKEW": {
+    "inferred_defaults": {
+      "AC": "required or dynamic",
+      "AD": "required or dynamic",
+      "BD": "required or dynamic"
+    },
+    "module": "skew_correction",
+    "names": [
+      "AC",
+      "AD",
+      "BD"
+    ],
+    "source": "documented"
+  },
+  "CALIBRATE": {
+    "inferred_defaults": {
+      "GRAMS": "required or dynamic"
+    },
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "CANCEL_PRINT": {
+    "module": "pause_resume",
+    "names": [],
+    "source": "documented"
+  },
+  "CLEAR_PAUSE": {
+    "module": "pause_resume",
+    "names": [],
+    "source": "documented"
+  },
+  "DELTA_ANALYZE": {
+    "inferred_defaults": {
+      "CALIBRATE": null,
+      "MANUAL_HEIGHT": null
+    },
+    "module": "delta_calibrate",
+    "names": [],
+    "source": "documented"
+  },
+  "DELTA_CALIBRATE": {
+    "module": "delta_calibrate",
+    "names": [
+      "HORIZONTAL_MOVE_Z",
+      "METHOD"
+    ],
+    "source": "documented"
+  },
+  "DISABLE_FILAMENT_WIDTH_LOG": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "DISABLE_FILAMENT_WIDTH_SENSOR": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "DUMP_TMC": {
+    "inferred_defaults": {
+      "REGISTER": null
+    },
+    "module": "tmcXXXX",
+    "names": [
+      "REGISTER",
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "ECHO": {
+    "module": "gcode",
+    "names": [],
+    "source": "source inspection"
+  },
+  "EDDY_CALIBRATE": {
+    "inferred_defaults": {
+      "PROBE_SPEED": 5.0
+    },
+    "module": "probe_eddy_current",
+    "names": [],
+    "source": "source inspection"
+  },
+  "ENABLE_FILAMENT_WIDTH_LOG": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "ENABLE_FILAMENT_WIDTH_SENSOR": {
+    "module": "hall_filament_width_sensor",
+    "names": [
+      "FLOW_COMPENSATION"
+    ],
+    "source": "documented"
+  },
+  "ENDSTOP_PHASE_CALIBRATE": {
+    "inferred_defaults": {
+      "STEPPER": null
+    },
+    "module": "endstop_phase",
+    "names": [
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "EXCLUDE_OBJECT": {
+    "inferred_defaults": {
+      "CURRENT": null,
+      "NAME": "expression",
+      "RESET": null
+    },
+    "module": "exclude_object",
+    "names": [],
+    "source": "source inspection"
+  },
+  "EXCLUDE_OBJECT_DEFINE": {
+    "inferred_defaults": {
+      "NAME": "expression",
+      "RESET": null
+    },
+    "module": "exclude_object",
+    "names": [],
+    "source": "source inspection"
+  },
+  "EXCLUDE_OBJECT_END": {
+    "inferred_defaults": {
+      "NAME": "required or dynamic"
+    },
+    "module": "exclude_object",
+    "names": [],
+    "source": "source inspection"
+  },
+  "EXCLUDE_OBJECT_START": {
+    "inferred_defaults": {
+      "NAME": "required or dynamic"
+    },
+    "module": "exclude_object",
+    "names": [],
+    "source": "source inspection"
+  },
+  "FIRMWARE_RESTART": {
+    "module": "gcode",
+    "names": [],
+    "source": "documented"
+  },
+  "FORCE_MOVE": {
+    "inferred_defaults": {
+      "ACCEL": 0.0,
+      "DISTANCE": "required or dynamic",
+      "STEPPER": "required or dynamic",
+      "VELOCITY": "required or dynamic"
+    },
+    "module": "force_move",
+    "names": [
+      "ACCEL",
+      "DISTANCE",
+      "STEPPER",
+      "VELOCITY"
+    ],
+    "source": "documented"
+  },
+  "G0": {
+    "module": "standard",
+    "names": [
+      "E",
+      "F",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "source": "documented"
+  },
+  "G1": {
+    "module": "standard",
+    "names": [
+      "E",
+      "F",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "source": "documented"
+  },
+  "G10": {
+    "module": "firmware_retraction",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G11": {
+    "module": "firmware_retraction",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G17": {
+    "module": "gcode_arcs",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G18": {
+    "module": "gcode_arcs",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G19": {
+    "module": "gcode_arcs",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G2": {
+    "module": "gcode_arcs",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G20": {
+    "module": "gcode_move",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G21": {
+    "module": "gcode_move",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G28": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "G3": {
+    "module": "gcode_arcs",
+    "names": [],
+    "source": "source inspection"
+  },
+  "G4": {
+    "inferred_defaults": {
+      "P": 0.0
+    },
+    "module": "standard",
+    "names": [
+      "P"
+    ],
+    "source": "documented"
+  },
+  "G90": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "G91": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "G92": {
+    "module": "standard",
+    "names": [
+      "E",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "source": "documented"
+  },
+  "GET_CURRENT_SKEW": {
+    "module": "skew_correction",
+    "names": [],
+    "source": "documented"
+  },
+  "GET_POSITION": {
+    "module": "gcode_move",
+    "names": [],
+    "source": "documented"
+  },
+  "GET_RETRACTION": {
+    "module": "firmware_retraction",
+    "names": [],
+    "source": "documented"
+  },
+  "HELP": {
+    "module": "gcode",
+    "names": [],
+    "source": "documented"
+  },
+  "INIT_TMC": {
+    "module": "tmcXXXX",
+    "names": [
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "LDC_CALIBRATE": {
+    "module": "ldc1612",
+    "names": [],
+    "source": "source inspection"
+  },
+  "LDC_CALIBRATE_DRIVE_CURRENT": {
+    "module": "probe_eddy_current",
+    "names": [
+      "CHIP"
+    ],
+    "source": "documented"
+  },
+  "LOAD_CELL_CALIBRATE": {
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "LOAD_CELL_DIAGNOSTIC": {
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "LOAD_CELL_READ": {
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "LOAD_CELL_TARE": {
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "LOAD_CELL_TEST_TAP": {
+    "inferred_defaults": {
+      "TAPS": 3,
+      "TIMEOUT": 30.0
+    },
+    "module": "load_cell_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M104": {
+    "inferred_defaults": {
+      "S": 0.0,
+      "T": null
+    },
+    "module": "standard",
+    "names": [
+      "S",
+      "T"
+    ],
+    "source": "documented"
+  },
+  "M105": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M106": {
+    "inferred_defaults": {
+      "S": 255.0
+    },
+    "module": "standard",
+    "names": [
+      "S"
+    ],
+    "source": "documented"
+  },
+  "M107": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M109": {
+    "module": "standard",
+    "names": [
+      "S",
+      "T"
+    ],
+    "source": "documented"
+  },
+  "M110": {
+    "module": "gcode",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M112": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M114": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M115": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M117": {
+    "module": "display_status",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M118": {
+    "module": "respond",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M140": {
+    "inferred_defaults": {
+      "S": 0.0
+    },
+    "module": "standard",
+    "names": [
+      "S"
+    ],
+    "source": "documented"
+  },
+  "M18": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M190": {
+    "module": "standard",
+    "names": [
+      "S"
+    ],
+    "source": "documented"
+  },
+  "M20": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M204": {
+    "inferred_defaults": {
+      "P": null,
+      "S": null,
+      "T": null
+    },
+    "module": "standard",
+    "names": [
+      "P",
+      "S",
+      "T"
+    ],
+    "source": "documented"
+  },
+  "M21": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M220": {
+    "inferred_defaults": {
+      "S": 100.0
+    },
+    "module": "standard",
+    "names": [
+      "S"
+    ],
+    "source": "documented"
+  },
+  "M221": {
+    "inferred_defaults": {
+      "S": 100.0
+    },
+    "module": "standard",
+    "names": [
+      "S"
+    ],
+    "source": "documented"
+  },
+  "M23": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M24": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M25": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M26": {
+    "inferred_defaults": {
+      "S": "required or dynamic"
+    },
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M27": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M400": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M405": {
+    "inferred_defaults": {
+      "FLOW_COMPENSATION": null
+    },
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M406": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M407": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M73": {
+    "inferred_defaults": {
+      "P": null
+    },
+    "module": "display_status",
+    "names": [],
+    "source": "source inspection"
+  },
+  "M82": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M83": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "M84": {
+    "module": "standard",
+    "names": [],
+    "source": "documented"
+  },
+  "MANUAL_PROBE": {
+    "module": "manual_probe",
+    "names": [
+      "SPEED"
+    ],
+    "source": "documented"
+  },
+  "MANUAL_STEPPER": {
+    "inferred_defaults": {
+      "ACCEL": "expression",
+      "ENABLE": null,
+      "GCODE_AXIS": null,
+      "MOVE": "required or dynamic",
+      "SET_POSITION": null,
+      "SPEED": "expression",
+      "STOP_ON_ENDSTOP": null,
+      "SYNC": 0
+    },
+    "module": "manual_stepper",
+    "names": [
+      "ACCEL",
+      "ENABLE",
+      "GCODE_AXIS",
+      "INSTANTANEOUS_CORNER_VELOCITY",
+      "LIMIT_ACCEL",
+      "LIMIT_VELOCITY",
+      "MOVE",
+      "SET_POSITION",
+      "SPEED",
+      "STEPPER",
+      "STOP_ON_ENDSTOP",
+      "SYNC"
+    ],
+    "source": "documented"
+  },
+  "MEASURE_AXES_NOISE": {
+    "inferred_defaults": {
+      "MEAS_TIME": 2.0
+    },
+    "module": "resonance_tester",
+    "names": [],
+    "source": "documented"
+  },
+  "O1": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O21": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O22": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O23": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O24": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O25": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O26": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O27": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O28": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O29": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O30": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O31": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O32": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "O9": {
+    "module": "palette2",
+    "names": [],
+    "source": "source inspection"
+  },
+  "PALETTE_CLEAR": {
+    "module": "palette2",
+    "names": [],
+    "source": "documented"
+  },
+  "PALETTE_CONNECT": {
+    "module": "palette2",
+    "names": [],
+    "source": "documented"
+  },
+  "PALETTE_CUT": {
+    "module": "palette2",
+    "names": [],
+    "source": "documented"
+  },
+  "PALETTE_DISCONNECT": {
+    "module": "palette2",
+    "names": [],
+    "source": "documented"
+  },
+  "PALETTE_SMART_LOAD": {
+    "module": "palette2",
+    "names": [],
+    "source": "documented"
+  },
+  "PAUSE": {
+    "module": "pause_resume",
+    "names": [],
+    "source": "documented"
+  },
+  "PID_CALIBRATE": {
+    "inferred_defaults": {
+      "HEATER": "required or dynamic",
+      "TARGET": "required or dynamic",
+      "WRITE_FILE": 0
+    },
+    "module": "pid_calibrate",
+    "names": [
+      "HEATER",
+      "TARGET",
+      "WRITE_FILE"
+    ],
+    "source": "documented"
+  },
+  "PROBE": {
+    "module": "probe",
+    "names": [
+      "LIFT_SPEED",
+      "PROBE_SPEED",
+      "SAMPLES",
+      "SAMPLES_RESULT",
+      "SAMPLES_TOLERANCE",
+      "SAMPLES_TOLERANCE_RETRIES",
+      "SAMPLE_RETRACT_DIST"
+    ],
+    "source": "documented"
+  },
+  "PROBE_ACCURACY": {
+    "inferred_defaults": {
+      "SAMPLES": 10
+    },
+    "module": "probe",
+    "names": [
+      "PROBE_SPEED",
+      "SAMPLES",
+      "SAMPLE_RETRACT_DIST"
+    ],
+    "source": "documented"
+  },
+  "PROBE_CALIBRATE": {
+    "module": "probe",
+    "names": [
+      "SPEED"
+    ],
+    "source": "documented"
+  },
+  "PROBE_EDDY_CURRENT_CALIBRATE": {
+    "module": "probe_eddy_current",
+    "names": [
+      "CHIP",
+      "MANUAL_METHOD"
+    ],
+    "source": "documented"
+  },
+  "PROBE_EDDY_CURRENT_TAP_CALIBRATE": {
+    "module": "probe_eddy_current",
+    "names": [
+      "TAP"
+    ],
+    "source": "documented"
+  },
+  "QUAD_GANTRY_LEVEL": {
+    "module": "quad_gantry_level",
+    "names": [
+      "HORIZONTAL_MOVE_Z",
+      "RETRIES",
+      "RETRY_TOLERANCE"
+    ],
+    "source": "documented"
+  },
+  "QUERY_ADC": {
+    "inferred_defaults": {
+      "NAME": null,
+      "PULLUP": null
+    },
+    "module": "query_adc",
+    "names": [
+      "NAME",
+      "PULLUP"
+    ],
+    "source": "documented"
+  },
+  "QUERY_BUTTON": {
+    "module": "gcode_button",
+    "names": [],
+    "source": "source inspection"
+  },
+  "QUERY_ENDSTOPS": {
+    "module": "query_endstops",
+    "names": [],
+    "source": "documented"
+  },
+  "QUERY_FILAMENT_SENSOR": {
+    "module": "filament_switch_sensor",
+    "names": [
+      "SENSOR"
+    ],
+    "source": "documented"
+  },
+  "QUERY_FILAMENT_WIDTH": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "QUERY_PROBE": {
+    "module": "probe",
+    "names": [],
+    "source": "documented"
+  },
+  "QUERY_RAW_FILAMENT_WIDTH": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "RESET_FILAMENT_WIDTH_SENSOR": {
+    "module": "hall_filament_width_sensor",
+    "names": [],
+    "source": "documented"
+  },
+  "RESET_SMART_EFFECTOR": {
+    "module": "smart_effector",
+    "names": [],
+    "source": "documented"
+  },
+  "RESPOND": {
+    "inferred_defaults": {
+      "MSG": "expression",
+      "PREFIX": "expression",
+      "TYPE": null
+    },
+    "module": "respond",
+    "names": [
+      "MSG",
+      "PREFIX",
+      "TYPE"
+    ],
+    "source": "documented"
+  },
+  "RESTART": {
+    "module": "gcode",
+    "names": [],
+    "source": "documented"
+  },
+  "RESTORE_DUAL_CARRIAGE_STATE": {
+    "inferred_defaults": {
+      "MOVE": 1,
+      "MOVE_SPEED": 0.0,
+      "NAME": "expression"
+    },
+    "module": "dual_carriage",
+    "names": [
+      "MOVE",
+      "MOVE_SPEED",
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "RESTORE_GCODE_STATE": {
+    "inferred_defaults": {
+      "MOVE": 0,
+      "MOVE_SPEED": "expression",
+      "NAME": "expression"
+    },
+    "module": "gcode_move",
+    "names": [
+      "MOVE",
+      "MOVE_SPEED",
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "RESUME": {
+    "inferred_defaults": {
+      "VELOCITY": "expression"
+    },
+    "module": "pause_resume",
+    "names": [
+      "VELOCITY"
+    ],
+    "source": "documented"
+  },
+  "SAVE_CONFIG": {
+    "module": "configfile",
+    "names": [],
+    "source": "documented"
+  },
+  "SAVE_DUAL_CARRIAGE_STATE": {
+    "inferred_defaults": {
+      "NAME": "expression"
+    },
+    "module": "dual_carriage",
+    "names": [
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "SAVE_GCODE_STATE": {
+    "inferred_defaults": {
+      "NAME": "expression"
+    },
+    "module": "gcode_move",
+    "names": [
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "SAVE_VARIABLE": {
+    "inferred_defaults": {
+      "VALUE": "required or dynamic",
+      "VARIABLE": "required or dynamic"
+    },
+    "module": "save_variables",
+    "names": [
+      "VALUE",
+      "VARIABLE"
+    ],
+    "source": "documented"
+  },
+  "SCREWS_TILT_CALCULATE": {
+    "inferred_defaults": {
+      "DIRECTION": "required or dynamic",
+      "MAX_DEVIATION": null
+    },
+    "module": "screws_tilt_adjust",
+    "names": [
+      "DIRECTION",
+      "HORIZONTAL_MOVE_Z",
+      "MAX_DEVIATION"
+    ],
+    "source": "documented"
+  },
+  "SDCARD_LOOP_BEGIN": {
+    "inferred_defaults": {
+      "COUNT": "required or dynamic"
+    },
+    "module": "sdcard_loop",
+    "names": [
+      "COUNT"
+    ],
+    "source": "documented"
+  },
+  "SDCARD_LOOP_DESIST": {
+    "module": "sdcard_loop",
+    "names": [],
+    "source": "documented"
+  },
+  "SDCARD_LOOP_END": {
+    "module": "sdcard_loop",
+    "names": [],
+    "source": "documented"
+  },
+  "SDCARD_PRINT_FILE": {
+    "inferred_defaults": {
+      "FILENAME": "required or dynamic"
+    },
+    "module": "virtual_sdcard",
+    "names": [
+      "FILENAME"
+    ],
+    "source": "documented"
+  },
+  "SDCARD_RESET_FILE": {
+    "module": "virtual_sdcard",
+    "names": [],
+    "source": "documented"
+  },
+  "SET_DIGIPOT": {
+    "inferred_defaults": {
+      "WIPER": "required or dynamic"
+    },
+    "module": "mcp4018",
+    "names": [
+      "DIGIPOT",
+      "WIPER"
+    ],
+    "source": "documented"
+  },
+  "SET_DISPLAY_GROUP": {
+    "inferred_defaults": {
+      "GROUP": "required or dynamic"
+    },
+    "module": "display",
+    "names": [
+      "DISPLAY",
+      "GROUP"
+    ],
+    "source": "documented"
+  },
+  "SET_DISPLAY_TEXT": {
+    "inferred_defaults": {
+      "MSG": null
+    },
+    "module": "display_status",
+    "names": [],
+    "source": "source inspection"
+  },
+  "SET_DUAL_CARRIAGE": {
+    "inferred_defaults": {
+      "CARRIAGE": null,
+      "MODE": "expression"
+    },
+    "module": "dual_carriage",
+    "names": [
+      "CARRIAGE",
+      "MODE"
+    ],
+    "source": "documented"
+  },
+  "SET_EXTRUDER_ROTATION_DISTANCE": {
+    "module": "extruder",
+    "names": [
+      "DISTANCE",
+      "EXTRUDER"
+    ],
+    "source": "documented"
+  },
+  "SET_E_ROTATION_DISTANCE": {
+    "inferred_defaults": {
+      "DISTANCE": null
+    },
+    "module": "extruder",
+    "names": [],
+    "source": "source inspection"
+  },
+  "SET_FAN_SPEED": {
+    "inferred_defaults": {
+      "SPEED": null,
+      "TEMPLATE": null
+    },
+    "module": "fan_generic",
+    "names": [
+      "FAN",
+      "SPEED",
+      "TEMPLATE"
+    ],
+    "source": "documented"
+  },
+  "SET_FILAMENT_SENSOR": {
+    "inferred_defaults": {
+      "ENABLE": 1
+    },
+    "module": "filament_switch_sensor",
+    "names": [
+      "ENABLE",
+      "SENSOR"
+    ],
+    "source": "documented"
+  },
+  "SET_GCODE_OFFSET": {
+    "inferred_defaults": {
+      "MOVE": 0,
+      "MOVE_SPEED": "expression"
+    },
+    "module": "gcode_move",
+    "names": [
+      "MOVE",
+      "MOVE_SPEED",
+      "X",
+      "X_ADJUST",
+      "Y",
+      "Y_ADJUST",
+      "Z",
+      "Z_ADJUST"
+    ],
+    "source": "documented"
+  },
+  "SET_GCODE_VARIABLE": {
+    "inferred_defaults": {
+      "VALUE": "required or dynamic",
+      "VARIABLE": "required or dynamic"
+    },
+    "module": "gcode_macro",
+    "names": [
+      "MACRO",
+      "VALUE",
+      "VARIABLE"
+    ],
+    "source": "documented"
+  },
+  "SET_HEATER_TEMPERATURE": {
+    "inferred_defaults": {
+      "TARGET": 0.0
+    },
+    "module": "heaters",
+    "names": [
+      "HEATER",
+      "TARGET"
+    ],
+    "source": "documented"
+  },
+  "SET_IDLE_TIMEOUT": {
+    "inferred_defaults": {
+      "TIMEOUT": "expression"
+    },
+    "module": "idle_timeout",
+    "names": [
+      "TIMEOUT"
+    ],
+    "source": "documented"
+  },
+  "SET_INPUT_SHAPER": {
+    "module": "input_shaper",
+    "names": [
+      "DAMPING_RATIO_X",
+      "DAMPING_RATIO_Y",
+      "DAMPING_RATIO_Z",
+      "SHAPER_FREQ_X",
+      "SHAPER_FREQ_Y",
+      "SHAPER_TYPE",
+      "SHAPER_TYPE_X",
+      "SHAPER_TYPE_Y",
+      "SHAPER_TYPE_Z"
+    ],
+    "source": "documented"
+  },
+  "SET_KINEMATIC_POSITION": {
+    "inferred_defaults": {
+      "CLEAR": "expression",
+      "CLEAR_HOMED": "expression",
+      "SET_HOMED": "expression",
+      "X": "expression",
+      "Y": "expression",
+      "Z": "expression"
+    },
+    "module": "force_move",
+    "names": [
+      "CLEAR_HOMED",
+      "SET_HOMED",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "source": "documented"
+  },
+  "SET_LED": {
+    "inferred_defaults": {
+      "BLUE": 0.0,
+      "GREEN": 0.0,
+      "INDEX": null,
+      "RED": 0.0,
+      "SYNC": 1,
+      "TRANSMIT": 1,
+      "WHITE": 0.0
+    },
+    "module": "led",
+    "names": [
+      "BLUE",
+      "GREEN",
+      "INDEX",
+      "LED",
+      "RED",
+      "SYNC",
+      "TRANSMIT",
+      "WHITE"
+    ],
+    "source": "documented"
+  },
+  "SET_LED_TEMPLATE": {
+    "inferred_defaults": {
+      "INDEX": null
+    },
+    "module": "led",
+    "names": [
+      "INDEX",
+      "LED",
+      "TEMPLATE"
+    ],
+    "source": "documented"
+  },
+  "SET_PIN": {
+    "inferred_defaults": {
+      "CYCLE_TIME": "expression",
+      "TEMPLATE": null,
+      "VALUE": "required or dynamic"
+    },
+    "module": "pwm_cycle_time",
+    "names": [
+      "CYCLE_TIME",
+      "PIN",
+      "VALUE"
+    ],
+    "source": "documented"
+  },
+  "SET_PRESSURE_ADVANCE": {
+    "inferred_defaults": {
+      "ADVANCE": "expression",
+      "SMOOTH_TIME": "expression"
+    },
+    "module": "extruder",
+    "names": [
+      "ADVANCE",
+      "EXTRUDER",
+      "SMOOTH_TIME"
+    ],
+    "source": "documented"
+  },
+  "SET_PRINT_STATS_INFO": {
+    "inferred_defaults": {
+      "CURRENT_LAYER": "expression",
+      "TOTAL_LAYER": "expression"
+    },
+    "module": "print_stats",
+    "names": [
+      "CURRENT_LAYER",
+      "TOTAL_LAYER"
+    ],
+    "source": "documented"
+  },
+  "SET_RETRACTION": {
+    "inferred_defaults": {
+      "RETRACT_LENGTH": "expression",
+      "RETRACT_SPEED": "expression",
+      "UNRETRACT_EXTRA_LENGTH": "expression",
+      "UNRETRACT_SPEED": "expression"
+    },
+    "module": "firmware_retraction",
+    "names": [
+      "RETRACT_LENGTH",
+      "RETRACT_SPEED",
+      "UNRETRACT_EXTRA_LENGTH",
+      "UNRETRACT_SPEED"
+    ],
+    "source": "documented"
+  },
+  "SET_SERVO": {
+    "inferred_defaults": {
+      "ANGLE": "required or dynamic",
+      "WIDTH": null
+    },
+    "module": "servo",
+    "names": [
+      "ANGLE",
+      "SERVO",
+      "WIDTH"
+    ],
+    "source": "documented"
+  },
+  "SET_SKEW": {
+    "inferred_defaults": {
+      "CLEAR": 0
+    },
+    "module": "skew_correction",
+    "names": [
+      "CLEAR",
+      "XY",
+      "XZ",
+      "YZ"
+    ],
+    "source": "documented"
+  },
+  "SET_SMART_EFFECTOR": {
+    "inferred_defaults": {
+      "ACCEL": "expression",
+      "RECOVERY_TIME": "expression",
+      "SENSITIVITY": null
+    },
+    "module": "smart_effector",
+    "names": [
+      "ACCEL",
+      "RECOVERY_TIME",
+      "SENSITIVITY"
+    ],
+    "source": "documented"
+  },
+  "SET_STEPPER_CARRIAGES": {
+    "inferred_defaults": {
+      "CARRIAGES": "required or dynamic",
+      "DISABLE_CHECKS": 0,
+      "STEPPER": "required or dynamic"
+    },
+    "module": "generic_cartesian",
+    "names": [
+      "CARRIAGES",
+      "DISABLE_CHECKS",
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "SET_STEPPER_ENABLE": {
+    "inferred_defaults": {
+      "ENABLE": 1,
+      "STEPPER": "required or dynamic"
+    },
+    "module": "stepper_enable",
+    "names": [
+      "ENABLE",
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "SET_TEMPERATURE_FAN_TARGET": {
+    "inferred_defaults": {
+      "MAX_SPEED": "expression",
+      "MIN_SPEED": "expression",
+      "TARGET": "expression"
+    },
+    "module": "temperature_fan",
+    "names": [],
+    "source": "documented"
+  },
+  "SET_TMC_CURRENT": {
+    "inferred_defaults": {
+      "CURRENT": null,
+      "HOLDCURRENT": null
+    },
+    "module": "tmcXXXX",
+    "names": [
+      "CURRENT",
+      "HOLDCURRENT",
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "SET_TMC_FIELD": {
+    "inferred_defaults": {
+      "FIELD": "required or dynamic",
+      "VALUE": null,
+      "VELOCITY": null
+    },
+    "module": "tmcXXXX",
+    "names": [
+      "FIELD",
+      "STEPPER",
+      "VALUE",
+      "VELOCITY"
+    ],
+    "source": "documented"
+  },
+  "SET_VELOCITY_LIMIT": {
+    "inferred_defaults": {
+      "ACCEL": null,
+      "MINIMUM_CRUISE_RATIO": null,
+      "SQUARE_CORNER_VELOCITY": null,
+      "VELOCITY": null
+    },
+    "module": "toolhead",
+    "names": [
+      "ACCEL",
+      "MINIMUM_CRUISE_RATIO",
+      "SQUARE_CORNER_VELOCITY",
+      "VELOCITY"
+    ],
+    "source": "documented"
+  },
+  "SET_Z_THERMAL_ADJUST": {
+    "inferred_defaults": {
+      "ENABLE": null,
+      "REF_TEMP": null,
+      "TEMP_COEFF": null
+    },
+    "module": "z_thermal_adjust",
+    "names": [
+      "ENABLE",
+      "REF_TEMP",
+      "TEMP_COEFF"
+    ],
+    "source": "documented"
+  },
+  "SHAPER_CALIBRATE": {
+    "inferred_defaults": {
+      "AXIS": null,
+      "CHIPS": null,
+      "MAX_SMOOTHING": "expression",
+      "NAME": "expression"
+    },
+    "module": "resonance_tester",
+    "names": [
+      "ACCEL_PER_HZ",
+      "AXIS",
+      "CHIPS",
+      "FREQ_END",
+      "FREQ_START",
+      "HZ_PER_SEC",
+      "INPUT_SHAPING",
+      "MAX_SMOOTHING",
+      "NAME"
+    ],
+    "source": "documented"
+  },
+  "SKEW_PROFILE": {
+    "inferred_defaults": {
+      "LOAD": "required or dynamic",
+      "REMOVE": "required or dynamic",
+      "SAVE": "required or dynamic"
+    },
+    "module": "skew_correction",
+    "names": [
+      "LOAD",
+      "REMOVE",
+      "SAVE"
+    ],
+    "source": "documented"
+  },
+  "STATUS": {
+    "module": "gcode",
+    "names": [],
+    "source": "documented"
+  },
+  "STEPPER_BUZZ": {
+    "inferred_defaults": {
+      "STEPPER": "required or dynamic"
+    },
+    "module": "force_move",
+    "names": [
+      "STEPPER"
+    ],
+    "source": "documented"
+  },
+  "SYNC_EXTRUDER_MOTION": {
+    "inferred_defaults": {
+      "MOTION_QUEUE": "required or dynamic"
+    },
+    "module": "extruder",
+    "names": [
+      "EXTRUDER",
+      "MOTION_QUEUE"
+    ],
+    "source": "documented"
+  },
+  "TAP_CALIBRATE": {
+    "inferred_defaults": {
+      "TAP": null
+    },
+    "module": "probe_eddy_current",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TARE": {
+    "module": "load_cell",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TEMPERATURE_PROBE_ABORT": {
+    "module": "temperature_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TEMPERATURE_PROBE_CALIBRATE": {
+    "inferred_defaults": {
+      "MANUAL_METHOD": "expression",
+      "STEP": 2.0,
+      "TARGET": "required or dynamic"
+    },
+    "module": "temperature_probe",
+    "names": [
+      "MANUAL_METHOD",
+      "PROBE",
+      "STEP",
+      "TARGET"
+    ],
+    "source": "documented"
+  },
+  "TEMPERATURE_PROBE_COMPLETE": {
+    "module": "temperature_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TEMPERATURE_PROBE_ENABLE": {
+    "module": "temperature_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TEMPERATURE_PROBE_NEXT": {
+    "module": "temperature_probe",
+    "names": [],
+    "source": "documented"
+  },
+  "TEMPERATURE_WAIT": {
+    "inferred_defaults": {
+      "MAXIMUM": "expression",
+      "MINIMUM": "expression",
+      "SENSOR": "required or dynamic"
+    },
+    "module": "heaters",
+    "names": [
+      "MAXIMUM",
+      "MINIMUM",
+      "SENSOR"
+    ],
+    "source": "documented"
+  },
+  "TESTZ": {
+    "inferred_defaults": {
+      "Z": "required or dynamic"
+    },
+    "module": "manual_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "TEST_RESONANCES": {
+    "inferred_defaults": {
+      "AXIS": "required or dynamic",
+      "CHIPS": null,
+      "NAME": "expression",
+      "OUTPUT": "expression",
+      "POINT": null
+    },
+    "module": "resonance_tester",
+    "names": [
+      "ACCEL_PER_HZ",
+      "AXIS",
+      "CHIPS",
+      "FREQ_END",
+      "FREQ_START",
+      "HZ_PER_SEC",
+      "INPUT_SHAPING",
+      "NAME",
+      "OUTPUT",
+      "POINT"
+    ],
+    "source": "documented"
+  },
+  "TUNING_TOWER": {
+    "inferred_defaults": {
+      "BAND": 0.0,
+      "COMMAND": "required or dynamic",
+      "FACTOR": 0.0,
+      "PARAMETER": "required or dynamic",
+      "SKIP": 0.0,
+      "START": 0.0,
+      "STEP_DELTA": 0.0,
+      "STEP_HEIGHT": 0.0
+    },
+    "module": "tuning_tower",
+    "names": [
+      "BAND",
+      "COMMAND",
+      "FACTOR",
+      "PARAMETER",
+      "SKIP",
+      "START",
+      "STEP_DELTA",
+      "STEP_HEIGHT"
+    ],
+    "source": "documented"
+  },
+  "TURN_OFF_HEATERS": {
+    "module": "heaters",
+    "names": [],
+    "source": "documented"
+  },
+  "UPDATE_DELAYED_GCODE": {
+    "inferred_defaults": {
+      "DURATION": "required or dynamic"
+    },
+    "module": "delayed_gcode",
+    "names": [
+      "DURATION",
+      "ID"
+    ],
+    "source": "documented"
+  },
+  "Z_ENDSTOP_CALIBRATE": {
+    "module": "manual_probe",
+    "names": [
+      "SPEED"
+    ],
+    "source": "documented"
+  },
+  "Z_OFFSET_APPLY_DELTA_ENDSTOPS": {
+    "module": "manual_probe",
+    "names": [],
+    "source": "source inspection"
+  },
+  "Z_OFFSET_APPLY_ENDSTOP": {
+    "module": "manual_probe",
+    "names": [],
+    "source": "documented"
+  },
+  "Z_OFFSET_APPLY_PROBE": {
+    "inferred_defaults": {
+      "METHOD": "expression"
+    },
+    "module": "probe",
+    "names": [],
+    "source": "documented"
+  },
+  "Z_TILT_ADJUST": {
+    "module": "z_tilt",
+    "names": [
+      "HORIZONTAL_MOVE_Z",
+      "RETRIES",
+      "RETRY_TOLERANCE"
+    ],
+    "source": "documented"
+  }
+}

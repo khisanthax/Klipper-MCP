@@ -1,0 +1,259 @@
+"""One authority per profile. No redirects, ambient proxies or command replays."""
+
+import asyncio
+import json
+import os
+import re
+import shlex
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+from websockets.asyncio.client import connect
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL = ROOT / "local"
+PROFILES = Path(os.environ.get("KLIPPER_PROFILES", LOCAL / "printers.json"))
+
+
+class Failure(RuntimeError):
+    pass
+
+
+def safe(value):
+    text = re.sub(r"(?i)(https?://)[^/\s@]+@", r"\1[hidden]@", str(value))
+    return re.sub(
+        r'(?i)((?:api[_-]?key|password|token|authorization|secret|access_key|passwd)\b["\x27]?\s*[:=]\s*)[^\r\n]+',
+        r"\1[hidden]",
+        text,
+    )
+
+
+def page(values, offset=0, limit=50):
+    if offset < 0 or limit < 1:
+        raise ValueError("Use offset >= 0 and limit >= 1")
+    return dict(
+        items=values[offset : offset + limit],
+        total=len(values),
+        next_offset=offset + limit if offset + limit < len(values) else None,
+    )
+
+
+async def collect(tasks):
+    results = await asyncio.gather(*tasks.values(), return_exceptions=True)
+    return {
+        k: {"error": safe(v)} if isinstance(v, Exception) else v
+        for k, v in zip(tasks, results, strict=False)
+    }
+
+
+class Printer:
+    def __init__(self, name, profile, transport=None):
+        self.name, self.profile = name, profile
+        self.url = profile["url"].rstrip("/")
+        u = urlsplit(self.url)
+        if not u.hostname or u.scheme not in ("http", "https") or u.username or u.query or u.fragment:
+            raise ValueError("Use a Moonraker base URL without credentials or query")
+        self.headers = {}
+        for key, header, prefix in (
+            ("api_key_env", "X-Api-Key", ""),
+            ("bearer_env", "Authorization", "Bearer "),
+        ):
+            if key in profile:
+                self.headers[header] = prefix + os.environ[profile[key]]
+        self.http = httpx.AsyncClient(
+            trust_env=False,
+            follow_redirects=False,
+            transport=transport,
+            limits=httpx.Limits(max_connections=8, max_keepalive_connections=6),
+        )
+        self.cache = {}
+        self.lock = asyncio.Lock()
+        self.write_lock = asyncio.Lock()
+        self.requests = 0
+
+    async def request(
+        self, path, method="GET", params=None, body=None, *, raw=False, timeout=10, headers=None, **kwargs
+    ):
+        if not path.startswith("/") or path.startswith("//"):
+            raise ValueError("Supply an endpoint path beginning with /")
+        self.requests += 1
+        try:
+            r = await self.http.request(
+                method,
+                self.url + path,
+                params=params,
+                json=body,
+                headers={**self.headers, **(headers or {})},
+                timeout=timeout,
+                **kwargs,
+            )
+        except httpx.HTTPError as e:
+            raise Failure(
+                f"{self.name} {type(e).__name__} on {method} {path.split('?')[0]}. Outcome unknown if submitted. No retry."
+            ) from None
+        if not r.is_success:
+            try:
+                msg = r.json().get("error", {}).get("message", "")
+            except (ValueError, AttributeError):
+                msg = ""
+            raise Failure(f"HTTP {r.status_code} {method} {path.split('?')[0]} {safe(msg)[:450]}")
+        if raw:
+            return r
+        if r.status_code == 204:
+            return None
+        try:
+            data = r.json()
+        except ValueError:
+            raise Failure("Expected JSON. Use file transfer for binary data.") from None
+        if isinstance(data, dict):
+            if data.get("error"):
+                raise Failure(safe(data["error"])[:550])
+            return data.get("result", data)
+        return data
+
+    async def query(self, objects):
+        return (await self.request("/printer/objects/query", "POST", body={"objects": objects}))["status"]
+
+    async def cached(self, key, fetch, ttl=60, refresh=False):
+        async with self.lock:
+            if not refresh and key in self.cache and time.monotonic() - self.cache[key][0] < ttl:
+                return self.cache[key][1]
+            data = await fetch()
+            if len(self.cache) >= 512:
+                self.cache.pop(next(iter(self.cache)))
+            self.cache[key] = (time.monotonic(), data)
+            return data
+
+    async def objects(self, refresh=False):
+        async def fetch():
+            return (await self.request("/printer/objects/list"))["objects"]
+
+        return await self.cached("objects", fetch, refresh=refresh)
+
+    async def rpc(self, method, params=None, timeout=30, watch=0, follow=None):
+        """One or two ordered calls on a socket. Observe broadcasts, never infer causality."""
+        sent = False
+        events = []
+
+        async def exchange(ws, ident, name, args):
+            nonlocal sent
+            self.requests += 1
+            sent = True
+            await ws.send(json.dumps(dict(jsonrpc="2.0", method=name, params=args or {}, id=ident)))
+            while True:
+                row = json.loads(await ws.recv())
+                if row.get("id") == ident:
+                    if "error" in row:
+                        raise Failure(f"{safe(row['error'])[:500]} Events: {safe(events[-5:])[:500]}")
+                    return row.get("result")
+                if "method" in row:
+                    events.append(row)
+
+        try:
+            async with asyncio.timeout(timeout + watch):
+                async with connect(
+                    "ws" + self.url[4:] + "/websocket",
+                    additional_headers=self.headers,
+                    proxy=None,
+                    open_timeout=min(8, timeout),
+                    close_timeout=1,
+                    max_size=None,
+                ) as ws:
+                    first = await exchange(ws, 1, method, params)
+                    second = await exchange(ws, 2, *follow) if follow else None
+                    if watch > 0:
+                        try:
+                            async with asyncio.timeout(watch):
+                                async for msg in ws:
+                                    events.append(json.loads(msg))
+                            raise Failure("Observation connection closed early")
+                        except TimeoutError:
+                            pass
+                    return {
+                        "result": first,
+                        **({"followup": second} if follow else {}),
+                        "notifications": events,
+                    }
+        except Failure:
+            raise
+        except Exception as e:
+            outcome = "outcome unknown after dispatch" if sent else "not dispatched"
+            raise Failure(f"WebSocket {type(e).__name__}, {outcome}. No retry.") from None
+
+    async def ssh(self, command, timeout=20):
+        if not self.profile.get("ssh"):
+            raise Failure("No SSH route configured")
+        args = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5"]
+        if via := self.profile.get("via"):
+            args += [via, shlex.join(args + [self.profile["ssh"], command])]
+        else:
+            args += [self.profile["ssh"], command]
+        env = os.environ.copy()
+        # Windows OpenSSH exits 255 with no stderr if stdio clients omit PROGRAMDATA.
+        if os.name == "nt" and not env.get("PROGRAMDATA"):
+            env["PROGRAMDATA"] = str(Path(env["SYSTEMROOT"]).anchor + "ProgramData")
+        proc = await asyncio.create_subprocess_exec(
+            *args, stdout=-1, stderr=-1, stdin=asyncio.subprocess.DEVNULL, env=env
+        )
+        try:
+            out, err = await asyncio.wait_for(proc.communicate(), timeout)
+        except (TimeoutError, asyncio.CancelledError) as e:
+            proc.kill()
+            await proc.wait()
+            if isinstance(e, asyncio.CancelledError):
+                raise
+            raise Failure("SSH timeout. Remote outcome unknown.") from None
+        return dict(
+            exit_code=proc.returncode,
+            stdout=safe(out.decode(errors="replace")),
+            stderr=safe(err.decode(errors="replace")),
+        )
+
+
+class Fleet:
+    def __init__(self, path=PROFILES):
+        self.path = path
+        self.clients = {}
+        self.version = None
+
+    async def load(self):
+        version = self.path.stat().st_mtime_ns
+        if version != self.version:
+
+            def unique(pairs):
+                if len(pairs) != len(dict(pairs)):
+                    raise Failure("Duplicate printer name or profile field")
+                return dict(pairs)
+
+            profiles = json.loads(self.path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+            if not profiles or any(not re.fullmatch(r"[\w-]+", k) for k in profiles):
+                raise Failure(
+                    "Profiles require unique names made from letters, digits, underscore and dash"
+                )
+            old = self.clients
+            self.clients = {
+                n: old[n] if n in old and old[n].profile == v else Printer(n, v)
+                for n, v in profiles.items()
+            }
+            self.version = version
+            for item in old.values():
+                if item not in self.clients.values():
+                    await item.http.aclose()
+        return self.clients
+
+    async def get(self, name):
+        clients = await self.load()
+        if name not in clients:
+            raise Failure(f"Unknown printer. Choose from {list(clients)}")
+        return clients[name]
+
+    async def close(self):
+        for p in self.clients.values():
+            await p.http.aclose()
+        self.version = None
+        self.clients = {}
+
+
+fleet = Fleet()

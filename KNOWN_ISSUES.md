@@ -1,0 +1,21 @@
+# Known issues and evidence gaps
+
+Track milestones and closure criteria in [GitHub Issues](https://github.com/khisanthax/Klipper-MCP/issues). Update this document when evidence changes.
+
+| Issue | What is unresolved | Workaround or next check |
+| --- | --- | --- |
+| [#2 Firmware compatibility](https://github.com/khisanthax/Klipper-MCP/issues/2) | Some firmware omits the command registry. Help also omits unnamed handlers. Macro parameters, defaults and indirect calls can be incomplete. | Compare live config and help. Refresh after upgrades. Use raw command support for target-specific commands. |
+| [#3 Physical acceptance](https://github.com/khisanthax/Klipper-MCP/issues/3) | Motion, heaters, filament operations, emergency stop, printer-side file updates, restore, firmware updates, power and service changes have no live write qualification. | Keep simulation and physical evidence separate. The issue does not authorize hardware actions. |
+| [#4 Optional cameras and services](https://github.com/khisanthax/Klipper-MCP/issues/4) | An original proxy feed returned HTTP 502 and another upstream source was intermittent. Journal visibility depends on existing permissions. | A separately configured snapshot source worked. Check the named source and access policy. The underlying outage remains unverified. |
+| [#5 Benchmark and accuracy](https://github.com/khisanthax/Klipper-MCP/issues/5) | The prior field sample was small. No labeled field failures establish causal accuracy. Untimed log entries, clock offsets and retention limit correlation. | Inspect observations separately from hypotheses. Develop reproducible cross-version fixtures and labeled cases. |
+| [#6 Release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6) | Full cross-platform client installation, public hardware evidence and longer-running stability remain open. | Review Actions results and the clean checkout procedure. A single passing CI build cannot certify hardware. |
+| [#7 Bambu Lab and AMS](https://github.com/khisanthax/Klipper-MCP/issues/7) and [#8 Elegoo](https://github.com/khisanthax/Klipper-MCP/issues/8) | No adapters are implemented. | These are future research topics outside the Klipper release gate. |
+
+## Operational boundaries
+
+- Discovery caches can survive external edits until expiry. Request refresh after maintenance. The loaded macro and the file on disk can differ.
+- Whole-tree restores are sequential. The local write lock cannot stop a different client from editing the same file. A checksum verifies bytes. It cannot verify firmware acceptance.
+- Files and camera frames are buffered. Large data transfers and unrestricted subscriptions can consume memory. Observation windows end when the request ends.
+- HTTP or WebSocket loss can leave an operation in an unknown state. Inspect live state before retrying.
+- Generic raw APIs and SSH can return sensitive data. Text masking is partial. Keep results in ignored storage.
+- No project software license has been approved. See [provenance](THIRD_PARTY.md).

@@ -1,0 +1,38 @@
+# Development logbook
+
+Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
+
+## 2026-12-12 08:59 −05:00 · Pass 5 · Prepare the public review preview
+
+- **Objective and work.** Preserve the implemented server independently of private deployment history. Reviewed all three original commits and private governance. Prepared a fresh tree with server.py, fleet/, scripts/, tests/, reference catalogs, README, governance, project records, operator guide and a Windows and Linux workflow.
+- **Findings and decisions.** Historical inventory and default host selections could disclose personal data. Replaced defaults with profile options, moved generated field evidence under ignored local storage and reviewed licensing. Kept the source unlicensed pending an owner decision. Excluded deployment files, identifiers and logs. A real stdio child now demonstrates two temporary synthetic profiles.
+- **Evidence.** Baseline 79 tests. The new isolated Windows checkout passed 84 tests and pip check. The loopback demonstration discovered 18 tools, one idle machine and one job at 25% with a 900-second estimate. No hardware was accessed for these tests.
+- **Gaps and next step.** Check the full public diff, publish, verify anonymous access and review both CI jobs. Physical controls remain simulated. Track publication in [#1](https://github.com/khisanthax/Klipper-MCP/issues/1), follow-up readiness in [#6](https://github.com/khisanthax/Klipper-MCP/issues/6). Predecessor snapshot 3555a47. Public import hash will be recorded after creation.
+
+## 2026-12-12 08:16:35 −05:00 · Pass 4 · Recovery audit
+
+- **Objective and work.** Review disconnected controllers, partial backups, duplicate reads and journal errors. Changed fleet/files.py, fleet/diagnostics.py, discovery, tests/test_qualification.py and installation evidence.
+- **Findings and decisions.** An offline controller blocked disk inspection. Active captures fetched files twice. A stricter service check failed when an account could not read system journals. Added explicit fallback reporting, one-pass active capture and optional use of existing noninteractive journal access. No account permissions changed.
+- **Evidence.** 76 tests before, 79 afterward in both environments. Final read checklist passed 163 checks across five machines. Verified 79 active file hashes. A new Codex thread discovered 18 tools. No live control action was tested.
+- **Gaps and next step.** Preserve the distinction between simulated commands and physical acceptance. Produce a sanitized release record. Revision 3555a47 includes passes 3 and 4. Follow-up [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).
+
+## 2026-12-12 08:16:35 −05:00 · Pass 3 · Client and installation qualification
+
+- **Objective and work.** Revisit compatibility, handler syntax and installation. Updated fleet/transport.py, server.py, install.ps1, scripts/installed.py, scripts/qualify.py, the Codex smoke test and qualification tests.
+- **Findings and decisions.** The first SDK subprocess run failed SSH and archive access on four profiles. OpenSSH exited 255 because a Windows environment variable was missing. Supplied it only for the child process. Added class-based handler inference and typed MCP responses. Preserved existing timeout choices.
+- **Evidence.** 68 tests before, 76 after. A separate SDK process and a Codex thread exercised live status and recovered host reads. No physical control qualification.
+- **Gaps and next step.** Recheck offline access and partial backups. Shared recording revision 3555a47 after 8ef89f5. Follow-up [#6](https://github.com/khisanthax/Klipper-MCP/issues/6).
+
+## 2026-12-12 08:03:50 −05:00 · Pass 2 · Technical review
+
+- **Objective and work.** Improve correctness, evidence and efficiency. Changed fleet/actions.py, diagnostics, files, discovery, workflows, server.py, tests/test_review.py and benchmark scripts.
+- **Findings and decisions.** Found incorrect multi-ID queue encoding, possible concurrent edits, optional include handling, oversized logs and failed camera responses. Added comma-separated IDs, serialized writes, original-file checks, filtered summaries, an alternate camera option and trends.
+- **Evidence.** 34 tests before, 68 after. Simulated shortcuts, uncertain outcomes and MCP dispatch. Field reads verified available snapshots and archive history. First warm status sample measured 299 ms versus 700 ms for the previous utility. The later sample is preserved in [REVIEW_REPORT.md](REVIEW_REPORT.md).
+- **Gaps and next step.** Reproduce installation and transport behavior in a separate environment. Revision 8ef89f5 after d07fb5c. Follow-ups [#4](https://github.com/khisanthax/Klipper-MCP/issues/4) and [#5](https://github.com/khisanthax/Klipper-MCP/issues/5).
+
+## 2026-12-12 08:00:22 −05:00 · Pass 1 · Standalone implementation
+
+- **Objective and work.** Replace repetitive per-printer investigations with a local MCP. Created server.py, transport, discovery, actions, file and diagnostic modules, test fixtures, generated references and initial governance.
+- **Findings and decisions.** Earlier tooling missed an active instance. Addresses could identify the same printer twice. Historical controller records could be stale. Counted distinct profiles, queried the live controller, combined command sources and used Moonraker with optional SSH.
+- **Evidence.** No previous MCP suite. 34 automated tests passed. Codex discovered 17 tools and queried five real machines. HTTP, subscriptions, jobs, macros, mesh responses, logs and configuration reads worked. State changes were simulated.
+- **Gaps and next step.** Investigate incomplete registries, command semantics, races, token cost and controller differences. Predecessor work d07fb5c. Follow-up [#2](https://github.com/khisanthax/Klipper-MCP/issues/2).
