@@ -6,7 +6,7 @@
 
 ## AI client compatibility
 
-[Release candidate 1.0.0-rc.3](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48996248831) · [Audit](REVIEW_REPORT.md#18--published-preview-verification)
+[Release candidate 1.0.0-rc.4](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) · [Audit](REVIEW_REPORT.md#22--rc4-qualification)
 
 [Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
 
@@ -19,8 +19,8 @@
 | Claude Code 2.1.346 | Native status discovery and invocation against both fixtures. | Test provider, isolated home and status permission only. |
 | Gemini CLI 0.73.0 | Native discovery and status invocation on both fixtures. | Explicit trust for fixture server. Removal verified using the native list. |
 | GitHub Copilot CLI 1.0.125 | Offline provider mode exposed and invoked the status tool on both fixtures. | No GitHub-hosted model or desktop qualification. |
-| VS Code 1.139.0 on Windows | Native editor listed the global entry. Start Server exposed 18 tools. The editor tool API invoked `fleet_status` against both fixtures. Zero matching tools or requests after removal and restart. | Copilot chat, model selection, sign-in and managed policies unverified. |
-| Cursor 3.21.18 on Windows | RC2 native stdio connection and 18 tool schemas, including `fleet_status`, in a clean home. Entry removed. | Signed-out session gave zero calls. Native invocation and cache cleanup unverified. |
+| VS Code 1.139.0 on Windows | Native editor listed the global entry. Start Server exposed 18 tools. The editor tool API invoked `fleet_status` against both fixtures. Zero matching tools or requests after removal and restart. | Copilot Chat extension absent in the isolated session. Chat, sign-in and managed policies unverified. |
+| Cursor 3.21.18 on Windows | RC4 native stdio discovery produced 18 schemas, including `fleet_status`. Entry and tested status file absent after removal and restart. | Signed-out editor exposed zero callable tools via the extension API and sent no requests. Native invocation and any other caches remain unverified. |
 | Windsurf | Legacy settings tested with fixtures. | Theoretical. Confirm file location for the installed release. |
 | MCP Inspector CLI 2.13.0 using Other JSON | Listed 18 tools in strict mode without warnings and called `fleet_status`. Both expected jobs returned. | Other `mcpServers` clients are theoretical until individually tested. |
 | ChatGPT direct local stdio | None | Unsupported by this installer. No ChatGPT desktop-file registration. |
@@ -31,7 +31,7 @@ Pass 12 used actual Windows CLI processes with temporary user settings at the pa
 
 After the single-entry TOML fix, Codex, Claude Code, Gemini CLI and Copilot CLI each reported the registration absent after removal in an isolated home. A credential-free installation also verified that removing Cursor and Windsurf left the other registrations intact.
 
-The installed Windows runtime also passed discovery, invocation and removal in Codex, Claude Code, Gemini CLI and Copilot CLI. Each actual CLI reached both synthetic printers. The last three used deterministic local provider responses. See [native checks](TEST_PLAN.md#native-windows-hosts).
+The installed Windows RC4 runtime also passed discovery, invocation and removal in Codex, Claude Code, Gemini CLI and Copilot CLI. Each actual CLI reached both synthetic printers. The last three used deterministic local provider responses. See [native checks](TEST_PLAN.md#native-windows-hosts).
 
 [Migration](docs/MIGRATION.md) preserved 18 tool argument sets, commands and macro names on five profiles. Objects, selected macro bodies, controllers, backup IDs and four archive reads matched. The active registration remained on its original server.
 
@@ -80,7 +80,7 @@ The installed Windows runtime also passed discovery, invocation and removal in C
 
 ## Recovery qualification
 
-[Loopback testing](TEST_PLAN.md#diagnostic-and-recovery-regression) covers interrupted HTTP responses, bad JSON, unusable status, a failing fallback and pending requests during profile replacement. Malformed script acknowledgements and socket loss remain uncertain. No automatic write replay. An empty status cannot establish readiness. Setup now gives specific connection guidance and rejects malformed shared files before editing a client. Multi-day and physical results remain unverified.
+[Loopback testing](TEST_PLAN.md#diagnostic-and-recovery-regression) covers interrupted HTTP responses, bad JSON, unusable status, a failing fallback and pending requests during profile replacement. Malformed script acknowledgements and socket loss remain uncertain. No automatic write replay. An empty status cannot establish readiness. Setup now gives specific connection guidance and rejects malformed shared files before editing a client. [The installed Windows test](REVIEW_REPORT.md#22--rc4-qualification) covered 15,000 calls and 750 next-call recoveries. Multi-day and physical results remain unverified.
 
 ## Public verification
 

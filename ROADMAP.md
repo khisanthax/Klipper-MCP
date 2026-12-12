@@ -14,13 +14,13 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Compatibility delivery
 
-[Release candidate 3](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
+[Release candidate 4](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
 
 | Completed issue | Qualification |
 | --- | --- |
 | [#2 Firmware variants](https://github.com/khisanthax/Klipper-MCP/issues/2) | Absent, partial and split-query results, runtime-only macros, source labels and unrestricted dispatch. |
 | [#4 Camera availability](https://github.com/khisanthax/Klipper-MCP/issues/4) | Simulated registry outage, named feed failure, alternate access, timeouts and recovery. |
-| [#5 Benchmark](https://github.com/khisanthax/Klipper-MCP/issues/5) | [Source and installed session](REVIEW_REPORT.md#18--published-preview-verification) with 1,000 status calls each and a ten-message keyword evaluation. |
+| [#5 Benchmark](https://github.com/khisanthax/Klipper-MCP/issues/5) | [Source](REVIEW_REPORT.md#20--repeated-failures-and-recovery) ran 50,000 calls. [RC4 on Windows](REVIEW_REPORT.md#22--rc4-qualification) ran 15,000 calls. Five simulated outage types and 168 additional synthetic diagnostic cases. |
 | [#11 Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11) | Downloaded setup, windowed editor, profile retention, registration, status and uninstall. |
 | [#12 Packaging and coordination](https://github.com/khisanthax/Klipper-MCP/issues/12) | Three-platform wheel and uvx checks, competing MCP processes and stale-write protection. |
 | [#13 Migration](https://github.com/khisanthax/Klipper-MCP/issues/13) | Verified the staged server against the private installation and rehearsed rollback. Original registration retained. |

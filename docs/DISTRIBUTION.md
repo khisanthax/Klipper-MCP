@@ -4,16 +4,16 @@ The Windows [first-run guide](QUICKSTART.md) covers the standalone installer. Th
 
 ## Try the release wheel
 
-Download the [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.3/klipper_fleet_mcp-1.0.0rc3-py3-none-any.whl) and verify its [checksum](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.3/SHA256SUMS.txt). The [source archive](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.3/klipper_fleet_mcp-1.0.0rc3.tar.gz) is available separately. In the download directory on Windows, Linux or macOS, use [uv tools](https://docs.astral.sh/uv/guides/tools/) to try the manager without changing any configuration.
+Download the [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/klipper_fleet_mcp-1.0.0rc4-py3-none-any.whl) and verify its [checksum](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/SHA256SUMS.txt). The [source archive](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.4/klipper_fleet_mcp-1.0.0rc4.tar.gz) is available separately. In the download directory on Windows, Linux or macOS, use [uv tools](https://docs.astral.sh/uv/guides/tools/) to try the manager without changing any configuration.
 
 ```sh
-uvx --isolated --from ./klipper_fleet_mcp-1.0.0rc3-py3-none-any.whl klipper-mcp-setup list
+uvx --isolated --from ./klipper_fleet_mcp-1.0.0rc4-py3-none-any.whl klipper-mcp-setup list
 ```
 
 For persistent user registrations, install once into a managed environment.
 
 ```sh
-uv tool install ./klipper_fleet_mcp-1.0.0rc3-py3-none-any.whl
+uv tool install ./klipper_fleet_mcp-1.0.0rc4-py3-none-any.whl
 klipper-mcp-setup
 ```
 

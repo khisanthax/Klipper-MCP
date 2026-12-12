@@ -2,6 +2,12 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T13:54-05:00 · Pass 22 · Published RC4 verification
+
+- **Build.** [0c9a204](https://github.com/khisanthax/Klipper-MCP/commit/0c9a204e34c671d05fd15ad34caf9c9146cd1d7a) passed [Windows, Ubuntu and macOS CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774). Published the [unsigned preview](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4), compared all four public downloads and all 88 source paths, and repeated Windows setup, form, bad-file protection, client operations and uninstall from the download. The installed runtime completed 15,000 calls with 750 next-call recoveries. [Full report](REVIEW_REPORT.md#22--rc4-qualification).
+- **Clients.** VS Code and four Windows CLI hosts invoked status and passed removal checks. The initial Claude launcher failed before startup. The platform binary passed. Cursor produced 18 schemas without invocation. The tested status cache file disappeared on removal. [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) stays open for account sessions, Claude Desktop and Windsurf.
+- **Handoff.** Updated README, setup, distribution, test instructions, changelog, matrix, roadmap, known issues and review. Seek independent diagnostic labels and longer-duration evidence. [#6](https://github.com/khisanthax/Klipper-MCP/issues/6) still needs ordinary Windows shell acceptance, signing and licensing decisions and separately authorized physical verification. No migration, hardware contact, signing or PyPI upload.
+
 ## 2026-12-12T13:48-05:00 · Passes 19–21 · Diagnostics and practical reliability
 
 - **Pass 19.** Starting at [2e4ad1d](https://github.com/khisanthax/Klipper-MCP/commit/2e4ad1d4c6284dbc19d0a257f131e42fa2d410f9), added 168 synthetic cases and scripts/diagnostic_check.py. Corrected noisy context, echoed commands, missed events and topic counts in fleet/diagnostics.py and workflows.py. On 48 later messages, 20 of 24 faults detected and one routine message flagged, versus six and six previously. Kept the misses in the [review](REVIEW_REPORT.md#19--diagnostic-evidence). Field accuracy remains unknown.

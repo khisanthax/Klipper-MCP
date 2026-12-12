@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.4 · Diagnostics and reliability preview · 2026-12-12
+
+[Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Software checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) · [Qualification](REVIEW_REPORT.md#22--rc4-qualification)
+
+- Improved diagnostics for Klipper, Moonraker, AFC and Happy Hare. [Synthetic results](REVIEW_REPORT.md#19--diagnostic-evidence) include unresolved misses and false alarms. Keep using source logs to investigate.
+- Preserve submitted HTTP requests during profile replacement. Handle empty status, zero progress, invalid durations and ambiguous script replies. All 18 tools and command catalogs remain available.
+- Show specific setup guidance for common connection failures. Reject invalid profile files before updating registrations. Uninstall retains the user's saved profiles.
+- Windows, macOS and Ubuntu checks passed. Windows desktop and CLI results are listed by application in the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). Signed-in chat, hardware and multi-day qualification remain open. This preview is unsigned.
+
 ## 1.0.0-rc.3 · Desktop and reliability preview · 2026-12-12
 
 [Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) · [Software checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48996248831)
