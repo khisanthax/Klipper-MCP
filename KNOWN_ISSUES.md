@@ -11,6 +11,10 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 | [#6 Release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6) | The [release candidate checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) passed on Windows, Ubuntu and macOS. Ubuntu skipped the Windows OpenSSH and four display tests. macOS skipped the Windows check. Desktop chat, hardware evidence and multi-day stability remain open. | Review Actions results and the clean checkout procedure. A single passing CI build cannot certify hardware. |
 | [#7 Bambu Lab and AMS](https://github.com/khisanthax/Klipper-MCP/issues/7) and [#8 Elegoo](https://github.com/khisanthax/Klipper-MCP/issues/8) | No adapters are implemented. | These are future research topics outside the Klipper release gate. |
 
+## Installed RC4 and development source
+
+RC4 can omit a long job from a short incident query because it forwards the start filter. Use the [RC4 workaround](docs/OPERATIONS.md#short-incident-windows). Compact text can also hide a late trigger. Check `logs` for context. Malformed optional metadata can block an overview. Try a targeted command or object lookup. These paths have corrections in development. Existing downloads retain their original behavior. A successful snapshot sample cannot establish continued camera availability.
+
 ## Client qualification
 
 VS Code's editor API made a native call. Copilot chat remains open. Cursor discovered 18 tool schemas. Its signed-out host made no call. After removal the tested status file was absent. Claude Desktop and Windsurf were unavailable. Test these paths with isolated, approved accounts and fixture data. No personal settings or model sessions were used.

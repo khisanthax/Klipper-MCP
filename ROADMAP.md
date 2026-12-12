@@ -29,6 +29,10 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 [Diagnostic evaluation](REVIEW_REPORT.md#19--diagnostic-evidence) now separates 80 development cases, 40 challenge cases and 48 later review messages. [Sustained checks](TEST_PLAN.md#diagnostic-and-recovery-regression) cover broken connections, unusable status, malformed acknowledgements and in-flight edits. Installation tests cover wrong profile files, variable errors and unreachable services. Keep field diagnostic validation, longer unattended observation and remaining desktop sessions open. The current scope adds no printer families or new MCP tools.
 
+## Operational adoption
+
+Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. Keep RC4 and its verified profiles in place. Qualify a versioned build before proposing a switch to the corrected source.
+
 ## Next approved qualification
 
 Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, real camera reliability, field diagnostic accuracy and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.

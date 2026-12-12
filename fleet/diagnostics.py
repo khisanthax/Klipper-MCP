@@ -40,9 +40,28 @@ _ROUTINE = re.compile(
 )
 
 
+def issue_match(message):
+    # Preserve offsets so compact excerpts can show the actual match.
+    return _CANDIDATE.search(_ROUTINE.sub(lambda m: " " * len(m[0]), message))
+
+
 def is_issue(message):
     """Identify evidence worth reviewing. Never suppress the rest of a mixed line."""
-    return bool(_CANDIDATE.search(_ROUTINE.sub(" ", message)))
+    return bool(issue_match(message))
+
+
+def excerpt(message, width):
+    if len(message) <= width:
+        return message
+    match = issue_match(message)
+    if match and match.end() > width - 3:
+        start = max(match.start() - width // 3, 0)
+        if start + width - 2 >= len(message):
+            return "… " + message[-(width - 2) :]
+        return "… " + message[start : start + width - 4] + " …"
+    if not match and width == 240:
+        return message[:180] + " … " + message[-50:]
+    return message[: width - 2] + " …"
 
 
 TOPICS = {
@@ -198,6 +217,8 @@ async def logs(
         "notes": notes,
         **page(matches[::-1], offset, limit),
     }
+    if since is not None or before is not None:
+        result["excluded_untimed"] = sum(stamp is None for stamp, _, _ in lines)
     if collect_leads:
         result["_leads"] = leads[-limit:]
     return result
@@ -230,6 +251,34 @@ async def jobs(p, limit=50, offset=0, since=None, before=None):
         for job in result["jobs"]
     ]
     return {"sample": len(rows), "counts": dict(Counter(j["status"] for j in rows)), "jobs": rows}
+
+
+async def incident_jobs(p, limit, since, before):
+    """One bounded page. Moonraker's native since filters starts, not outcomes."""
+    page = await jobs(p, limit, before=before)
+    if since is None and before is None:
+        return page
+    rows = []
+    invalid = 0
+    for job in page["jobs"]:
+        stamp = job.get("end_time")
+        if stamp is None:
+            if before is not None:
+                continue
+            stamp = job.get("start_time")
+        if type(stamp) is not int and (type(stamp) is not float or not math.isfinite(stamp)):
+            invalid += 1
+            continue
+        if (since is None or stamp >= since) and (before is None or stamp < before):
+            rows.append(job)
+    return {
+        "jobs": rows,
+        "counts": dict(Counter(j["status"] for j in rows)),
+        "sample": len(rows),
+        "examined": page["sample"],
+        "invalid_times": invalid,
+        "window": "One page by end time [since, before). Without before, undated ends use start time.",
+    }
 
 
 async def diagnose(p, topic, detail=False, since=None, before=None):
@@ -285,7 +334,7 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
     tasks = {
         "current": status(p),
         "configuration": config(),
-        "recent_jobs": jobs(p, 10 if detail else 4, 0, since, before),
+        "recent_jobs": incident_jobs(p, 10 if detail else 4, since, before),
     }
     if wanted:
         tasks["objects"] = p.query(wanted)
@@ -338,16 +387,14 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
     for source in sources:
         for row in evidence[source].pop("_leads", []):
             if row["utc"]:
-                timed.append((row["utc"], source, row["message"][:160]))
+                timed.append((row["utc"], source, excerpt(row["message"], 160)))
             for k, v in TOPICS.items():
                 if re.search(v, row["message"], re.IGNORECASE):
                     signals[k] += 1
     if not detail:
         for src in sources:
             for row in evidence[src].get("items", []):
-                msg = row["message"]
-                if len(msg) > 240:
-                    row["message"] = msg[:180] + " … " + msg[-50:]
+                row["message"] = excerpt(row["message"], 240)
         settings = evidence["configuration"].get("settings", {})
         if settings:
             reduced = {k: v for k, v in settings.items() if v}

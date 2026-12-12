@@ -5,7 +5,7 @@ import json
 import re
 from collections import Counter
 
-from .diagnostics import ISSUES, is_issue, jobs, logs
+from .diagnostics import ISSUES, incident_jobs, is_issue, logs
 from .files import diff
 from .transport import collect, safe
 
@@ -87,7 +87,7 @@ def changes(rows):
 async def trends(p, limit, since, before, window, source):
     sample = await collect(
         {
-            "jobs": jobs(p, limit, 0, since, before),
+            "jobs": incident_jobs(p, limit, since, before),
             "events": logs(p, source, ISSUES, since, before, limit=limit, window=window, issue_only=True),
         }
     )
@@ -104,6 +104,11 @@ async def trends(p, limit, since, before, window, source):
             row["failure_examples"].append(j.get("job_id"))
     return {
         "statuses": sample["jobs"].get("counts"),
+        **{
+            key: sample["jobs"][key]
+            for key in ("examined", "invalid_times", "window")
+            if key in sample["jobs"]
+        },
         "by_file": grouped,
         **changes(sample["events"].get("items", [])),
         "source": source,

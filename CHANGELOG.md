@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Operational review after RC4
+
+- Keep prints ending inside a short diagnostic or trend window, even if they began earlier. Preserve native `history` pagination and filters.
+- Show the matching text in long diagnostic leads and count untimed rows excluded by time filters.
+- Share a validated object listing between command and device discovery. Preserve usable data and identify malformed optional services. Existing RC4 downloads remain unchanged.
+
 ## 1.0.0-rc.4 · Diagnostics and reliability preview · 2026-12-12
 
 [Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Software checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) · [Qualification](REVIEW_REPORT.md#22--rc4-qualification)

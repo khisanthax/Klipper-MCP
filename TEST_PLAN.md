@@ -87,3 +87,11 @@ Use `python -m pytest -q tests/test_connection_cycles.py tests/test_setup_recove
 ## Authorized post-installation comparison
 
 Follow the [migration checks](docs/MIGRATION.md#verify-the-client-after-switching). Keep deployment data outside the repository. Use independent processes with the two registered commands, identical tool inputs and the same network. Measure initialization through tool listing separately from the first full fleet call. Record total time per cold session before taking its median. Alternate the order of warm calls between the two persistent processes, pace requests and check every controller response. Record the sample size and inclusive p95. Keep the hardware read qualification separate from synthetic tests and physically observed operations. No test requires running a macro or changing a printer profile on the host.
+
+## Operational regression
+
+Run `python -m pytest -q tests/test_operational.py`. These fixtures emulate asymmetric history bounds, missing end times, malformed timestamps, concurrent listing requests, refresh, invalid entries, recovery, late matches and degraded optional sources.
+
+Use `python -m scripts.operation_check` or add `--bundle "INSTALLATION_FOLDER"` on Windows. This launches an actual stdio session with a new loopback-only profile and temporary data directory. It verifies exactly one simulated script and pause and checks the temporary backup's index and bytes. It has no switch for real printer profiles.
+
+For an authorized field audit use the [read workflows](docs/OPERATIONS.md#read-workflows). Match job ID and status in short windows against native history, keep leads separate from confirmed causes and check optional source errors. Compare the same input and interpreter when measuring code changes. Exclude private measurement calls from workflow counts. Retain only aggregate results publicly.

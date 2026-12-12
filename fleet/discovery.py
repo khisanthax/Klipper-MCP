@@ -20,9 +20,12 @@ def references(file):
 
 async def catalog(p, refresh=False):
     async def fetch():
-        return await inventory(p, references("klipper.json"), now)
+        return await inventory(p, references("klipper.json"), now, refresh)
 
-    return await p.cached("catalog", fetch, refresh=refresh)
+    def complete_listing(data):
+        return data["coverage"]["sources"]["objects"]["state"] in ("available", "empty")
+
+    return await p.cached("catalog", fetch, refresh=refresh, cache_if=complete_listing)
 
 
 async def trace(p, name, refresh=False):
@@ -289,15 +292,46 @@ async def overview(p, refresh=False):
             "warnings": p.query({"configfile": ["warnings"]}),
         }
     )
-    cat = parts["catalog"]
+    errors = {k: v["error"] for k, v in parts.items() if isinstance(v, dict) and "error" in v}
+
+    def field(source, *keys, expected=dict):
+        value = parts[source]
+        for key in keys:
+            if not isinstance(value, dict):
+                break
+            value = value.get(key)
+        else:
+            if isinstance(value, expected):
+                return value
+        errors.setdefault(source, "Unexpected discovery response")
+        return expected()
+
+    def names(source, entries):
+        result = []
+        for entry in entries:
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str):
+                result.append(entry["name"])
+            else:
+                errors.setdefault(source, "Skipped malformed discovery entry")
+        return result
+
+    cat = field("catalog")
     objs = parts["objects"]
     rows = cat.get("commands", {})
+    versions = {}
+    for key, item in field("updates", "version_info").items():
+        if isinstance(item, dict):
+            versions[key] = item.get("version")
+        else:
+            errors.setdefault("updates", "Skipped malformed version entry")
+    info = field("info")
+    server = field("server")
     return {
         "time": now(),
-        "klipper": parts["info"].get("software_version"),
-        "moonraker": parts["server"].get("moonraker_version"),
-        "components": parts["server"].get("components"),
-        "failed": parts["server"].get("failed_components"),
+        "klipper": info.get("software_version"),
+        "moonraker": server.get("moonraker_version"),
+        "components": server.get("components"),
+        "failed": server.get("failed_components"),
         "commands": len(rows),
         "registry": cat.get("registry"),
         "coverage": cat.get("coverage"),
@@ -305,17 +339,17 @@ async def overview(p, refresh=False):
         "objects": len(objs) if isinstance(objs, list) else None,
         "accessories": [
             o
-            for o in objs
+            for o in (objs if isinstance(objs, list) else [])
             if re.search(
                 r"^(?:mmu$|mmu_machine|afc(?:$|_lane|_vivid)|servo |probe|mcu|toolchanger|filament_switch_sensor)",
                 o,
                 re.IGNORECASE,
             )
         ],
-        "roots": [r["name"] for r in parts["files"] if isinstance(r, dict)],
-        "cameras": [c["name"] for c in p.profile.get("cameras", []) + parts["cams"].get("webcams", [])],
-        "services": parts["system"].get("system_info", {}).get("service_state", {}),
-        "versions": {k: v.get("version") for k, v in parts["updates"].get("version_info", {}).items()},
-        "warnings": parts["warnings"].get("configfile", {}).get("warnings") or [],
-        "errors": {k: v["error"] for k, v in parts.items() if isinstance(v, dict) and "error" in v},
+        "roots": names("files", field("files", expected=list)),
+        "cameras": names("cams", p.profile.get("cameras", []) + field("cams", "webcams", expected=list)),
+        "services": field("system", "system_info").get("service_state") or {},
+        "versions": versions,
+        "warnings": field("warnings", "configfile").get("warnings") or [],
+        "errors": errors,
     }

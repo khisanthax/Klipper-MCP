@@ -4,6 +4,10 @@
 
 **Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
 
+## Operational evidence
+
+[Pass 24](REVIEW_REPORT.md#24--operational-adoption) exercised 15 tool interfaces through the installed server on real profiles, including eight image decodes, four configured host and archive routes and both MMU families. Three further interfaces used [isolated simulation](TEST_PLAN.md#operational-regression). Discovery alone counts separately. [Pass 25](REVIEW_REPORT.md#25--critical-review) corrects partial discovery and diagnostic windows in source. Installed RC4 needs the [time filter workaround](docs/OPERATIONS.md#short-incident-windows).
+
 ## AI client compatibility
 
 [Release candidate 1.0.0-rc.4](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) · [Audit](REVIEW_REPORT.md#22--rc4-qualification)

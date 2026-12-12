@@ -195,7 +195,7 @@ async def diagnose(
     since: float | None = None,
     before: float | None = None,
 ) -> dict[str, Any]:
-    """Consolidate jobs, configuration, sensors and log evidence for toolchange, first_layer, communications, thermal, services, general or a regex. Time filters are Unix seconds."""
+    """Consolidate jobs, configuration, sensors and log evidence for toolchange, first_layer, communications, thermal, services, general or a regex. Unix seconds [since, before). One job page by end time, open jobs by start when before is omitted."""
     return await diag.diagnose(await fleet.get(printer), topic, detail, since, before)
 
 
@@ -222,7 +222,7 @@ async def logs(
 async def history(
     printer: str, limit: int = 25, offset: int = 0, since: float | None = None, before: float | None = None
 ) -> dict[str, Any]:
-    """Job comparisons and status counts within a history page. Times are Unix seconds."""
+    """Job comparisons and status counts within a history page. Native Unix time filters require start > since and end < before. Use diagnose for incidents by end time."""
     return await diag.jobs(await fleet.get(printer), limit, offset, since, before)
 
 
@@ -235,7 +235,7 @@ async def trends(
     before: float | None = None,
     window: int = 524288,
 ) -> dict[str, Any]:
-    """Compare job outcomes and durations by filename, count error lines by explicit tool-change number. Use console, recorder or log filename."""
+    """Compare job outcomes and durations by filename, count error lines by explicit tool-change number. Use console, recorder or log filename. Same job window as diagnose."""
     return await workflows.trends(await fleet.get(printer), limit, since, before, window, source)
 
 

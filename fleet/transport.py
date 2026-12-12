@@ -99,6 +99,9 @@ class Printer:
         )
         self.cache = {}
         self.lock = asyncio.Lock()
+        # A catalog fetch can await the same listing as a concurrent overview.
+        # The listing never depends on the catalog or file cache.
+        self.object_lock = asyncio.Lock()
         self.requests = 0
         self._active_http = 0
         self._retired = False
@@ -180,21 +183,35 @@ class Printer:
     async def query(self, objects):
         return (await self.request("/printer/objects/query", "POST", body={"objects": objects}))["status"]
 
-    async def cached(self, key, fetch, ttl=60, refresh=False):
-        async with self.lock:
+    async def cached(self, key, fetch, ttl=60, refresh=False, *, cache_if=None):
+        async with self.object_lock if key == "objects" else self.lock:
             if not refresh and key in self.cache and time.monotonic() - self.cache[key][0] < ttl:
                 return self.cache[key][1]
+            self.cache.pop(key, None)
             data = await fetch()
+            if cache_if is not None and not cache_if(data):
+                return data
             if len(self.cache) >= 512:
                 self.cache.pop(next(iter(self.cache)))
             self.cache[key] = (time.monotonic(), data)
             return data
 
-    async def objects(self, refresh=False):
+    async def objects(self, refresh=False, *, allow_partial=False):
         async def fetch():
-            return (await self.request("/printer/objects/list"))["objects"]
+            result = await self.request("/printer/objects/list")
+            names = result.get("objects") if isinstance(result, dict) else None
+            if not isinstance(names, list):
+                raise Failure("Invalid printer object list")
+            return names
 
-        return await self.cached("objects", fetch, refresh=refresh)
+        def complete(names):
+            if all(isinstance(name, str) for name in names):
+                return True
+            if allow_partial:
+                return False
+            raise Failure("Invalid printer object list")
+
+        return await self.cached("objects", fetch, refresh=refresh, cache_if=complete)
 
     async def rpc(self, method, params=None, timeout=30, watch=0, follow=None):
         """One or two ordered calls on a socket. Observe broadcasts, never infer causality."""

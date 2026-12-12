@@ -55,12 +55,12 @@ def sub(data, key, field):
     return item.get(field) if isinstance(item, dict) else None
 
 
-async def inventory(p, upstream, now):
+async def inventory(p, upstream, now, refresh=False):
     fields = {"configfile": ["config"], "gcode": ["commands"]}
     parts = await collect(
         {
             "objects": p.query(fields),
-            "listing": p.request("/printer/objects/list"),
+            "listing": p.objects(refresh=refresh, allow_partial=True),
             "help": p.request("/printer/gcode/help"),
         }
     )
@@ -68,7 +68,7 @@ async def inventory(p, upstream, now):
     config = sub(state, "configfile", "config")
     commands = sub(state, "gcode", "commands")
     # Some versions reject a batched request containing an unknown object.
-    # Only repeat object reads. Do not call p.objects inside the same cache lock.
+    # Only repeat object reads.
     retries = {}
     if not isinstance(config, dict):
         retries["configfile"] = p.query({"configfile": None})
@@ -89,8 +89,7 @@ async def inventory(p, upstream, now):
             macros[name[1].upper()] = (k, v)
     object_macros = {}
     # Even three populated sources can leave out a runtime-only macro.
-    listing = parts["listing"]
-    objects = listing.get("objects") if isinstance(listing, dict) else None
+    objects = parts["listing"]
     for key in objects if isinstance(objects, list) else []:
         match = re.fullmatch(r"gcode_macro\s+(\S+)", key, re.I) if isinstance(key, str) else None
         if match:
@@ -115,6 +114,10 @@ async def inventory(p, upstream, now):
         "state": ("available" if objects else "empty") if isinstance(objects, list) else "unavailable",
         "count": len(objects) if isinstance(objects, list) else 0,
     }
+    if isinstance(objects, list):
+        skipped = sum(not isinstance(name, str) for name in objects)
+        if skipped:
+            sources["objects"].update(state="partial", count=len(objects) - skipped, skipped=skipped)
     handlers = {}
     hints = LOCAL / (p.name + ".handlers.json")
     if hints.exists():

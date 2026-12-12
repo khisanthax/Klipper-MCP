@@ -2,6 +2,16 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T17:11-05:00 · Pass 25 · Critical review
+
+- Continued the [Pass 24 review](REVIEW_REPORT.md#25--critical-review) in the same change set. Fixed a repeated object read in transport, commands and discovery. Preserved valid commands on damaged pages, isolated malformed optional metadata, exposed untimed log gaps and retained trigger text. New failure cases are in [operational tests](tests/test_operational.py).
+- 217 interim and 219 final Windows tests passed. Lint, format, dependencies, schema and catalog comparison, demo, 101 source reads and two loopback recovery runs passed. Updated architecture, operator notes, changelog, test plan, matrix, known issues, roadmap and review. Existing downloads are unchanged. Next check clean public sources and CI. [#6](https://github.com/khisanthax/Klipper-MCP/issues/6) and [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) remain open.
+
+## 2026-12-12T17:11-05:00 · Pass 24 · Operational adoption
+
+- From [85cd49d](https://github.com/khisanthax/Klipper-MCP/commit/85cd49d6ada4c2cccecd8e08d6e3adb8e1a6921d), verified two fresh native Codex sessions and all 18 interfaces. Installed RC4 completed 109 field reads. Added [loopback checks](scripts/operation_check.py) for three interfaces. Retained existing profiles, installation and recovery data. No live writes.
+- [Short incident windows](REVIEW_REPORT.md#24--operational-adoption) missed three shutdowns. Two fixtures failed. Updated diagnostics, trends and tool descriptions. All four time-bounded outcomes were found with the patch and with the documented RC4 workaround. One interrupted job lacked an end time. Keep causal interpretation separate. Next check request duplication and continuity of partial results. [#5](https://github.com/khisanthax/Klipper-MCP/issues/5) · [#13](https://github.com/khisanthax/Klipper-MCP/issues/13).
+
 ## 2026-12-12T16:43-05:00 · Pass 23 · Installed RC4 field verification
 
 - **Scope.** Followed [0bb68bd](https://github.com/khisanthax/Klipper-MCP/commit/0bb68bd283711557c8d6dcff1a78720f552d9992) with an authorized switch to [RC4](https://github.com/khisanthax/Klipper-MCP/commit/0c9a204e34c671d05fd15ad34caf9c9146cd1d7a). Two fresh Codex sessions using saved settings launched the installed interpreter and server, discovered all 18 tools, reached five real controllers and read the expected backup listings. Earlier sessions can retain their old process.

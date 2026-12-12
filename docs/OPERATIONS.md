@@ -35,6 +35,12 @@ Only `url` is essential. Profile names use letters, numbers, underscores and das
 4. Log sources include console, klippy, moonraker, journal, recorder and other filenames under logs. Since is inclusive and before exclusive in Unix seconds. Window controls bytes from the tail of a file. Filter expressions are case insensitive. Untimed lines are excluded when a time bound is present. Unzoned ISO dates are assumed UTC. Use the full file or journal when clock alignment matters. Current sensors cannot identify a past cause alone.
 5. Use history, trends and configuration history to compare good and failed jobs. Correlate service start times and software versions via discover overview, machine system_info, update status with refresh disabled and SSH Git history when available. Trends counts explicit error-line matches only. Logs can roll over and multiple lines can represent one incident.
 
+### Short incident windows
+
+Choose a job from `history` first. Native Moonraker filtering requires a start later than `since` and an end earlier than `before`. **On installed RC4**, `diagnose` and `trends` inherit those filters. For a long print, set `since` one second before the job started and `before` just after its recorded end. Narrow `logs` separately if needed. An interrupted job can lack an end time. Do not invent one.
+
+**On current source**, `diagnose` and `trends` include outcomes in `[since, before)` using one bounded page. With no upper bound, a job without an end can qualify by its start. Check `examined` and `invalid_times`. Use `history` with pagination for a larger sample. Time-filtered logs report `excluded_untimed` across the scanned rows before text filtering. An empty window does not rule out a fault.
+
 ## Configuration workflow
 
 Use config-relative paths for configuration and root-prefixed paths for file_manager. Inspect includes with configuration inspect. Use loaded with a section regex to read effective definitions. Use compare for disk files and compare_loaded with other_printer and search to compare live sections. A filename match under a disabled directory does not establish an active controller.
