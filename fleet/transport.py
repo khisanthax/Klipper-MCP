@@ -6,6 +6,7 @@ import os
 import re
 import shlex
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -52,6 +53,15 @@ async def collect(tasks):
     }
 
 
+class RequestFailure(Failure):
+    """Preserve machine-readable context for local connection guidance."""
+
+    def __init__(self, message, *, status=None, reason=None):
+        super().__init__(message)
+        self.status = status
+        self.reason = reason
+
+
 class MissingCredential(Failure):
     """Never fall back to unauthenticated access for this profile."""
 
@@ -90,6 +100,30 @@ class Printer:
         self.cache = {}
         self.lock = asyncio.Lock()
         self.requests = 0
+        self._active_http = 0
+        self._retired = False
+
+    async def retire(self):
+        # New lookups already use the replacement. Let any sent request finish
+        # on the original pool, including a write awaiting acknowledgement.
+        self._retired = True
+        if not self._active_http:
+            await self.http.aclose()
+
+    def check_current(self):
+        if self._retired:
+            raise Failure("Profile changed. Request not dispatched. Refresh the printer selection.")
+
+    @asynccontextmanager
+    async def connection(self):
+        self.check_current()
+        self._active_http += 1
+        try:
+            yield self.http
+        finally:
+            self._active_http -= 1
+            if self._retired and not self._active_http:
+                await self.http.aclose()
 
     def edit(self):
         # HTTPX canonicalizes case and default ports. Ignore trailing slash.
@@ -102,25 +136,30 @@ class Printer:
             raise ValueError("Supply an endpoint path beginning with /")
         self.requests += 1
         try:
-            r = await self.http.request(
-                method,
-                self.url + path,
-                params=params,
-                json=body,
-                headers={**self.headers, **(headers or {})},
-                timeout=timeout,
-                **kwargs,
-            )
+            async with self.connection() as client:
+                r = await client.request(
+                    method,
+                    self.url + path,
+                    params=params,
+                    json=body,
+                    headers={**self.headers, **(headers or {})},
+                    timeout=timeout,
+                    **kwargs,
+                )
         except httpx.HTTPError as e:
-            raise Failure(
-                f"{self.name} {type(e).__name__} on {method} {path.split('?')[0]}. Outcome unknown if submitted. No retry."
+            raise RequestFailure(
+                f"{self.name} {type(e).__name__} on {method} {path.split('?')[0]}. Outcome unknown if submitted. No retry.",
+                reason="timeout" if isinstance(e, httpx.TimeoutException) else "connection",
             ) from None
         if not r.is_success:
             try:
                 msg = r.json().get("error", {}).get("message", "")
             except (ValueError, AttributeError):
                 msg = ""
-            raise Failure(f"HTTP {r.status_code} {method} {path.split('?')[0]} {safe(msg)[:450]}")
+            raise RequestFailure(
+                f"HTTP {r.status_code} {method} {path.split('?')[0]} {safe(msg)[:450]}",
+                status=r.status_code,
+            )
         if raw:
             return r
         if r.status_code == 204:
@@ -128,7 +167,10 @@ class Printer:
         try:
             data = r.json()
         except ValueError:
-            raise Failure("Expected JSON. Use file transfer for binary data.") from None
+            message = "Expected JSON. Use file transfer for binary data."
+            if method.upper() not in ("GET", "HEAD"):
+                message += " Outcome unknown if submitted. No retry."
+            raise RequestFailure(message, reason="format") from None
         if isinstance(data, dict):
             if data.get("error"):
                 raise Failure(safe(data["error"])[:550])
@@ -156,17 +198,21 @@ class Printer:
 
     async def rpc(self, method, params=None, timeout=30, watch=0, follow=None):
         """One or two ordered calls on a socket. Observe broadcasts, never infer causality."""
+        self.check_current()
         sent = False
         events = []
 
         async def exchange(ws, ident, name, args):
             nonlocal sent
+            self.check_current()
             self.requests += 1
             sent = True
             await ws.send(json.dumps(dict(jsonrpc="2.0", method=name, params=args or {}, id=ident)))
             while True:
                 row = json.loads(await ws.recv())
-                if row.get("id") == ident:
+                if type(row.get("id")) is int and row["id"] == ident:
+                    if ("result" in row) == ("error" in row):
+                        raise Failure("Invalid WebSocket reply, outcome unknown after dispatch. No retry.")
                     if "error" in row:
                         raise Failure(f"{safe(row['error'])[:500]} Events: {safe(events[-5:])[:500]}")
                     return row.get("result")
@@ -205,6 +251,7 @@ class Printer:
             raise Failure(f"WebSocket {type(e).__name__}, {outcome}. No retry.") from None
 
     async def ssh(self, command, timeout=20):
+        self.check_current()
         if not self.profile.get("ssh"):
             raise Failure("No SSH route configured")
         args = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5"]
@@ -276,7 +323,7 @@ class Fleet:
             self.version = version
             for item in old.values():
                 if item not in self.clients.values():
-                    await item.http.aclose()
+                    await item.retire()
         return self.clients
 
     async def get(self, name):

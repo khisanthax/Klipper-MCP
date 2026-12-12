@@ -50,3 +50,9 @@ Use `expected_sha256` on configuration writes to detect stale edits. The per-end
 ## Partial availability
 
 A missing or empty named credential excludes that profile from network access. Status and backup summaries preserve an error for it while processing usable profiles. Direct access fails before transport. Restart the host after providing environment variables. A malformed reload closes newly constructed clients without closing the prior set. Failed status queries clear stale discovery caches and preserve primary and fallback errors separately. Explicit local camera definitions retain priority without requiring a working remote camera list. Snapshot HTTP requests carry no Moonraker credentials.
+
+## Interpreting failures
+
+[Moonraker console records](https://moonraker.readthedocs.io/en/latest/external_api/server/) can be commands or responses. A submitted command may contain error text. The diagnostic summary and trends use response evidence, apply local context to candidate matches and select leads before truncating the ordinary evidence page. A routine phrase cannot erase a separate fault on the same line. `logs` keeps caller-selected regex searches and includes command text. Missing times cannot enter a time-bounded result. Untimed observations may still contribute to unbounded leads.
+
+Profile replacement retires the old HTTP client immediately for new requests and closes it once pending HTTP exchanges finish. A dropped response remains an unknown outcome. [JSON-RPC](https://www.jsonrpc.org/specification) requires a corresponding result or error. The [Moonraker script interface](https://moonraker.readthedocs.io/en/latest/external_api/printer/) documents `ok` for a successful script. The wrapper requires this acknowledgement before reporting success. Generic endpoint and socket methods remain available for nonstandard responses. An acknowledgement cannot verify motion or material state.

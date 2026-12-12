@@ -62,3 +62,11 @@ For large binary files use an absolute local_path. A download to an existing loc
 - Check `query_error` for the original status failure and `error` for a failed fallback. A later successful fresh status is a new observation. Never replay a write to see whether a connection has recovered.
 - For a named camera, a registry failure can prevent discovering a remote entry. An explicitly configured source is checked directly. A 502 or 503 is an HTTP response from that path. A timeout leaves the cause unresolved. Empty images fail even with a successful status code. Request a known alternate by name if appropriate. The server never substitutes a different view for the requested one. An image response alone cannot prove freshness.
 - A missing credential blocks that profile. Correct the variable in the client environment, restart that client and read status again. Keep secrets out of chat. Examine surrounding log lines before treating a keyword as evidence of a fault. A configured timeout can appear in the same search as a real timeout.
+
+## Checking a suspected failure
+
+Start with the time of the event and the relevant printer. Ask for `diagnose` with a topic such as `toolchange` or `communications` and a bounded interval. Read the source, time and surrounding lines using `logs`. If the summary is empty, search the original terms in the relevant log or console. A missing lead cannot rule out a fault. Check the history record and the current controller state separately. One incident may appear in several sources.
+
+For example, an AFC lane index of zero can accompany a real jam. A zero error counter is routine. An upload failure is not evidence of filament loading. Klipper connection loss can affect several subsystems. Happy Hare gate assignment alone cannot establish whether filament moved. Keep the [Klipper communication notes](https://www.klipper3d.org/FAQ.html), [AFC project](https://github.com/AFCProject/AFC-Klipper-Add-On) and [Happy Hare operating sequence](https://github.com/moggieuk/Happy-Hare/wiki/Basic-Operation) separate when comparing evidence.
+
+If a script returns an unexpected response, preserve the original result and check printer state before deciding what to do next. The server makes no automatic retry. A changed profile can require a new read on the replacement connection.

@@ -53,6 +53,15 @@ try:
         editor.buttons["Save printer"].invoke()
     assert editor.db.rows=={"fixture":{"url":"http://demo.invalid"}}
     assert "Register" in screen.note.get()
+    from installer.clients import configure, custom
+    client=custom(Path.home()/"test-client.json")
+    assert not configure([client],run,"register")[1]
+    before=client.path.read_bytes()
+    bad=Path.home()/"bad.json"
+    bad.write_text("[]")
+    assert configure([client],runtime(bad),"update")[1]
+    assert client.path.read_bytes()==before
+    assert not configure([client],run,"remove")[1]
     Path("gui-passed").touch()
 finally:
     root.destroy()

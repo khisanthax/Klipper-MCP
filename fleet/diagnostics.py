@@ -1,6 +1,7 @@
 """Evidence windows. Sensor readings are never attributed to earlier events."""
 
 import json
+import math
 import re
 import shlex
 import statistics
@@ -12,8 +13,40 @@ from .files import endpoint
 from .transport import collect, page, safe
 
 ISSUES = r"\b(?:error|fault|failed|failure|timeout|shutdown|jam|lost communication|unable|paused|warning|runout|traceback)\b|!!"
+# Candidate search stays deliberately broad. Only diagnostic summaries and
+# trends apply the context rules below. User-specified log searches stay literal.
+ISSUES += (
+    r"|\b(?:errors|faults|exceptions?|aborted|unresponsive|unauthorized|forbidden|clog|slipping|stuck"
+    r"|timed out|(?:stopped|not) responding|not heating|not (?:detected|triggered)|did not (?:trigger|respond)"
+    r"|connection (?:lost|refused|reset)|disconnected unexpectedly|permission denied|no space left"
+    r"|(?:load|unload|homing|tool.?change|transfer) (?:was )?interrupted"
+    r"|(?:disk|storage|filesystem|queue) (?:is )?full|out of (?:memory|space)"
+    r"|(?:exceed(?:s|ed)?|outside) (?:the )?(?:allowed )?tolerance"
+    r"|(?:no|insufficient) (?:filament |encoder )?(?:movement|travel)|(?:filament|selector) (?:is )?trapped"
+    r"|timer too close|out of range|must home|no trigger|triggered prior|below minimum|issue detected"
+    r"|cannot (?:reach|connect|load|unload|home)|HTTP(?:/\d+(?:\.\d+)?)?\s+[45]\d\d)\b"
+)
+_CANDIDATE = re.compile(ISSUES, re.I)
+_LABEL = r"(?:errors?|faults?|warnings?|failures?|jams?|clogs?|runouts?|timeouts?|exceptions?)"
+_ROUTINE = re.compile(
+    rf"\b(?:no|without|zero)\s+(?:(?:mcu|connection|communication|filament|encoder|active)\s+)?"
+    rf"{_LABEL}(?:\s+or\s+{_LABEL})?\b"
+    rf"|\b{_LABEL}(?:\s+(?:count|rate))?\s*[:=]\s*0(?:\.0+)?(?![\w.])"
+    rf"|\b{_LABEL}\s+(?:cleared|resolved|reset)\b"
+    r"|\b(?:jam|clog|runout)\s+(?:detection|sensor|switch)\b"
+    r"|\bshutdown\s+(?:command|duration|requested by (?:the )?user)\b"
+    r"|\b(?:configured\s+timeout|timeout\s+(?:set to|configured|is)\b|timeout\s*[:=]\s*\d+)",
+    re.I,
+)
+
+
+def is_issue(message):
+    """Identify evidence worth reviewing. Never suppress the rest of a mixed line."""
+    return bool(_CANDIDATE.search(_ROUTINE.sub(" ", message)))
+
+
 TOPICS = {
-    "toolchange": r"MMU|AFC|tool.?change|lane|filament|buffer|spool|load|unload|purge|cutter|extruder|^T\d+",
+    "toolchange": r"(?<![a-z])(?:MMU|AFC|tool.?change|lane|(?:un)?load)|filament|buffer|spool|purge|cutter|extruder|^T\d+",
     "first_layer": r"probe|mesh|gantry|z_tilt|offset|homing|eddy|cartographer|print_start|start_print",
     "communications": r"canbus|can0|mcu|retransmit|disconnect|serial|communication|usb|timer too close",
     "thermal": r"heater|temperature|thermistor|adc|extruder|fan",
@@ -67,6 +100,9 @@ async def logs(
     limit=30,
     offset=0,
     window=131072,
+    *,
+    issue_only=False,
+    collect_leads=False,
 ):
     if window < 1:
         raise ValueError("window must be positive")
@@ -75,7 +111,25 @@ async def logs(
         events = (await p.request("/server/gcode_store", params={"count": max(500, limit + offset)}))[
             "gcode_store"
         ]
-        lines = [(r["time"], r["message"]) for r in events]
+        lines = []
+        skipped = untimed = 0
+        for event in events:
+            if not isinstance(event, dict) or not isinstance(event.get("message"), str):
+                skipped += 1
+                continue
+            stamp = event.get("time")
+            try:
+                if type(stamp) not in (int, float) or not math.isfinite(stamp):
+                    raise ValueError
+                datetime.fromtimestamp(stamp, UTC)
+            except (ValueError, OverflowError, OSError):
+                stamp = None
+                untimed += 1
+            lines.append((stamp, event["message"], event.get("type") != "command"))
+        if skipped or untimed:
+            notes.append(
+                f"Skipped {skipped} malformed console entries. {untimed} untimed entries excluded from time filters."
+            )
     else:
         if source == "journal":
             res = await p.ssh(
@@ -117,24 +171,36 @@ async def logs(
                 row = json.dumps(
                     {k: sample.get(k) for k in ("received_eastern", "kind", "message", "state")}
                 )
-            lines.append((event_time(row), row))
+            lines.append((event_time(row), row, True))
         if invalid:
             notes.append(f"Skipped {invalid} incomplete or invalid recorder rows.")
         notes.append("Unzoned ISO dates assumed UTC. Untimed lines excluded from time filters.")
     matches = []
-    for t, line in lines:
+    leads = []
+    for t, line, reported in lines:
         if since is not None and (t is None or t < since):
             continue
         if before is not None and (t is None or t >= before):
             continue
         if all(not x or re.search(x, line, re.IGNORECASE) for x in (pattern, severity, component)):
-            matches.append(
-                {
-                    "utc": datetime.fromtimestamp(t, UTC).isoformat() if t is not None else None,
-                    "message": safe(line),
-                }
-            )
-    return {"source": source, "order": "newest first", "notes": notes, **page(matches[::-1], offset, limit)}
+            row = {
+                "utc": datetime.fromtimestamp(t, UTC).isoformat() if t is not None else None,
+                "message": safe(line),
+            }
+            lead = (issue_only or collect_leads) and reported and is_issue(row["message"])
+            if lead or not issue_only:
+                matches.append(row)
+            if collect_leads and lead:
+                leads.append(row)
+    result = {
+        "source": source,
+        "order": "newest first",
+        "notes": notes,
+        **page(matches[::-1], offset, limit),
+    }
+    if collect_leads:
+        result["_leads"] = leads[-limit:]
+    return result
 
 
 async def jobs(p, limit=50, offset=0, since=None, before=None):
@@ -168,7 +234,7 @@ async def jobs(p, limit=50, offset=0, since=None, before=None):
 
 async def diagnose(p, topic, detail=False, since=None, before=None):
     regex = TOPICS.get(topic, ISSUES if topic == "general" else topic)
-    matches = ISSUES + "|" + regex
+    matches = ISSUES if topic == "general" else ISSUES + "|" + regex
     probe = await collect({"objects": p.objects()}) if topic != "services" else {"objects": []}
     objects = probe["objects"] if isinstance(probe["objects"], list) else []
     wanted = {
@@ -237,36 +303,45 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
     if topic == "services" and p.profile.get("ssh"):
         sources.append("journal")
     for source in sources:
-        tasks[source] = logs(p, source, matches, since, before, limit=35 if detail else 6)
+        tasks[source] = logs(
+            p, source, matches, since, before, limit=35 if detail else 6, collect_leads=True
+        )
     evidence = await collect(tasks)
     if not isinstance(probe["objects"], list):
         evidence["discovery"] = probe["objects"]
     if not detail:
-        if "system_info" in evidence.get("system", {}):
-            evidence["system"] = evidence["system"]["system_info"].get("service_state")
-        if "version_info" in evidence.get("versions", {}):
+        for key in ("system", "versions", "host"):
+            if key in evidence and not isinstance(evidence[key], dict):
+                evidence[key] = {"error": "Unexpected service response"}
+        system = evidence.get("system", {}).get("system_info")
+        versions = evidence.get("versions", {}).get("version_info")
+        if isinstance(system, dict):
+            evidence["system"] = system.get("service_state")
+        if isinstance(versions, dict):
             evidence["versions"] = {
-                k: v.get("version") for k, v in evidence["versions"]["version_info"].items()
+                k: v.get("version") if isinstance(v, dict) else None for k, v in versions.items()
             }
         if "host" in evidence:
             evidence["host"] = {
                 k: (v[-1:] if isinstance(v, list) else v) for k, v in evidence["host"].items()
             }
     obj = evidence.get("objects", {})
-    if "bed_mesh" in obj:
-        evidence["mesh_summary"] = mesh_summary(obj["bed_mesh"])
+    if isinstance(obj, dict) and "bed_mesh" in obj:
+        try:
+            evidence["mesh_summary"] = mesh_summary(obj["bed_mesh"])
+        except (AttributeError, TypeError, ValueError, ArithmeticError):
+            evidence["mesh_summary"] = {"available": False, "reason": "Invalid mesh samples"}
         if not detail:
             del obj["bed_mesh"]
     signals = Counter()
     timed = []
     for source in sources:
-        for row in evidence[source].get("items", []):
-            if re.search(ISSUES, row["message"], re.IGNORECASE):
-                if row["utc"]:
-                    timed.append((row["utc"], source, row["message"][:160]))
-                for k, v in TOPICS.items():
-                    if re.search(v, row["message"], re.IGNORECASE):
-                        signals[k] += 1
+        for row in evidence[source].pop("_leads", []):
+            if row["utc"]:
+                timed.append((row["utc"], source, row["message"][:160]))
+            for k, v in TOPICS.items():
+                if re.search(v, row["message"], re.IGNORECASE):
+                    signals[k] += 1
     if not detail:
         for src in sources:
             for row in evidence[src].get("items", []):

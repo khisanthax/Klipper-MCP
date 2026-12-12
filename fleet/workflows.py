@@ -5,7 +5,7 @@ import json
 import re
 from collections import Counter
 
-from .diagnostics import ISSUES, jobs, logs
+from .diagnostics import ISSUES, is_issue, jobs, logs
 from .files import diff
 from .transport import collect, safe
 
@@ -72,7 +72,7 @@ def changes(rows):
     unnumbered = 0
     for event in rows:
         msg = event["message"]
-        if not re.search(ISSUES, msg, re.I):
+        if not is_issue(msg):
             continue
         index = re.search(
             r"(?:tool[ _-]?change|swap)(?:\s+(?:no\.?|number|count))?\s*[#:=]?\s*(\d+)", msg, re.I
@@ -88,7 +88,7 @@ async def trends(p, limit, since, before, window, source):
     sample = await collect(
         {
             "jobs": jobs(p, limit, 0, since, before),
-            "events": logs(p, source, ISSUES, since, before, limit=limit, window=window),
+            "events": logs(p, source, ISSUES, since, before, limit=limit, window=window, issue_only=True),
         }
     )
     data = sample["jobs"].get("jobs", [])

@@ -1,0 +1,53 @@
+# Follow-up synthetic evaluation after freezing the rules. No tuning on these cases.
+[Klipper]
++ !! Endstop still triggered after retract
++ Heater chamber is not heating at expected rate
++ MCU transport stopped responding
++ [ERROR] Unable to read stepper driver register
++ Toolhead position outside allowed tolerance
++ Homing ended with a motor stall
+- MCU status ready, bytes_invalid=0
+- Heater watchdog timeout set to 90
+- Homing finished without warnings
+- Toolhead movement tests passed
+- Scheduled shutdown requested by user
+- Endstop check complete, errors: 0
+[Moonraker]
++ POST /printer/objects/query HTTP/1.1 504
++ [server.py] Klippy connection lost during subscription
++ [authorization] Authentication rejected
++ [database] No space left on device
++ [server] Upstream connection reset during read
++ Update component raised an exception
+- [server] ready to accept websocket connections
+- [history] database backup complete
+- New subscription opened, timeout=45
+- [authorization] authenticated
+- [update] last failure resolved
+- HTTP/1.1 204 No Content
+[AFC]
++ AFC_lane lane0: unable to clear hub
++ AFC filament slipping during load
++ AFC transfer was interrupted while changing tools
++ AFC_LANE warning: stalled feeder
++ AFC: extruder sensor did not trigger on retry
++ AFC tool has no assigned lane
+- AFC hub clear after normal unload
+- AFC lane 0 prep sensor enabled
+- AFC runout detection configured for active lane
+- AFC cutter cycle finished with zero errors
+- AFC lane status: not loaded
+- AFC lane reset completed
+[Happy Hare]
++ MMU gate 5 jam during retract
++ MMU selector homing aborted at startup
++ MMU filament stuck at gear
++ MMU: no encoder movement measured
++ MMU encoder validation failed on tool swap
++ MMU expected filament but gate reported empty
+- MMU mapped tool 2 to gate 0
+- MMU gate 0 load successful
+- MMU encoder reports no faults
+- MMU statistics, toolchanges=6, failures=0
+- MMU clog detection settings restored
+- MMU paused by operator

@@ -30,6 +30,8 @@ jobs:
       - run: ruff format --check .
       - run: python -m pytest -q
       - run: python -m scripts.demo
+      - run: python -m scripts.diagnostic_check
+      - run: python -m scripts.soak --mixed --calls 100
       - run: python -m scripts.review --history
       - run: python -m pip install build uv
       - run: python -m build

@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T13:48-05:00 · Passes 19–21 · Diagnostics and practical reliability
+
+- **Pass 19.** Starting at [2e4ad1d](https://github.com/khisanthax/Klipper-MCP/commit/2e4ad1d4c6284dbc19d0a257f131e42fa2d410f9), added 168 synthetic cases and scripts/diagnostic_check.py. Corrected noisy context, echoed commands, missed events and topic counts in fleet/diagnostics.py and workflows.py. On 48 later messages, 20 of 24 faults detected and one routine message flagged, versus six and six previously. Kept the misses in the [review](REVIEW_REPORT.md#19--diagnostic-evidence). Field accuracy remains unknown.
+- **Pass 20.** Extended scripts/soak.py and CI. Corrected untrustworthy acknowledgements, stale connections and empty status in transport, actions, files and discovery. A development run recovered on all 2,500 next requests in 50,000 simulated calls. [Benchmark follow-up](https://github.com/khisanthax/Klipper-MCP/issues/5). No automatic retry.
+- **Pass 21.** Updated installer and setup guidance, connection messages, profile validation, desktop and installed checks, progress and estimate handling. Reviewed architecture, operations, test plan, known issues, roadmap and capability matrix. 212 Windows tests passed after 13 setup and six additional review failures. All 18 tools and both catalogs retained. No live access, migration or license choice.
+- **Next.** Verify RC4 in a clean build, test the available [desktop clients](https://github.com/khisanthax/Klipper-MCP/issues/10) and review [release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6). Multi-day observation, field samples, desktop accounts, physical qualification, licensing and signing remain open.
+
 ## 2026-12-12T11:19-05:00 · Pass 18 · Verify the public RC3 download
 
 - **Release and evidence.** Published [v1.0.0-rc.3](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) from [7b346be](https://github.com/khisanthax/Klipper-MCP/commit/7b346be0406b41bbdf17dcbecbacae19ed7e55f5) after [Windows, macOS and Ubuntu checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48996248831). All four anonymous downloads matched. Compared 81 source files and repeated install, windowed profile save, lifecycle, simulated status and uninstall using the downloaded setup. No active installation change.

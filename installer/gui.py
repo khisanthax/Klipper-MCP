@@ -134,6 +134,11 @@ class Manager:
             )
         selected = [self.clients[k] for k in keys]
         run = replace(self.run, profiles=Path(self.profiles.get()).expanduser().resolve())
+        if operation != "remove" and not run.profiles.is_file():
+            return messagebox.showinfo(
+                "Set up a printer",
+                "Open Printers, enter a name and Moonraker URL and choose Save printer. Or browse to an existing profile file.",
+            )
         summary = "\n".join(f"{c.label}  ·  {c.path}" for c in selected)
         details = (
             "Remove only the selected registrations?"

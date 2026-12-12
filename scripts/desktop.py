@@ -23,7 +23,8 @@ exports.activate = () => {};
 exports.run = async () => {
   if (require('os').homedir().toLowerCase() !== home.toLowerCase()) throw Error('Unexpected editor home');
   const installed = fs.existsSync(path.join(home, 'registered'));
-  const report = {api: v.version, count: 0, called: false};
+  const report = {api: v.version, count: 0, called: false,
+                  copilotChatExtension: !!v.extensions.getExtension('GitHub.copilot-chat')};
   await delay(4000);
   if (installed && (await v.commands.getCommands(true)).includes('workbench.mcp.listServer'))
     v.commands.executeCommand('workbench.mcp.listServer');
@@ -36,7 +37,12 @@ exports.run = async () => {
         v.lm.invokeTool(status.name, {input: {}, toolInvocationToken: undefined}),
         delay(20000).then(() => null)
       ]);
-      report.called = ['standby','printing','bench','enclosed'].every(s => JSON.stringify(result).includes(s));
+      report.called = (result?.content || []).some(part => {
+        try {
+          const data = typeof part.value === 'string' ? JSON.parse(part.value) : part.value;
+          return data?.printers?.bench?.job === 'standby' && data?.printers?.enclosed?.job === 'printing';
+        } catch { return false; }
+      });
       break;
     }
     await delay(1000);
@@ -157,6 +163,10 @@ def check(app, exe, bundle, home, server):
                 }
                 report["schemas"] = len(schemas)
                 report["status_schema"] = "fleet_status" in schemas
+            else:
+                report["cached_status_file"] = any(
+                    home.glob(".cursor/projects/*/mcps/user-klipper_fleet/tools/fleet_status.json")
+                )
         report["both_paths"] = set(server.hits) == {
             f"/{name}/printer/objects/query" for name in ("bench", "enclosed")
         }

@@ -1,0 +1,45 @@
+# Frozen challenge set. + fault evidence, - routine or explicitly clear.
+[Klipper]
++ mcu 'tool': Timer too close
++ Heater heater_bed not heating at expected rate
++ probe: samples exceed tolerance
++ MCU 'main' is unresponsive
++ Error count: 0, but probe failed to deploy
+- stepper_x: position error = 0.00
+- mcu 'main' no faults detected
+- probe: 3 samples accepted
+- WARNING: calibration file already exists
+- shutdown duration: 0.1s
+[Moonraker]
++ Websocket handshake timed out
++ [history] disk full
++ HTTP/1.1 502 Bad Gateway
++ Unable to bind listening socket
++ Connection reset by peer
+- [server] request timeout is 60s
+- No warning reported during startup
+- [update_manager] Download complete
+- websocket client closed cleanly
+- error rate: 0%
+[AFC]
++ lane 3: filament jam after hub
++ AFC stepper: no filament movement detected
++ AFC toolhead sensor failed to clear
++ AFC unload interrupted on lane 5
++ AFC motor timeout after 15s
+- AFC runout switch ready
+- toolchange #22: no failures detected
+- AFC gate sensor: filament present
+- AFC buffer fault cleared
+- AFC timeout configured for lane 3
+[Happy Hare]
++ MMU encoder: insufficient movement during load
++ MMU gate 4 filament trapped in extruder
++ MMU tool change #17 failed after two attempts
++ MMU runout on active gate
++ MMU unable to park filament
+- MMU jam detection sensitivity = 8
+- MMU selector reached target
+- MMU manual pause requested
+- MMU spool assignment unchanged
+- MMU load complete without error

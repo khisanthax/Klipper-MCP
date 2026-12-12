@@ -247,7 +247,8 @@ async def test_socket():
         async for msg in ws:
             call = json.loads(msg)
             await ws.send(json.dumps({"method": "notify_gcode_response", "params": ["ok"]}))
-            await ws.send(json.dumps({"id": call["id"], "result": call["method"]}))
+            result = "ok" if call["method"] == "printer.gcode.script" else call["method"]
+            await ws.send(json.dumps({"id": call["id"], "result": result}))
 
     async with serve(handle, "127.0.0.1", 0) as svc:
         p = Printer("test", {"url": f"http://127.0.0.1:{svc.sockets[0].getsockname()[1]}"})

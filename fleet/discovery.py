@@ -1,4 +1,5 @@
 import json
+import math
 import re
 from datetime import UTC, datetime
 
@@ -92,6 +93,9 @@ async def status(p, detail=False):
         )
     try:
         s = await p.query(fields)
+        if not isinstance(s, dict) or not any(isinstance(s.get(k), dict) and s[k] for k in fields):
+            raise ValueError("No usable printer status objects")
+        s = {k: v for k, v in s.items() if isinstance(v, dict)}
     except Exception as e:
         p.cache.clear()
         try:
@@ -107,7 +111,12 @@ async def status(p, detail=False):
     if state != "ready":
         p.cache.clear()
     stats = s.get("print_stats", {})
-    d = s.get("display_status", {}).get("progress") or s.get("virtual_sdcard", {}).get("progress")
+    d = None
+    for key in ("display_status", "virtual_sdcard"):
+        value = s.get(key, {}).get("progress")
+        if type(value) in (int, float) and 0 <= value <= 1:
+            d = value
+            break
     out = {
         "klipper": state,
         "job": stats.get("state"),
@@ -127,8 +136,14 @@ async def status(p, detail=False):
         "hotend": s.get("extruder", {}),
         "bed": s.get("heater_bed", {}),
     }
-    if d and 0 < d <= 1 and stats.get("state") == "printing" and stats.get("print_duration"):
-        out["linear_eta_seconds"] = round(stats["print_duration"] * (1 - d) / d)
+    duration = stats.get("print_duration")
+    if d and stats.get("state") == "printing" and type(duration) in (int, float) and duration > 0:
+        try:
+            eta = duration * (1 - d) / d
+            if math.isfinite(eta):
+                out["linear_eta_seconds"] = round(eta)
+        except OverflowError:
+            pass
     if detail:
         out["objects"] = s
         out.update(

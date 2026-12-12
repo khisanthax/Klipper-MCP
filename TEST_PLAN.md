@@ -70,3 +70,16 @@ On Windows run `python -m scripts.desktop vscode "PATH_TO_CODE_EXE" "PATH_TO_INS
 Repeat with `cursor` and Cursor.exe. Wait for automatic discovery. Do not sign in. Matching schema files in the new home prove enumeration only. Incomplete qualification exits unsuccessfully even when registration or the schema count succeeds. No changes to the operator's integrations are required. In a future authorized account session record the same discovery, invocation and removal checks, preserving the difference between an account block and an MCP failure.
 
 Use `python -m scripts.soak --calls 1000` for a repeatable stdio exercise. Optionally add `--bundle "INSTALLATION_FOLDER"` to test installed Windows server code. The ten labeled keyword examples run against the source checkout. Compare initialization, first and warm calls, compact structured bytes, per-path counts, primary and fallback errors, and next-call recovery. The test does not measure days of uptime or physical performance.
+
+## Diagnostic and recovery regression
+
+Run `python -m scripts.diagnostic_check` from the source tree. Cases are authored synthetic messages. The evaluator compares the frozen RC3 keyword expression with the public diagnostic function's timestamped leads. Each case gets a fresh simulated console with one timestamped response. No profile, credential or model is needed. Multi-source and noise tests are separate.
+
+- [Development messages](tests/diagnostic_development.txt) exercise symptom classes, explicit negatives, counts and setup messages.
+- [Challenge messages](tests/diagnostic_challenge.txt) were set aside for the first evaluation, then inspected during the second pass. Their final scores are regression evidence.
+- [Review messages](tests/diagnostic_review.txt) were added after freezing the revised rules. No rule was changed in response to this set. These messages came from the same author, so they cannot establish field accuracy.
+- [Integration tests](tests/test_diagnostic_cases.py) cover command echoes, compact and detailed reports, recorded events, overlapping sources, mixed messages, malformed input and exclusive end times.
+
+Run `python -m scripts.soak --mixed --calls 100` for a short cycle. For the sustained run use `--calls 50000`. Add `--bundle "INSTALLATION_FOLDER"` to exercise a Windows bundle. Each block of 20 calls ends with a fault and a new request that must recover. Rotate gateway errors, connection closure, invalid JSON and two unusable status shapes. Count incoming queries, fallback reads, connections and recovered calls. Keep the original single-outage mode for comparisons. The keyword sample is evaluated in the checkout even in bundle mode. Timing includes loopback overhead. Do not interpret call volume as days of uptime.
+
+Use `python -m pytest -q tests/test_connection_cycles.py tests/test_setup_recovery.py` for repeated WebSocket loss, malformed acknowledgements, replacement of a profile during a pending reply, connection guidance and client-file preservation. All writes are simulated or restricted to disposable local files. The CI workflow repeats the diagnostic report and short mixed cycle on each platform.

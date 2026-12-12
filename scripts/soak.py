@@ -7,6 +7,7 @@ import statistics
 import sys
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 from threading import Lock, Thread
 
@@ -39,7 +40,7 @@ async def labels():
                 "gcode_store": [{"time": idx + 1, "message": msg} for idx, (msg, _) in enumerate(cases)]
             }
 
-    rows = await logs(Console(), "console", ISSUES)
+    rows = await logs(Console(), "console", ISSUES, issue_only=True)
     found = {row["message"] for row in rows["items"]}
     return {
         key: [msg for msg, label in cases if label == truth and (msg in found) == match]
@@ -56,29 +57,61 @@ def elapsed(start):
     return round((time.perf_counter() - start) * 1000, 2)
 
 
-async def run(count, bundle=None):
+FAULTS = ("gateway", "disconnect", "broken_json", "empty_status", "missing_status")
+
+
+async def run(count, bundle=None, mixed=False):
     class Model(SimulatedMoonraker):
+        protocol_version = "HTTP/1.1" if mixed else "HTTP/1.0"
+        disable_nagle_algorithm = True
+
+        def setup(self):
+            super().setup()
+            with self.server.mutex:
+                self.server.connections += 1
+
+        def send_data(self, data):
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
         def do_POST(self):
             name = self.path.split("/")[1]
             with self.server.mutex:
                 self.server.hits[name] += 1
             if name == "enclosed" and self.server.outage:
                 self.rfile.read(int(self.headers["Content-Length"]))
-                self.send_error(503)
+                match self.server.outage:
+                    case "disconnect":
+                        self.close_connection = True
+                    case "broken_json":
+                        self.send_data(b'{"result":')
+                    case "empty_status":
+                        self.send_data(b'{"result":{"status":{}}}')
+                    case "missing_status":
+                        self.send_data(b'{"result":{"status":null}}')
+                    case _:
+                        self.send_error(503)
             else:
                 super().do_POST()
 
         def do_GET(self):
             if self.path == "/enclosed/server/info" and self.server.outage:
                 self.server.hits["fallback"] += 1
-                self.send_error(502)
+                if self.server.outage == "gateway":
+                    self.send_error(502)
+                else:
+                    self.send_data(b'{"result":{"klippy_state":"disconnected"}}')
             else:
                 self.send_error(404)
 
     with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), Model) as server:
         server.mutex = Lock()
         server.hits = {"bench": 0, "enclosed": 0}
-        server.outage = False
+        server.outage = None
+        server.connections = 0
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             profiles = Path(tmp) / "printers.json"
@@ -100,10 +133,12 @@ async def run(count, bundle=None):
                 setup = elapsed(start)
                 durations = []
                 sizes = []
-                outages = recoveries = 0
+                faults = Counter()
+                recovered = Counter()
                 for i in range(count):
                     previous = server.outage
-                    server.outage = i % 20 == 18
+                    kind = FAULTS[(i // 20) % len(FAULTS)] if mixed else "gateway"
+                    server.outage = kind if i % 20 == 18 else None
                     clock = time.perf_counter()
                     result = await session.call_tool("fleet_status", {})
                     durations.append(elapsed(clock))
@@ -111,21 +146,37 @@ async def run(count, bundle=None):
                     data = result.structuredContent["printers"]
                     assert data["bench"]["job"] == "standby"
                     if server.outage:
-                        assert "HTTP 503" in data["enclosed"]["query_error"], data["enclosed"]
-                        assert "HTTP 502" in data["enclosed"]["error"]
-                        outages += 1
+                        bad = data["enclosed"]
+                        assert "query_error" in bad and "job" not in bad, bad
+                        if kind == "gateway":
+                            assert "HTTP 503" in bad["query_error"] and "HTTP 502" in bad["error"]
+                        else:
+                            assert bad["klipper"] == "disconnected"
+                            if kind == "broken_json":
+                                assert "Expected JSON" in bad["query_error"]
+                            if kind in ("empty_status", "missing_status"):
+                                assert "No usable" in bad["query_error"]
+                            if kind == "disconnect":
+                                assert "No retry" in bad["query_error"]
+                        faults[kind] += 1
                     else:
                         assert data["enclosed"]["job"] == "printing"
-                        recoveries += int(previous)
+                        if previous:
+                            recovered[previous] += 1
                     sizes.append(len(json.dumps(result.structuredContent, separators=(",", ":")).encode()))
                 assert server.hits == {"bench": count, "enclosed": count, "fallback": count // 20}
+                assert faults == recovered and sum(faults.values()) == count // 20
                 return {
                     "simulation": True,
+                    "elapsed_seconds": round(time.perf_counter() - start, 2),
+                    "http_connections": server.connections,
+                    "fault_counts": dict(faults),
+                    "recoveries_by_fault": dict(recovered),
                     "setup_and_list_ms": setup,
                     "calls": count,
                     "http": server.hits,
-                    "outages": outages,
-                    "next_call_recoveries": recoveries,
+                    "outages": sum(faults.values()),
+                    "next_call_recoveries": sum(recovered.values()),
                     "first_ms": durations[0],
                     "warm_median_ms": statistics.median(durations[1:]),
                     "warm_p95_ms": round(
@@ -142,9 +193,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calls", type=int, default=500)
     parser.add_argument("--bundle", type=Path)
+    parser.add_argument(
+        "--mixed", action="store_true", help="Keep connections open and rotate five fault types"
+    )
     args = parser.parse_args()
     if args.calls < 20 or args.calls % 20:
         parser.error("Use a positive multiple of 20 for complete outage and recovery cycles.")
     print(
-        json.dumps(asyncio.run(run(args.calls, args.bundle.resolve() if args.bundle else None)), indent=2)
+        json.dumps(
+            asyncio.run(run(args.calls, args.bundle.resolve() if args.bundle else None, args.mixed)),
+            indent=2,
+        )
     )

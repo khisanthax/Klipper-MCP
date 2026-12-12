@@ -316,7 +316,8 @@ async def camera(p, name):
             path="/api/frame.jpeg", query=urlencode({"src": parse_qs(u.query)["src"][0]})
         ).geturl()
     try:
-        r = await p.http.get(url, timeout=12)
+        async with p.connection() as client:
+            r = await client.get(url, timeout=12)
     except httpx.HTTPError as e:
         raise Failure(f"Snapshot failed: {type(e).__name__}") from None
     if not r.is_success or not r.headers.get("content-type", "").startswith("image/"):

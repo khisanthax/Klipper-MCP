@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 from fleet.discovery import catalog
 from fleet.locking import settings_lock
-from fleet.transport import Printer
+from fleet.transport import Printer, RequestFailure
 
 
 class ProfileError(ValueError):
@@ -149,6 +149,25 @@ class Profiles:
             Path(temp.name).unlink(missing_ok=True)
 
 
+def connection_hint(exc):
+    # Never show the server response, credentials or address in a dialog.
+    if exc.reason == "timeout":
+        return "Moonraker timed out. Check the network and that the printer host is running."
+    if exc.reason == "connection":
+        return "Cannot connect. Check the printer address, port, network and HTTPS settings."
+    if exc.status == 401:
+        return "Moonraker requires authentication (401). Check the variable name and restart the manager after setting it."
+    if exc.status == 403:
+        return "Access denied (403). Check Moonraker permissions and the configured credential."
+    if exc.status in (502, 503, 504):
+        return f"Service unavailable ({exc.status}). Check Moonraker and any web proxy."
+    if exc.status is not None and 300 <= exc.status < 400:
+        return "The address redirected. Use the final Moonraker base URL, including http or https."
+    if exc.status is not None and exc.status != 404:
+        return f"Moonraker request returned HTTP {exc.status}. Check the server status."
+    return "Check the Moonraker address and port. A web interface page cannot provide server information."
+
+
 async def probe(name, row, transport=None, ssh=False):
     validate(name, row)
     for k in ("api_key_env", "bearer_env"):
@@ -192,5 +211,9 @@ async def probe(name, row, transport=None, ssh=False):
                 + ("  ·  " + ", ".join(kinds) if kinds else "")
                 + ("\nIncomplete sources — " + ", ".join(missing) if missing else "")
             )
+    except RequestFailure as exc:
+        raise ProfileError(connection_hint(exc)) from None
+    except TimeoutError:
+        raise ProfileError("The connection test timed out. Check the printer host and network.") from None
     finally:
         await p.http.aclose()

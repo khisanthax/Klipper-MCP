@@ -61,6 +61,10 @@ async def execute(p, script, params=None, wait_moves=False, verify=None, timeout
         }
     else:
         raise ValueError("Choose ws or http")
+    # Moonraker documents "ok" for printer.gcode.script. An HTTP success
+    # or a matching RPC id alone cannot establish script acknowledgement.
+    if reply.get("result") != "ok":
+        raise Failure("Unexpected script reply, outcome unknown after dispatch. No retry.")
     out = {
         **reply,
         "script_acknowledged": True,

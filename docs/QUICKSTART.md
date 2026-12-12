@@ -48,3 +48,16 @@ Start a new conversation with your client and ask “Use fleet_status to tell me
 - For removal, use the **AI clients** tab to select registrations and click **Remove** before uninstalling Klipper MCP from Windows **Installed apps**. Shared profiles and backups remain available. Remove them separately only if you no longer need them.
 
 See [detailed client settings](CLIENTS.md) and [tool examples](OPERATIONS.md).
+
+## If Test & discover fails
+
+| What you see | What to check |
+| --- | --- |
+| Authentication required (401) | Check the variable name, set its value privately and restart the manager and AI app. Never paste a key into chat. |
+| Access denied (403) | Review the permissions for the connection with the printer administrator. |
+| Address, redirect or port | Use the final Moonraker base address. Remove dashboard pages and fragments. A browser displaying the printer UI alone does not confirm the API address. |
+| Service unavailable (502, 503 or 504) | Check whether Moonraker and any web proxy are running. |
+| Connection timed out | Confirm the host is reachable on your network. Repeat the read-only test after the connection recovers. |
+| Cannot read printer profiles | Return to **Printers**, browse to the shared file and choose **Reload**. Check the selected file before changing registrations. Client removal remains available even if the profiles are damaged. |
+
+A successful connection test does not save your edits. Choose **Save printer** before connecting the AI client. If an existing profile file is empty, add a printer before trying a status request.

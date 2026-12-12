@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fleet.transport import LOCAL
 
+from .profiles import parse
 from .settings import NAME, Conflict, apply, decode, managed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,8 +203,13 @@ def configure(targets, run, operation, backup_dir=None):
     results = {}
     for client in targets:
         try:
-            if operation != "remove" and not run.profiles.is_file():
-                raise Conflict("Choose an existing printer profile file.")
+            if operation != "remove":
+                try:
+                    parse(run.profiles.read_bytes())
+                except (OSError, ValueError):
+                    raise Conflict(
+                        "Cannot read printer profiles. Check the selected file, format and permissions."
+                    ) from None
             if client.path.expanduser().resolve() in (run.profiles, run.python, run.script):
                 raise Conflict("Select a client settings file separate from the installation and profiles.")
             results[client.key] = apply(client, run, operation, backup_dir)

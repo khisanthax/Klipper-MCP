@@ -1,0 +1,85 @@
+# Synthetic development cases. + actionable fault evidence, - routine or explicitly clear.
+[Klipper]
++ MCU 'board' shutdown: ADC out of range
++ Lost communication with MCU 'aux'
++ Heater extruder not heating at expected rate
++ Timer too close
++ Move out of range: 0.00 0.00 -2.00
++ Must home axis first
++ Probe triggered prior to movement
++ No trigger on probe after full movement
++ !! Extrude below minimum temp
++ Failed to verify homing
+- MCU shutdown command registered
+- Heater temperature reached
+- Stats 550: mcu: bytes_retransmit=0 bytes_invalid=0
+- idle_timeout: timeout = 600
+- No MCU error detected
+- Stepper motors disabled
+- Configured timeout is 300 seconds
+- Printer is ready
+- Probe accuracy results: standard deviation 0.002
+- Error count: 0
+[Moonraker]
++ [server] Klippy connection lost
++ [authorization] Unauthorized request
++ Websocket disconnected unexpectedly
++ [files] Permission denied while opening upload
++ [server] Failed to start component database
++ Connection refused by upstream
++ [update_manager] Operation timed out after 20 seconds
++ HTTP 503 Service Unavailable
++ Traceback (most recent call last)
++ [server] Component not responding
+- [server] Klippy connection established
+- Client disconnected normally
+- Retry timeout set to 15s
+- GET /server/info HTTP 200
+- No errors or warnings
+- No connection failure
+- Update check completed
+- [server] shutdown requested by user
+- Request completed without error
+- warning count = 0
+[AFC]
++ AFC lane 2 failed to load
++ AFC lane 0 filament stuck in hub
++ AFC filament runout detected on lane 3
++ AFC lane 4 hub sensor did not trigger
++ AFC unable to unload tool
++ AFC lane 2 toolhead sensor not triggered
++ AFC buffer fault during tool change
++ AFC lane 1 load timed out
++ AFC toolchange #14 aborted
++ AFC lane 2 filament not detected
+- AFC lane 1 load complete
+- AFC runout sensor enabled
+- AFC lane 3 prep false, load false
+- AFC toolchange #15 completed
+- AFC jam detection enabled
+- AFC loaded spool 8
+- AFC no fault detected
+- AFC buffer state compressed
+- AFC toolhead sensor triggered
+- AFC load timeout: 10
+[Happy Hare]
++ MMU issue detected during toolchange
++ MMU gate 2 failed to load filament
++ MMU encoder detected a clog
++ MMU extruder homing failed
++ MMU gate 1 filament slipping
++ MMU selector cannot reach gate
++ MMU encoder movement below minimum
++ MMU tool change paused due to runout
++ MMU gate 3 sensor not triggered
++ MMU error unloading from Bowden
+- MMU gate 2 selected
+- MMU encoder clog detection enabled
+- MMU load completed
+- MMU no jam detected
+- MMU runout detection disabled
+- MMU gate 1 empty
+- MMU toolhead sensor enabled
+- MMU selector homed
+- MMU failure count: 0
+- MMU timeout = 5.0

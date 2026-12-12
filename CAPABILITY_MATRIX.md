@@ -75,8 +75,12 @@ The installed Windows runtime also passed discovery, invocation and removal in C
 | Files, directories, uploads, downloads, search, metadata and thumbnails | file_manager with root-prefixed path and operation | Lines, descriptors, binary transfer or native response | Field reads and simulated transfers. Some operations have routing coverage only. |
 | Queues, history, database and updates | control shortcuts, history, moonraker HTTP or RPC | Jobs, counts, management results | Field reads and synthetic requests. No live update, destructive operation or inventory write tested. |
 | Service, firmware, power and host administration | control or host_command through configured route | Acknowledgement or exit code, stdout and stderr | SSH reads observed previously. Mutations simulated or untested. |
-| Diagnostics | diagnose by topic, logs by source, regex, Unix time and byte window | Job, macro, sensor and configuration evidence, time-ordered matches, leads | Field read and synthetic cases. Untimed evidence cannot establish causality. |
+| Diagnostics | diagnose by topic, logs by source, regex, Unix time and byte window | Job, macro, sensor and configuration evidence, time-ordered matches, leads | Historical reads and [168 synthetic cases](REVIEW_REPORT.md#19--diagnostic-evidence). The later review caught 20 of 24 positives and returned 1 false positive in 24 negatives. No field accuracy claim. |
 | Failure and trend analysis | trends by source, limit and time | Durations, outcomes and explicit tool-change error counts | Simulated and field read. Repeated lines can describe one event. |
+
+## Recovery qualification
+
+[Loopback testing](TEST_PLAN.md#diagnostic-and-recovery-regression) covers interrupted HTTP responses, bad JSON, unusable status, a failing fallback and pending requests during profile replacement. Malformed script acknowledgements and socket loss remain uncertain. No automatic write replay. An empty status cannot establish readiness. Setup now gives specific connection guidance and rejects malformed shared files before editing a client. Multi-day and physical results remain unverified.
 
 ## Public verification
 
