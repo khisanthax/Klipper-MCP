@@ -20,7 +20,7 @@
 | GitHub Copilot in VS Code | Editor detected. Settings tested with JSONC fixtures. | Copilot, extension policy and invocation unverified. |
 | Cursor | Editor detected. Settings tested with fixtures. | Native discovery and calls theoretical. |
 | Windsurf | Legacy settings tested with fixtures. | Theoretical. Confirm file location for the installed release. |
-| MCP Inspector CLI 2.13.0 using Other JSON | Listed 18 tools and called `fleet_status`. Both expected jobs returned. | Other `mcpServers` clients are theoretical until individually tested. |
+| MCP Inspector CLI 2.13.0 using Other JSON | Listed 18 tools in strict mode without warnings and called `fleet_status`. Both expected jobs returned. | Other `mcpServers` clients are theoretical until individually tested. |
 | ChatGPT direct local stdio | None | Unsupported by this installer. No ChatGPT desktop-file registration. |
 | ChatGPT via Secure MCP Tunnel | [Transport research only](docs/CLIENTS.md#chatgpt-is-optional) | Theoretical, optional. No credentials, connection or tunnel created. |
 | HTTP-only clients without a bridge | None | Unsupported. This server exposes stdio. |

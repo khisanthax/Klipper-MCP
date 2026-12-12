@@ -76,3 +76,13 @@ The first MCP diagnosis used 13 HTTP calls before caches warmed. The broader sta
 **Corrections.** Added an environment bootstrap, Tk and command-line managers, per-client detection, isolated backups and settings-preserving edits. Added launch checks using synthetic profiles for each generated entry. Kept all 18 server tools in the same implementation. [Client instructions](docs/CLIENTS.md) describe configuration and optional tunnel research.
 
 **Evidence and omissions.** 20 initial lifecycle and GUI cases passed. Nine additional SDK launches brought the full Windows suite to 115 passing. Both simulated jobs were read. Codex and Inspector also performed native calls. Claude Code and Gemini initially declined to start from an untrusted folder. A temporary test workspace resolved this. An attempted Gemini session without provider configuration failed. A separate probe rejected instrumentation and failed provider initialization. The successful list command only established connectivity. Copilot CLI read the entry. Inspector strict mode reported one unconstrained JSON body schema warning. Review that contract and installer edge cases next. No desktop or tunnel acceptance is implied.
+
+### 8 · Settings and tool schema audit
+
+**Scope and baseline.** Rechecked the registration lifecycle, privacy, updates, concurrent writers, JSONC notes, existing client policies and generic RPC access at c943ce1. [Hosted checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48984518527) passed 115 on Windows and 113 on Ubuntu with two environment skips. Anonymous review returned 24 of 24 matching pages and resources.
+
+**Findings and corrections.** An update could discard comments inside the selected entry. A new session could revert the suggested path to the default. Splice only changed keys, retain nested comments and reuse one unambiguous existing profile location for the current checkout. Tightened alternate-install recognition and temporary file cleanup. A failed replacement leaves the prior settings intact.
+
+Inspector warned about an unrestricted JSON body. A plain Python union moved the warning to array items. A recursive JSON type left an empty schema definition. A multi-type array triggered a dialect warning. Declaring separate `anyOf` alternatives fixed strict discovery while retaining every JSON input category.
+
+**After review.** 119 local tests passed. Inspector 2.13.0 listed 18 tools without strict warnings and invoked the simulated status successfully. Demo, lint, format and dependency checks passed. A fresh installation and final hosted checks remain. Desktop sessions, hardware changes and a tunnel remain outside this evidence.

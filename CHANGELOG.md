@@ -2,6 +2,7 @@
 
 ## 1.0.0-rc.1 · Public review preview · 2026-12-12
 
+- Preserved comments in managed JSON settings, reused the existing shared path on reopening and made the generic Moonraker JSON input portable across schema readers.
 - Added a shared graphical and headless installer for eight named client targets and generic JSON. Documented independent registration, backups, removal, native testing and optional ChatGPT transport research.
 - Established public development history with 18 local MCP tools for fleet status, discovery, control, file management, diagnostics and SSH.
 - Added an isolated two-printer demonstration, cross-platform simulation workflow, public review checks and an operator guide.

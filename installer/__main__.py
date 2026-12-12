@@ -17,7 +17,6 @@ def main():
     parser.add_argument("--profiles", type=Path)
     parser.add_argument("--config", type=Path, help="Override the settings path for one selected client")
     args = parser.parse_args()
-    run = runtime(args.profiles)
     if args.config:
         if args.operation == "gui":
             clients["other"] = custom(args.config)
@@ -28,6 +27,7 @@ def main():
         else:
             key = args.clients[0]
             clients[key] = replace(clients[key], path=args.config)
+    run = runtime(args.profiles, clients.values())
     if args.operation == "gui":
         from .gui import launch
 

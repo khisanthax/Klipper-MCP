@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T09:20-05:00 · Pass 8 · Settings integrity and schema portability
+
+- **Scope and reason.** Audited [c943ce1](https://github.com/khisanthax/Klipper-MCP/commit/c943ce1920ecb9eb348f52e0e9c7dce0870feee7) for [#9](https://github.com/khisanthax/Klipper-MCP/issues/9). Changed installer settings, client and CLI modules, server.py, pyproject.toml, tests/test_clients.py, docs/CLIENTS and the compatibility, notices, test, review, roadmap, issue and release records.
+- **Problems and fixes.** Reused the configured shared path, preserved inline comments through nested edits, tightened recognition of other installs and cleaned failed temporary writes. Inspector flagged untyped JSON, including intermediate attempts with unconstrained array items, a recursive type and a multi-type declaration. Separate alternatives preserved object, array, scalar and null inputs.
+- **Evidence.** 24/24 anonymous checks matched. [CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/48984518527) passed 115 Windows and 113 Ubuntu tests with two skips. The expanded local suite passed 119. Inspector strict listing returned all 18 without warnings. Actual status invocation returned both synthetic jobs. No hardware writes.
+- **Remaining work.** Clone the next revision without credentials, run setup and lifecycle checks under a temporary home, review hosted checks and qualify the [preview](https://github.com/khisanthax/Klipper-MCP/issues/1). Other native app sessions and ChatGPT remain [#10](https://github.com/khisanthax/Klipper-MCP/issues/10).
+
 ## 2026-12-12T09:16-05:00 · Pass 7 · Shared installation and native probes
 
 - **Objective and changes.** Extend [df662c3](https://github.com/khisanthax/Klipper-MCP/commit/df662c378b37888e61776da2f64816ff0b69687f) for [#9](https://github.com/khisanthax/Klipper-MCP/issues/9). Added installer/, install.py, docs/CLIENTS.md and tests/test_clients.py. Updated install.ps1, server description, dependency declarations, demo and review scripts, README and the governance and evidence documents. One interpreter, server and profile file serve all selected clients.

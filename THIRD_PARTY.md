@@ -17,6 +17,7 @@ The [lock file](requirements.lock) names packages downloaded by pip. The followi
 | [mcp](https://github.com/modelcontextprotocol/python-sdk) | 1.30.0 | MIT | MCP server and SDK clients |
 | [httpx](https://github.com/encode/httpx) | 0.29.0 | BSD-3-Clause | HTTP |
 | [websockets](https://github.com/python-websockets/websockets) | 16.1.1 | BSD-3-Clause | WebSocket RPC |
+| [Pydantic](https://github.com/pydantic/pydantic) | 2.14.4 | MIT | Tool schema declarations |
 | [tomlkit](https://github.com/python-poetry/tomlkit) | 0.15.3 | MIT | Preserve TOML while managing client settings |
 | [pytest](https://github.com/pytest-dev/pytest) | 9.2.0 | MIT | Test runner |
 | [pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) | 1.5.0 | Apache-2.0 | Async tests |

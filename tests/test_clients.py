@@ -88,6 +88,8 @@ def test_jsonc_literals_and_comments(targets, run):
         '"KLIPPER_PROFILES":', '"EXTRA": "keep", "KLIPPER_PROFILES":'
     )
     out = render(edited, c, replace(run, profiles=Path("new")), "update")
+    commented = edited.replace('"EXTRA":', '/* inside env */ "EXTRA":')
+    assert "/* inside env */" in render(commented, c, replace(run, profiles=Path("new")), "update")
     assert decode(out, "json")["servers"][NAME]["env"]["EXTRA"] == "keep"
     assert decode(out, "json")["servers"][NAME]["disabled"] is True
     end = render(out, c, run, "remove")
@@ -217,3 +219,62 @@ async def test_generated_stdio_recipe(key, targets, tmp_path):
     assert len(result["tools"]) == 18
     assert result["printers"]["bench"]["job"] == "standby"
     assert result["printers"]["enclosed"]["linear_eta_seconds"] == 900
+
+
+def test_shared_path_on_reopen(targets, run, tmp_path, monkeypatch):
+    from installer.clients import saved_profile
+
+    monkeypatch.delenv("KLIPPER_PROFILES", raising=False)
+    clients = list(targets.values())
+    assert saved_profile(clients) is None
+    configure([targets["codex"], targets["cursor"]], run, "register", tmp_path / "bak")
+    assert runtime(clients=clients).profiles == run.profiles
+    alternate = tmp_path / "new.json"
+    alternate.write_text("{}")
+    assert configure([targets["cursor"]], runtime(alternate), "update", tmp_path / "bak")[1] == {}
+    assert saved_profile(clients) is None
+    assert runtime(alternate, clients).profiles == alternate
+    assert targets["codex"].status(run) == "Registered"
+
+
+def test_no_clobber(targets, run, tmp_path):
+    previous = run.profiles.read_bytes()
+    results, errors = configure([custom(run.profiles)], run, "register", tmp_path / "bak")
+    assert not results and "other" in errors
+    assert run.profiles.read_bytes() == previous
+    bad = targets["codex"]
+    bad.path.parent.mkdir(parents=True)
+    bad.path.write_bytes(b"invalid toml =")
+    assert "codex" in configure([bad], run, "register", tmp_path / "bak")[1]
+    assert bad.path.read_bytes() == b"invalid toml ="
+
+
+def test_replace_failure_does_not_change_original(targets, run, tmp_path, monkeypatch):
+    import os
+
+    c = targets["other"]
+    c.path.write_bytes(b'{"a":true}')
+
+    def fail(*_):
+        raise OSError("disk failure")
+
+    monkeypatch.setattr(os, "replace", fail)
+    results, errors = configure([c], run, "register", tmp_path / "bak")
+    assert not results and errors
+    assert c.path.read_bytes() == b'{"a":true}'
+    assert sorted(p.name for p in tmp_path.iterdir() if p.is_file()) == sorted(
+        [c.path.name, run.profiles.name]
+    )
+
+
+async def test_moonraker_body_schema():
+    from jsonschema import Draft202012Validator
+
+    import server
+
+    tool = next(t for t in await server.mcp.list_tools() if t.name == "moonraker")
+    schema = tool.inputSchema
+    assert schema["properties"]["body"].keys() & {"type", "anyOf", "oneOf"}
+    validator = Draft202012Validator(schema)
+    for value in ({"nested": [True, None, {"v": 2.5}]}, [[], 3], "raw", False, None, 0, -0.25):
+        validator.validate({"printer": "bench", "endpoint": "/example", "body": value})

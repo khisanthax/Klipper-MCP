@@ -4,9 +4,10 @@ import base64
 import re
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from mcp.server.fastmcp import FastMCP, Image
+from pydantic import WithJsonSchema
 
 from fleet import actions, files, workflows
 from fleet import diagnostics as diag
@@ -114,7 +115,12 @@ async def moonraker(
     endpoint: str,
     method: str = "GET",
     params: dict | None = None,
-    body: Any = None,
+    body: Annotated[
+        Any,
+        WithJsonSchema(
+            {"anyOf": [{"type": t} for t in ("object", "array", "string", "number", "boolean", "null")]}
+        ),
+    ] = None,
     timeout: float = 60,
     watch_seconds: float = 0,
     follow_method: str | None = None,

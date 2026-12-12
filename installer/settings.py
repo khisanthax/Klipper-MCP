@@ -73,6 +73,28 @@ def object_members(text, start):
     return left, items
 
 
+def update_object(text, value):
+    """Keep comments and formatting inside a managed JSONC entry."""
+    for key, wanted in value.items():
+        source = clean(text)
+        left, fields = object_members(source, 0)
+        if key in fields:
+            _, start, end = fields[key]
+            current = json.loads(source[start:end])
+            if current == wanted:
+                continue
+            replacement = (
+                update_object(text[start:end], wanted)
+                if isinstance(wanted, dict) and isinstance(current, dict)
+                else json.dumps(wanted, ensure_ascii=False)
+            )
+            text = text[:start] + replacement + text[end:]
+        else:
+            addition = json.dumps(key) + ": " + json.dumps(wanted, ensure_ascii=False)
+            text = text[: left + 1] + addition + (", " if fields else "") + text[left + 1 :]
+    return text
+
+
 def json_edit(text, table, value):
     if not text.strip():
         text = "{}\n"
@@ -102,7 +124,7 @@ def json_edit(text, table, value):
             return text[:i] + text[k:]
         if json.loads(source[j:k]) == value:
             return text
-        return text[:j] + json.dumps(value, ensure_ascii=False) + text[k:]
+        return text[:j] + update_object(text[j:k], value) + text[k:]
     indent = "  " if key == table else "    "
     payload = json.dumps(value, indent=2, ensure_ascii=False).replace("\n", nl + indent)
     addition = nl + indent + json.dumps(key) + ": " + payload + ("," if fields else nl + indent[:-2])
@@ -122,13 +144,14 @@ def managed(entry, script):
         return True
     if str(old).startswith(("//", chr(92) * 2)):
         return False
+    project = old.parent / "pyproject.toml"
+    if not old.is_absolute() or not project.is_file():
+        return False
+    metadata = tomllib.loads(project.read_text(encoding="utf8"))
     return (
-        old.is_absolute()
+        metadata.get("project", {}).get("name") == "klipper-fleet-mcp"
         and (old.parent / "fleet" / "transport.py").is_file()
         and (old.parent / "fleet" / "discovery.py").is_file()
-        and "klipper" in (old.parent / "pyproject.toml").read_text(encoding="utf8").lower()
-        if (old.parent / "pyproject.toml").is_file()
-        else False
     )
 
 
@@ -213,10 +236,11 @@ def apply(client, runtime, operation, backup_dir=None):
         name = client.key + "-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".bak"
         with os.fdopen(os.open(folder / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
             f.write(old)
-    with tempfile.NamedTemporaryFile(mode="wb", delete=False, dir=path.parent) as handle:
-        tmp = Path(handle.name)
-        handle.write(raw)
+    handle = tempfile.NamedTemporaryFile(mode="wb", delete=False, dir=path.parent)
+    tmp = Path(handle.name)
     try:
+        with handle:
+            handle.write(raw)
         if (path.read_bytes() if path.exists() else None) != old:
             raise Conflict("Client changed settings. Refresh and try again.")
         if old is not None:

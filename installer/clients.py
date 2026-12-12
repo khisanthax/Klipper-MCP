@@ -22,8 +22,32 @@ class Runtime:
         return self.root / "server.py"
 
 
-def runtime(profiles=None):
-    path = profiles or os.getenv("KLIPPER_PROFILES") or ROOT / "local" / "printers.json"
+def saved_profile(clients):
+    """Reuse a single unambiguous setting from this checkout, even across invocations."""
+    paths = set()
+    for c in clients:
+        try:
+            data = decode(c.path.read_text(encoding="utf-8-sig"), c.kind)
+            entry = data[c.table][NAME]
+            if entry["args"] != ["-B", str(ROOT / "server.py")]:
+                continue
+            path = Path(entry["env"]["KLIPPER_PROFILES"])
+            if path.is_absolute() and not str(path).startswith(("//", chr(92) * 2)):
+                paths.add(path)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    if len(paths) == 1:
+        return paths.pop()
+    return None
+
+
+def runtime(profiles=None, clients=()):
+    path = (
+        profiles
+        or os.getenv("KLIPPER_PROFILES")
+        or saved_profile(clients)
+        or ROOT / "local" / "printers.json"
+    )
     return Runtime(Path(path).expanduser().resolve())
 
 

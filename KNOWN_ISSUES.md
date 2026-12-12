@@ -13,7 +13,7 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 ## Client qualification
 
-[#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks incomplete native client tests, platform-specific paths and optional ChatGPT assessment. See the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). An executable or settings file can survive an uninstall. Clients may require trust, sign-in, organization approval or separate tool permissions. User settings backups may contain private data. Protect the backup directory. Close clients during setup. Each running client has its own lock and cache.
+[#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks incomplete native client tests, platform-specific paths and optional ChatGPT assessment. See the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). An executable or settings file can survive an uninstall. Clients may require trust, sign-in, organization approval or separate tool permissions. User settings backups may contain private data. Protect the backup directory. Close clients during setup. If different clients point at different profiles, explicitly select a common file and update the intended clients. Each running client has its own lock and cache.
 
 ## Operational boundaries
 
