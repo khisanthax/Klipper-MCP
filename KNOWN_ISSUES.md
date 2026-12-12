@@ -13,6 +13,8 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 ## RC4 and RC5
 
+After switching versions, fully close older clients before writes. [Fresh RC5 sessions](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) passed. Historical summaries still examine one bounded page. Check older pages in history. [Timing samples](REVIEW_REPORT.md#31--fleet-regression-and-performance) showed a higher median first response with overlapping ranges.
+
 RC4 can omit a long job from a short incident query because it forwards the start filter. Use the [RC4 workaround](docs/OPERATIONS.md#short-incident-windows). Compact text can also hide a late trigger. Check `logs` for context. Malformed optional metadata can block an overview. Try a targeted command or object lookup. RC5 includes the corrections. Use the [documented rollback sequence](docs/MIGRATION.md#rc4-to-rc5) to avoid mixing version metadata. The [RC5 check](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) confirmed the shutdown IDs on real job history. The [operational review](docs/OPERATIONAL_QUALIFICATION.md#incident-reconstruction) recovered four recorded outcomes in source. One undated interruption lacked a usable end time. Eight camera images decoded once. Continued availability and image freshness remain unverified.
 
 ## Client qualification

@@ -314,3 +314,31 @@ The first download check stopped before transfer because the test destination la
 Inspected 26 wheel entries and 33 source package files, including generated setup metadata. Both packages passed strict Twine checks. Building a new wheel from the source archive reproduced all 25 non-RECORD entries. The downloaded wheel launched the manager and returned both fixture states through uvx. The downloaded setup passed clean install, repeat, graphical form checks, client settings checks, uninstall, in-place RC4 upgrade and rollback by reinstalling RC4 after uninstall. The matching prepublication package supplied the field evidence in [Pass 28](#28--regression-and-rc4-migration-readiness). No repeat field access was needed.
 
 The existing deployment stays on RC4 pending owner authorization. Licensing, signing, broader desktop evidence, physical acceptance and sustained field observation remain open under [release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6). No PyPI upload.
+
+## 30 · Authorized RC5 deployment
+
+Starting from 05564ff and the [Pass 29 download](#29--independent-release-qualification), verified the installer checksum and saved settings, instructions, both installers and the complete external data tree. Rehearsed the registration change and reversal on a copy. The original host was still running RC4, so this deployment used a separate program directory to avoid overwriting loaded files. Windows setup registered RC5, including its manager shortcut and uninstall entry. Retained the old files for recovery. Only the selected MCP command and script path changed in server settings. Updated local operator guidance. No data relocation or printer edits.
+
+Verified the installed wheel contents before relying on the switch. The original data directory name still reflects the earlier version. It does not identify the running code. Existing client processes can retain RC4 until fully closed. See [recovery for separate directories](docs/MIGRATION.md#separate-program-directories). The active system was never downgraded.
+
+## 31 · Fleet regression and performance
+
+Compared the installed launch command with the RC4 baseline. All 18 names and input schemas matched. Fifteen tools ran against real equipment. Five controllers responded without query errors. Discovery retained 1,326 command and 492 macro entries across profiles. Checked loaded macro definitions, WebSocket and server responses, AFC and Happy Hare topology, four connected Spoolman links, four SSH and four archive reads, ten backup IDs, configuration includes and file reads, logs, meshes and one decoded camera frame. Shared settings and data remained intact. Companion application workflows and physical actions were outside this read-only test.
+
+For each of three known shutdowns, both `diagnose` and `trends` returned the correct job ID and status in the original interval from 180 seconds before to 61 seconds after the end. A cancellation stayed out of failure examples. Checked an interruption without an end in history only. This confirms recovery of these records, without establishing general diagnostic accuracy.
+
+All 219 Windows tests, lint, formatting, dependency checks and the 18-tool demo passed. Tested `gcode`, `control` and `backup_config` only with fixtures. The installed bundle completed 500 simulated mixed calls and recovered on the next call in 25 of 25 injected cases. The frozen diagnostic sample retained 20 true positives, 23 true negatives, four misses and one false alarm. No classification changes.
+
+| Median elapsed time in ms | Samples per build | RC4 | RC5 |
+| --- | ---: | ---: | ---: |
+| Start through first fleet response | 4 | 1,756 | 1,939 |
+| Warm fleet response | 6 | 186 | 173 |
+| Separate startup through tool listing | 6 | 1,306 | 1,338 |
+
+The first fleet response took about 183 ms longer at the median. Ranges overlapped (1,626–1,969 vs 1,800–2,027 ms). A separate comparison without printer calls showed a smaller startup difference. These short local runs cannot isolate a release effect. Monitor cold starts during ordinary use.
+
+## 32 · Independent launch and recovery review
+
+Rechecked through two new native Codex app-server processes using saved settings without a launch override. The first harness attempt verified the process and fleet response, then a variable collision broke the probe. Corrected the probe and repeated both sessions successfully. Each launched the installed RC5 interpreter and script, listed 18 tools and returned all five controllers. Additional calls checked incident recovery and backup listings. This verifies new processes. It cannot refresh an already open desktop session.
+
+Separately confirmed installed distribution version `1.0.0rc5`, all 26 wheel entries, 19 Python modules against tag e0872d8 after newline normalization, both recovery installer hashes and equality of 187 data files including verification of 158 indexed blob references. Other MCP settings matched. A separate project trust entry was left intact. No migration defect identified. This is a separate review by the implementer. The [rollback rehearsal](#29--independent-release-qualification) remains isolated. Long-term behavior, physical acceptance and other client qualifications remain open.

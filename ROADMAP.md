@@ -33,6 +33,14 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. RC5 packages these corrections. [Packaged regression checks](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) passed on real reads and isolated simulated changes. Use the [RC4 migration guide](docs/MIGRATION.md#rc4-to-rc5) only when ready to change versions.
 
+## After RC5 deployment
+
+[Operational review](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) completed for one deployment. Track these follow-ups separately.
+
+- Test historical pagination across page boundaries with long jobs, duplicate records and missing end times.
+- Clean up superseded installer metadata on future version changes while preserving external profiles and rollback.
+- Automate published installer qualification on disposable Windows systems, including clean setup, upgrade, rollback, shortcut targets, uninstall registration and native client invocation.
+
 ## Next approved qualification
 
 Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, real camera reliability, field diagnostic accuracy and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.

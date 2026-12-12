@@ -6,6 +6,8 @@
 
 ## RC5 qualification
 
+[Active deployment](REVIEW_REPORT.md#31--fleet-regression-and-performance) verified 15 live read interfaces and three simulated operations. [Two new Codex processes](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) each discovered 18 tools and reached five controllers through the saved registration.
+
 RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md#25--critical-review). The [Windows upgrade rehearsal](TEST_PLAN.md#windows-upgrade-rehearsal) checks the previous version and rollback. The [packaged server](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) passed 15 live read interfaces, three simulated operations, five-profile checks and recovery of three previously omitted job IDs. Native evidence below applies to the specific builds tested. A package update alone grants no additional client or hardware qualification.
 
 ## Operational evidence

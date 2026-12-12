@@ -2,6 +2,18 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T18:16-05:00 · Pass 32 · Native acceptance
+
+Two new Codex processes launched RC5 and invoked tools after a probe variable collision was corrected. Verified package, data and recovery integrity. No migration defect found. REVIEW_REPORT.md, KNOWN_ISSUES.md and ROADMAP.md record session lifetime, pagination and future Windows setup work. Close older hosts before writes. Continue [desktop qualification](https://github.com/khisanthax/Klipper-MCP/issues/10) separately. [Migration record](https://github.com/khisanthax/Klipper-MCP/issues/13).
+
+## 2026-12-12T18:16-05:00 · Pass 31 · Installed regression
+
+Verified all five controllers, 15 live interfaces, three simulated operations and all three previously missed shutdowns. All 219 Windows tests passed. REVIEW_REPORT.md and CAPABILITY_MATRIX.md distinguish observed coverage from simulation. First response median rose by 183 ms in a small sample. Next check fresh native processes and recovery independently.
+
+## 2026-12-12T18:16-05:00 · Pass 30 · Authorized switch
+
+From 05564ff, deployed the verified e0872d8 release to a separate program directory to preserve the open RC4 runtime. Saved and checked recovery files and rehearsed registration reversal. Updated operator guidance. See REVIEW_REPORT.md and docs/MIGRATION.md. Next verify real reads through the saved command.
+
 ## 2026-12-12T17:48-05:00 · Pass 29 · Published RC5 verification
 
 - Verified [RC5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) at [e0872d8](https://github.com/khisanthax/Klipper-MCP/commit/e0872d8dc0a22f09335fb7350824e43e6dd2b0c3). Corrected a missing download directory in the test harness. Anonymous retrieval matched all four assets, three checksums and all 92 tagged paths. Downloaded uvx, setup, upgrade and rollback checks passed. See the [public review](REVIEW_REPORT.md#29--independent-release-qualification).
