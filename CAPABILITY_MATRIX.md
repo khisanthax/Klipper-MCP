@@ -14,7 +14,7 @@
 
 | Client | Verified natively | Remaining compatibility |
 | --- | --- | --- |
-| Codex CLI 0.177.3 app-server | Discovered 18 tools and invoked `fleet_status`. Expected standby and printing states returned. | Other versions and app surfaces need checks. |
+| Codex CLI 0.177.3 app-server | Two new Windows sessions launched the installed RC4 executable and script with saved settings. Each discovered 18 tools, read all five live profiles and listed the expected local backup IDs. [Field audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit). | Other versions and app surfaces need checks. |
 | Claude Desktop | Settings lifecycle only, via fixtures | Theoretical native discovery and calls. No native desktop session tested. |
 | Claude Code 2.1.346 | Native status discovery and invocation against both fixtures. | Test provider, isolated home and status permission only. |
 | Gemini CLI 0.73.0 | Native discovery and status invocation on both fixtures. | Explicit trust for fixture server. Removal verified using the native list. |
@@ -33,7 +33,7 @@ After the single-entry TOML fix, Codex, Claude Code, Gemini CLI and Copilot CLI 
 
 The installed Windows RC4 runtime also passed discovery, invocation and removal in Codex, Claude Code, Gemini CLI and Copilot CLI. Each actual CLI reached both synthetic printers. The last three used deterministic local provider responses. See [native checks](TEST_PLAN.md#native-windows-hosts).
 
-[Migration](docs/MIGRATION.md) preserved 18 tool argument sets, commands and macro names on five profiles. Objects, selected macro bodies, controllers, backup IDs and four archive reads matched. The active registration remained on its original server.
+[Migration](docs/MIGRATION.md) preserved 18 tool argument sets, commands and macro names on five profiles. Objects, selected macro bodies, controllers, backup IDs and four archive reads matched. After the earlier rehearsal the owner authorized the switch. [Pass 23](REVIEW_REPORT.md#23--rc4-post-installation-field-audit) confirmed the installed RC4 server in two fresh sessions. Existing sessions can keep the earlier process.
 
 ## Printer and command coverage
 

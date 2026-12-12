@@ -217,3 +217,34 @@ The unsigned Windows x64 bundle completed 15,000 calls in 131.28 seconds using 4
 ### Public download
 
 Downloaded the four release assets anonymously and compared every byte and all three SHA-256 entries. The tagged archive matched all 88 source paths and contents. Windows setup SHA-256 was `04adae71cf6cdda95d2fbae5988f6c65bf6746881964751bc7fadb8d7e7da838`. Both the original and downloaded installers passed two installations, windowed first save, a rejected malformed update preserving client bytes, registration lifecycle, 18-tool discovery, both fixture states and uninstall retaining the saved profile. These checks ran in disposable homes with shell integration suppressed. No novice study, SmartScreen acceptance, ordinary shortcuts, live hardware, private upgrade or multi-day service test. Keep [#6](https://github.com/khisanthax/Klipper-MCP/issues/6) open. Signing, licensing and any public package-index upload remain undecided.
+
+## 23 · RC4 post-installation field audit
+
+The previous [rehearsal](docs/MIGRATION.md) established data parity and rollback. After the owner authorized migration and live reads, verified the installed [RC4 release](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) against [0c9a204](https://github.com/khisanthax/Klipper-MCP/commit/0c9a204e34c671d05fd15ad34caf9c9146cd1d7a). Public development baseline [0bb68bd](https://github.com/khisanthax/Klipper-MCP/commit/0bb68bd283711557c8d6dcff1a78720f552d9992). No runtime change in this pass.
+
+### Launch and rollback
+
+The original session still used an older process after the registration changed. Two independent Codex CLI 0.177.3 app-server launches used the saved registration without a temporary profile or server override. Checked the child process executable and script for both launches. Both exposed the same 18 tools, returned five ready controllers via `fleet_status` and listed ten local backup IDs. Confirmed the RC4 manager loaded all five profiles. Old sessions must end before mixing writers. The test of a disposable client initially encountered a Windows file lock during cleanup after invocation and removal succeeded. Allowing time for process shutdown resolved the test.
+
+Compared 22 installed files with the release revision. All original data files and indexed backup entries passed integrity checks. Four previously implicit history routes were preserved explicitly. Unrelated settings and client timeouts matched. A shadow registration rolled back byte for byte. The prior runtime, data and settings backup remain available. Preserve any later edits and follow [switch and rollback](docs/MIGRATION.md#switch-and-rollback) if needed. No live restore was performed.
+
+### Live reads
+
+- No commands, objects or loaded macro definitions were lost. Compared the full per-profile sets and loaded definitions, 25 individual macro inspections and five source lookups. The revised catalog also recognized 28 runtime macro objects without configuration definitions. An instance with no usable registry retained its fallback inventory.
+- All five profiles returned status, recent job history, configuration listings, logs, trends, diagnostic evidence, mesh responses, WebSocket queries and subscriptions. All four configured SSH targets and all four configured archive reads matched. The profile without those routes was evaluated through Moonraker. Fourteen tools were used with read-only operations. The full 18-tool listing does not imply physical acceptance.
+- Both observed MMU families retained their controller classification and lane or gate evidence. All four configured inventory connections were connected with consistent active IDs or nulls and no pending reports. A separate client replay counted two auxiliary motors as additional spool positions. The same object layout was present before and after the switch. The MCP view matched the declared lanes. Keep assignment and physical verification separate.
+- An unrelated archived service group already showed restart failures before the migration. No service was changed. No print, G-code, restore, inventory update or camera capture was attempted. Companion service checks cannot establish every phone, cloud or physical workflow.
+
+### Matched timing sample
+
+The [timing procedure](TEST_PLAN.md#authorized-post-installation-comparison) used two independent MCP commands and a real five-profile fleet. Each runtime returned all five controllers on five first calls and 20 alternating warm calls. Measures are milliseconds. The cold total is the median of individual totals.
+
+| Metric | Predecessor | Installed RC4 |
+| --- | ---: | ---: |
+| Initialization through tool list, median | 1,171.50 | 1,365.13 |
+| First status after initialization, median | 1,546.12 | 367.87 |
+| Cold start through first result, median | 2,668.71 | 1,721.55 |
+| Warm status, median | 257.05 | 255.43 |
+| Warm status, inclusive p95 | 508.68 | 274.53 |
+
+Initialization took longer on this host. Median time to the first result fell about 35%. Typical warm latency was similar. These small samples cannot predict future tail latency or long-term uptime. No migration-related regression required a runtime correction. Local software regression checks passed with 212 tests, dependency checks, lint, format and the separate two-fixture demo. Remaining scope includes independent field diagnostic labels, desktop account checks and separately authorized hardware qualification.

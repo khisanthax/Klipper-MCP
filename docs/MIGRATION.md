@@ -35,3 +35,14 @@ If a check fails, close the affected client and restore its saved server entry o
 ## Check the data directory as well as the profile path
 
 For a prepared legacy copy, **Other data folder** means the client points at the profile but its data binding differs from the marked destination. This can hide the expected backups and discovery hints. Inspect the separate test client first. Choose **Update** only in the disposable registration, then verify its profile and data directory together. Do not update the working client during rehearsal.
+
+## Verify the client after switching
+
+A saved setting alone cannot establish which program a running client uses. A conversation opened before an update can continue using its existing child process. Finish pending work and quit older clients before issuing new writes. Open a fresh session with the saved settings, without test profile overrides. Repeat independently in a second fresh session.
+
+1. Match the child interpreter and server script to the intended installation. On Windows, check the process tree and command line locally. Keep paths and process details private. Check the installed package version and compare the installer checksum with the release.
+2. List the tools in each fresh client. With permission for live reads, ask for `fleet_status` and verify every expected profile has a current controller state without a query error. Check `configuration` with action `backups` for each profile. An empty list may indicate an incorrect data directory.
+3. Compare loaded macro definitions, commands and objects, MMU controllers and declared lanes, recent jobs and configured archive routes. A drive or selector object can be separate from a spool lane. Compare the controller's declared list with the client view before any assignment. Service availability alone cannot verify a physical mapping.
+4. If results diverge, keep the earlier installation, both data directories and settings backups. Check for old sessions and incorrect paths first. Use the [rollback procedure](#switch-and-rollback) if the replacement lost required functionality. Retain newer data before reverting.
+
+See [the RC4 field audit](../REVIEW_REPORT.md#23--rc4-post-installation-field-audit) for an example of read-only acceptance.

@@ -23,7 +23,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 | [#5 Benchmark](https://github.com/khisanthax/Klipper-MCP/issues/5) | [Source](REVIEW_REPORT.md#20--repeated-failures-and-recovery) ran 50,000 calls. [RC4 on Windows](REVIEW_REPORT.md#22--rc4-qualification) ran 15,000 calls. Five simulated outage types and 168 additional synthetic diagnostic cases. |
 | [#11 Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11) | Downloaded setup, windowed editor, profile retention, registration, status and uninstall. |
 | [#12 Packaging and coordination](https://github.com/khisanthax/Klipper-MCP/issues/12) | Three-platform wheel and uvx checks, competing MCP processes and stale-write protection. |
-| [#13 Migration](https://github.com/khisanthax/Klipper-MCP/issues/13) | Verified the staged server against the private installation and rehearsed rollback. Original registration retained. |
+| [#13 Migration](https://github.com/khisanthax/Klipper-MCP/issues/13) | Rollback rehearsed. [Post-installation audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit) verified RC4 in two fresh Codex sessions and compared live read results with the prior runtime. Original installation retained for recovery. |
 
 ## Reliability review
 
