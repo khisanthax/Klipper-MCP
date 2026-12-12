@@ -4,6 +4,7 @@ Heuristics flag candidate files without printing any matching lines. Review find
 """
 
 import argparse
+import hashlib
 import io
 import posixpath
 import re
@@ -30,7 +31,16 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+# Manually reviewed screenshots from the isolated demo. Re-review any changed image.
+SCREENSHOTS = {
+    "docs/images/clients.png": "a8e4b1646c3561d3ecfda7d59eec183b2df6e120373db9a4317bac85edd282e2",
+    "docs/images/printers.png": "4aa18b5b727fa0c54fe212c7816f777db121e87e612fb0531880767f4be03065",
+}
+
+
 def inspect(name, data):
+    if name in SCREENSHOTS and hashlib.sha256(data).hexdigest() == SCREENSHOTS[name]:
+        return
     path = PurePosixPath(name)
     if (
         path.parts[0] in {"local", "backups", ".venv"}

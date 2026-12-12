@@ -27,3 +27,5 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 - No project software license has been approved. See [provenance](THIRD_PARTY.md).
 
 The x64 setup candidate is unsigned. Shell integration, native desktop AI hosts and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
+
+A previously skipped second Tk test on Windows was resolved with one shared Tk interpreter. On Linux without a display, GUI tests still skip. The [setup guide](docs/QUICKSTART.md) documents unsigned distribution and optional SSH requirements.

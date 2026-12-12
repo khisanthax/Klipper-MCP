@@ -112,3 +112,14 @@ async def test_second_writer_stale(sim):
     with pytest.raises(Failure, match="changed"):
         await files.save_config(p, "printer.cfg", b"two", original)
     assert s.disk["config/printer.cfg"] == b"one"
+
+
+async def test_object_only_with_other_sources_populated(sim):
+    s, p = sim
+    s.objects["gcode_macro Vendor_Only"] = {"rate": 5}
+    row = await server.inspect_command("test", "VENDOR_ONLY")
+    assert row["reported_by"] == ["object"]
+    assert not row["definition_loaded"]
+    assert row["runtime"]["gcode_macro Vendor_Only"]["rate"] == 5
+    assert row["coverage"]["macro_objects_without_definition"] == 1
+    assert row["coverage"]["sources"]["help"]["state"] == "available"

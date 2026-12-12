@@ -50,3 +50,5 @@ Test both the only-entry and neighboring-server cases. In TOML, retain explicit,
 Run tests/test_variants.py for simulated firmware differences, source conflicts, dynamic macros, unknown dispatch, two-process contention, killed writers and stale hashes.
 
 Build with python -m build. Run python -m scripts.package_check with uvx on PATH. Windows builders can run python -m scripts.windows and python -m scripts.windows_check. The latter uses temporary isolated settings and suppresses shell integration.
+
+Use one Tk interpreter with separate top-level windows for the two editor tests. On a Windows desktop, verify both tabs with synthetic data and capture only those windows. Check the real Test & discover result on a loopback target. Review the pixels and pin the file hashes before adding screenshots.

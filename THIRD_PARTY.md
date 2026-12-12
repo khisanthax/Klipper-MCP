@@ -25,3 +25,7 @@ The [lock file](requirements.lock) names packages downloaded by pip. The followi
 | [tiktoken](https://github.com/openai/tiktoken) | 0.14.0 | MIT | Optional measurement |
 
 The source release includes no installed environment. Upstream terms remain attached to their respective packages. Before any future bundled distribution, review transitive dependencies and any redistributed assets, preserve required notices and satisfy applicable source obligations. This review does not authorize relicensing.
+
+## Windows runtime
+
+The Windows setup incorporates [CPython 3.13.17 x64](https://www.python.org/downloads/release/python-31317/) with its license, Tcl/Tk from the build interpreter and dependency wheels constrained by requirements.lock. See the installed DEPENDENCIES.txt, LICENSE.txt, notices directory, Tk license.terms and distribution metadata in packages for attribution and source links. The build checks the embedded archive checksum, preserves license notices and includes separate Tcl, zlib, OpenSSL and [Inno Setup](https://jrsoftware.org/files/is/license.txt) notices. These terms apply to their respective components. The project license remains undecided.

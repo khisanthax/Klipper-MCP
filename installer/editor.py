@@ -21,7 +21,7 @@ class Editor(ttk.Frame):
         self.fields = {}
         self.generation = 0
         self.columnconfigure(1, weight=1)
-        ttk.Label(self, text="Printers", font=("TkDefaultFont", 17, "bold")).grid(
+        ttk.Label(self, text="Printers", font=("TkDefaultFont", 17, "bold"), foreground="#13554e").grid(
             row=0, column=0, sticky="w"
         )
         ttk.Label(self, text="Add a printer or select one to edit. Test before you save.").grid(
@@ -49,6 +49,7 @@ class Editor(ttk.Frame):
         sections = {
             "api_key_env": "Authentication   ·   Optional, enter variable names only",
             "ssh": "OpenSSH   ·   Optional, use existing aliases",
+            "config_entry": "Advanced   ·   Leave blank to use printer.cfg",
         }
         r = 0
         for key, label in {"name": "Printer name", **FIELDS}.items():
@@ -140,9 +141,7 @@ class Editor(ttk.Frame):
             self.reload(name)
             self.on_change()
             self.note.set(
-                "Profile removed."
-                if remove
-                else "Saved. Open AI clients to connect the applications you choose."
+                "Profile removed." if remove else "Saved. Select the AI clients tab to connect your apps."
             )
         except (ProfileError, Busy) as e:
             self.note.set(str(e))

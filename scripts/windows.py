@@ -16,6 +16,26 @@ ZIP = "python-3.13.17-embed-amd64.zip"
 CHECKSUM = "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
 
 
+NOTICES = {
+    "Tcl.txt": (
+        "https://raw.githubusercontent.com/tcltk/tcl/core-8-6-15/license.terms",
+        "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+    ),
+    "zlib.txt": (
+        "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE",
+        "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+    ),
+    "OpenSSL.txt": (
+        "https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.18/LICENSE.txt",
+        "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    ),
+    "Inno.txt": (
+        "https://jrsoftware.org/files/is/license.txt",
+        "2e5346868c2a18434489824e11d65c3031620f792fefc415d05f19cd441abf5c",
+    ),
+}
+
+
 def payload(dest):
     temp = ROOT / "local"
     temp.mkdir(exist_ok=True)
@@ -26,6 +46,15 @@ def payload(dest):
         raise ValueError("Check the Python archive against the published SHA-256.")
     with ZipFile(archive) as z:
         z.extractall(dest)
+    folder = dest / "notices"
+    folder.mkdir()
+    for name, (url, checksum) in NOTICES.items():
+        cache = temp / name
+        if not cache.exists():
+            urllib.request.urlretrieve(url, cache)
+        if hashlib.sha256(cache.read_bytes()).hexdigest() != checksum:
+            raise ValueError("Review upstream notice changes before rebuilding")
+        shutil.copyfile(cache, folder / name)
     base = Path(sys.base_prefix)
     for file in ["_tkinter.pyd", "tk86t.dll", "tcl86t.dll", "zlib1.dll"]:
         shutil.copyfile(base / "DLLs" / file, dest / file)
@@ -92,7 +121,7 @@ def payload(dest):
             raise ValueError(f"No notices for {name}")
         notices.append(f"{name} {version}   https://pypi.org/project/{name}/{version}/#files")
     (dest / "DEPENDENCIES.txt").write_text(
-        "Python and Tcl/Tk notices are in LICENSE.txt and tcl. Package notices are under packages in each distribution. Obtain the matching sources, including the unmodified certifi trust bundle, from these links.\n\n"
+        "Python and Tcl/Tk notices are in LICENSE.txt, tcl and notices. Package notices are under packages in each distribution. Obtain the matching sources, including the unmodified certifi trust bundle, from these links.\n\n"
         + "\n".join(sorted(notices))
         + "\n",
         encoding="utf8",

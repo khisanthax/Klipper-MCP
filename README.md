@@ -1,5 +1,7 @@
 # Klipper MCP
 
+**[Windows setup and first printer](docs/QUICKSTART.md)** · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility)
+
 [![Simulation and repository checks](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml)
 
 Run one local MCP server for multiple Klipper printers. Your MCP client can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.

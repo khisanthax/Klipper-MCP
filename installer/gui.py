@@ -36,11 +36,12 @@ class Manager:
         box = ttk.Frame(self.tabs, padding=(18, 14))
         self.tabs.add(box, text="   AI clients   ")
         box.columnconfigure(3, weight=1)
-        ttk.Label(box, text="Connect your AI clients", font=("TkDefaultFont", 18, "bold")).grid(
-            row=0, column=0, columnspan=5, sticky="w"
-        )
         ttk.Label(
-            box, text="One Klipper MCP installation   /   Select only the settings you want to change."
+            box, text="Connect your AI clients", font=("TkDefaultFont", 18, "bold"), foreground="#13554e"
+        ).grid(row=0, column=0, columnspan=5, sticky="w")
+        ttk.Label(
+            box,
+            text="Select the apps to connect to your shared printers. Each app keeps its other settings.",
         ).grid(row=1, column=0, columnspan=5, sticky="w", pady=(2, 14))
         ttk.Separator(box).grid(row=3, column=0, columnspan=5, sticky="ew", pady=12)
         for i, text in enumerate(("Client", "Detection", "Klipper MCP", "Settings file")):

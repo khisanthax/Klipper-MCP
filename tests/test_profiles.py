@@ -39,6 +39,7 @@ def test_profile_preservation_and_conflict(tmp_path):
         {"ssh": "-oOption"},
         {"ssh": "host name"},
         {"via": "jump"},
+        {"config_entry": "../other.cfg"},
         {"bearer_env": "not a name"},
     ],
 )
@@ -69,19 +70,15 @@ async def test_probe(monkeypatch):
         return httpx.Response(200, json={"result": result})
 
     out = await probe("demo", {**DEMO, "api_key_env": "SIM_KEY"}, httpx.MockTransport(handle))
-    assert all(x in out for x in ["Happy Hare", "2 commands", "1 macros", "ready", "help"])
+    assert all(x in out for x in ["Happy Hare", "2 commands", "1 macro", "ready", "help"])
     assert "example" not in out
     monkeypatch.delenv("SIM_KEY")
     with pytest.raises(ProfileError, match="variable"):
         await probe("demo", {**DEMO, "api_key_env": "SIM_KEY"}, httpx.MockTransport(handle))
 
 
-def test_editor_controls(tmp_path, monkeypatch):
-    tk = pytest.importorskip("tkinter")
-    try:
-        root = tk.Tk()
-    except tk.TclError:
-        pytest.skip("Tk display required")
+def test_editor_controls(tmp_path, monkeypatch, tk_window):
+    root = tk_window
     from installer import editor
     from installer.clients import runtime
     from installer.gui import Manager

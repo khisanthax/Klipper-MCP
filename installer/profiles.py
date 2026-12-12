@@ -58,6 +58,11 @@ def validate(name, row):
     for key in ["ssh", "via"]:
         if key in row and (not row[key] or row[key].startswith("-") or re.search(r"[\s\x00]", row[key])):
             raise ProfileError("Use one SSH alias or user@host per field. Define options in OpenSSH.")
+    entry = row.get("config_entry")
+    if entry and (
+        entry.startswith("/") or "\\" in entry or any(part in ("", ".", "..") for part in entry.split("/"))
+    ):
+        raise ProfileError("Use a config file path relative to the printer configuration directory.")
     if row.get("via") and not row.get("ssh"):
         raise ProfileError("Specify an SSH destination before a jump host.")
 
@@ -182,7 +187,7 @@ async def probe(name, row, transport=None, ssh=False):
             )
             return (
                 f"Moonraker connected  ·  Klipper {label}\n"
-                f"{len(cat['commands'])} commands  ·  {macros} macros  ·  "
+                f"{len(cat['commands'])} commands  ·  {macros} macro{'s' if macros != 1 else ''}  ·  "
                 + (f"{len(objects)} objects" if objects is not None else "object list unavailable")
                 + ("  ·  " + ", ".join(kinds) if kinds else "")
                 + ("\nIncomplete sources — " + ", ".join(missing) if missing else "")

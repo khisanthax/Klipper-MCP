@@ -73,6 +73,7 @@ def test_review_catches_live_output_without_exposing_it():
     ):
         assert "private artifact" in list(inspect(path, b""))
     assert "LAN address" in list(inspect("sample.md", ".".join(map(str, (10, 1, 2, 3))).encode()))
+    assert "binary file" in list(inspect("docs/images/clients.png", b"changed" + bytes(1)))
     assert not list(inspect("api.json", b"GET /access/users/list"))
     assert "credential assignment" in list(inspect("sample", b"secret=" + b"x" * 20))
 

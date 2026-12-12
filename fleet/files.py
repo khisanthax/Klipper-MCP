@@ -286,7 +286,8 @@ async def history(p, path, limit):
         return {"available": False}
     target = p.profile["history"] + "/" + (relative(path) if path else "")
     host = await fleet.get(p.profile["history_host"]) if p.profile.get("history_host") else p
-    repo = shlex.quote(p.profile.get("history_repo", "."))
+    raw = p.profile.get("history_repo", ".")
+    repo = '"$HOME"/' + shlex.quote(raw[2:]) if raw.startswith("~/") else shlex.quote(raw)
     return await host.ssh(
         f"git -C {repo} log --format='%h %cI %s' -n " + str(int(limit)) + " -- " + shlex.quote(target)
     )

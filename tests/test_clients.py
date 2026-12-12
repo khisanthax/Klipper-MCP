@@ -164,15 +164,11 @@ def test_paths(tmp_path):
     assert win["gemini"].path == tmp_path / ".gemini/settings.json"
 
 
-def test_gui(targets, run, tmp_path, monkeypatch):
-    tk = pytest.importorskip("tkinter")
+def test_gui(targets, run, tmp_path, monkeypatch, tk_window):
     from installer import gui
 
-    try:
-        root = tk.Tk()
-    except tk.TclError:
-        pytest.skip("No Tk display")
-    root.withdraw()
+    root = tk_window
+
     try:
         monkeypatch.setattr(Path, "home", lambda: tmp_path)
         monkeypatch.setattr(gui.messagebox, "askokcancel", lambda *_: True)

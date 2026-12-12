@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T10:09-05:00 · Pass 12b · Recheck discovery, editor and packaging
+
+- **Scope.** Reviewed [bd4f159](https://github.com/khisanthax/Klipper-MCP/commit/bd4f159df32af3e2b64b982affaf30dc040b2c2d), [#2](https://github.com/khisanthax/Klipper-MCP/issues/2) and [#11](https://github.com/khisanthax/Klipper-MCP/issues/11). Updated fleet commands and history, editor and profile validation, Windows build and notices, screenshot checks, tests and continuity records. Added [first-run guide](docs/QUICKSTART.md) with two reviewed synthetic screenshots.
+- **Findings.** Filled the object-only gap even when all other sources have results. Fixed a skipped Tk session, remote home path quoting and config entry validation. Kept screenshots of real equipment prohibited.
+- **Evidence.** Three hosted wheel and uvx tests passed. Local baseline 148 passed with a Tk skip. After corrections 151 passed with no skips. Demo, lint, format and dependency checks passed. The private server returned five readable statuses, command lists and PAUSE inspections. Screenshot discovery was simulated. No live changes.
+- **Next.** Verify final installer, native invocation and migration parity under [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) and [#13](https://github.com/khisanthax/Klipper-MCP/issues/13). Licensing and supervised hardware acceptance remain open.
+
 ## 2026-12-12T10:04-05:00 · Pass 12 · Native clients, printer editor and distribution
 
 Base `ef82920`. Added installer/editor.py, profiles.py, Windows packaging and test scripts, wheel metadata, desktop tabs, catalog lookup, tests and a third CI OS. Reviewed [#10](https://github.com/khisanthax/Klipper-MCP/issues/10), [#11](https://github.com/khisanthax/Klipper-MCP/issues/11) and [#12](https://github.com/khisanthax/Klipper-MCP/issues/12). Fixed the missing Tk DLL and selected the real Windows CLI executable. Four native status paths reached synthetic printers. Gemini removal needs an independent check. 139 before, 148 passed and one GUI skip after, 10/10 editor tests alone. Setup and uninstall, wheel and uvx checks passed. Updated workflow, evidence and release records. Next verify migration and packaging on clean installations.

@@ -14,9 +14,9 @@ WizardStyle=modern
 OutputBaseFilename=Klipper-MCP-1.0.0rc2-Windows-x64
 Compression=lzma2/fast
 SolidCompression=yes
-CloseApplications=no
+CloseApplications=yes
 RestartApplications=no
-UsePreviousAppDir=no
+UsePreviousAppDir=yes
 CreateUninstallRegKey=not IsQualification
 UninstallDisplayIcon={app}\pythonw.exe
 [Files]

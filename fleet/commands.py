@@ -57,7 +57,13 @@ def sub(data, key, field):
 
 async def inventory(p, upstream, now):
     fields = {"configfile": ["config"], "gcode": ["commands"]}
-    parts = await collect({"objects": p.query(fields), "help": p.request("/printer/gcode/help")})
+    parts = await collect(
+        {
+            "objects": p.query(fields),
+            "listing": p.request("/printer/objects/list"),
+            "help": p.request("/printer/gcode/help"),
+        }
+    )
     state = parts["objects"]
     config = sub(state, "configfile", "config")
     commands = sub(state, "gcode", "commands")
@@ -82,14 +88,15 @@ async def inventory(p, upstream, now):
         if name and isinstance(v, dict):
             macros[name[1].upper()] = (k, v)
     object_macros = {}
-    if not registry or not cfg or not help_map:
-        listing = (await collect({"objects": p.request("/printer/objects/list")}))["objects"]
-        for key in (listing.get("objects") or []) if isinstance(listing, dict) else []:
-            match = re.fullmatch(r"gcode_macro\s+(\S+)", key, re.I) if isinstance(key, str) else None
-            if match:
-                obj = match[1].upper()
-                object_macros[obj] = key
-                macros.setdefault(obj, (key, {}))
+    # Even three populated sources can leave out a runtime-only macro.
+    listing = parts["listing"]
+    objects = listing.get("objects") if isinstance(listing, dict) else None
+    for key in objects if isinstance(objects, list) else []:
+        match = re.fullmatch(r"gcode_macro\s+(\S+)", key, re.I) if isinstance(key, str) else None
+        if match:
+            obj = match[1].upper()
+            object_macros[obj] = key
+            macros.setdefault(obj, (key, {}))
     loaded = {name for name, (section, _) in macros.items() if section in cfg}
     sources = {}
     for label, raw, data in (
@@ -104,6 +111,10 @@ async def inventory(p, upstream, now):
             else "unavailable",
             "count": len(data),
         }
+    sources["objects"] = {
+        "state": ("available" if objects else "empty") if isinstance(objects, list) else "unavailable",
+        "count": len(objects) if isinstance(objects, list) else 0,
+    }
     handlers = {}
     hints = LOCAL / (p.name + ".handlers.json")
     if hints.exists():
