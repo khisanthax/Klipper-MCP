@@ -25,6 +25,8 @@
 | ChatGPT via Secure MCP Tunnel | [Transport research only](docs/CLIENTS.md#chatgpt-is-optional) | Theoretical, optional. No credentials, connection or tunnel created. |
 | HTTP-only clients without a bridge | None | Unsupported. This server exposes stdio. |
 
+After the single-entry TOML fix, Codex, Claude Code, Gemini CLI and Copilot CLI each reported the registration absent after removal in an isolated home. A credential-free installation also verified that removing Cursor and Windsurf left the other registrations intact.
+
 ## Printer and command coverage
 
 | Capability | Tool and inputs | Returned information | Dependency | Evidence and limit |

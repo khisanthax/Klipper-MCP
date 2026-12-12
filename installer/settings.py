@@ -203,6 +203,7 @@ def render(text, client, runtime, operation):
         if table not in doc:
             doc[table] = tomlkit.table()
         if entry is None:
+            implicit_parent = isinstance(doc[table], tomlkit.items.Table) and doc[table].is_super_table()
             del doc[table][NAME]
         elif current is None:
             doc[table][NAME] = entry
@@ -214,6 +215,10 @@ def render(text, client, runtime, operation):
                 elif section.get(k) != v:
                     section[k] = v
         changed = tomlkit.dumps(doc)
+        # An implicit parent vanishes with its last child in TOML. An explicit
+        # parent and any neighboring servers must still survive validation.
+        if entry is None and implicit_parent and not target and table not in tomllib.loads(changed):
+            del expected[table]
     else:
         changed = json_edit(text, table, entry)
     if decode(changed, client.kind) != expected:

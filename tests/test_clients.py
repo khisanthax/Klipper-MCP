@@ -278,3 +278,39 @@ async def test_moonraker_body_schema():
     validator = Draft202012Validator(schema)
     for value in ({"nested": [True, None, {"v": 2.5}]}, [[], 3], "raw", False, None, 0, -0.25):
         validator.validate({"printer": "bench", "endpoint": "/example", "body": value})
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "codex",
+        "claude-desktop",
+        "claude-code",
+        "gemini",
+        "copilot",
+        "vscode",
+        "cursor",
+        "windsurf",
+        "other",
+    ],
+)
+def test_only_registration(targets, run, key, tmp_path):
+    c = targets[key]
+    assert not c.path.exists()
+    assert apply(c, run, "register", tmp_path / "bak") == "registered"
+    assert apply(c, run, "remove", tmp_path / "bak") == "removed"
+    assert c.status(run) == "No registration"
+    assert contents(c).get(c.table, {}) == {}
+    assert apply(c, run, "remove", tmp_path / "bak") == "unchanged"
+
+
+def test_codex_implicit_and_explicit_parent(run, targets):
+    c = targets["codex"]
+    entry = render("", c, run, "register")
+    top = "# unrelated setting\nquiet = true\n"
+    for parent in ("", "[mcp_servers]\n"):
+        text = top + parent + entry[entry.index("[mcp_servers.klipper_fleet]") :]
+        assert render(text, c, run, "remove").strip() == (top + parent).strip()
+    inline = "mcp_servers = {}"
+    result = render(render(inline, c, run, "register"), c, run, "remove")
+    assert decode(result, "toml") == {"mcp_servers": {}}

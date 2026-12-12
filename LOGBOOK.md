@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T09:24-05:00 · Pass 9 · Fresh installation and native removal
+
+- **Objective and work.** Audited [3cc3f5a](https://github.com/khisanthax/Klipper-MCP/commit/3cc3f5a7d4e5e2f69326fb09f46f2309b060f02b) in an anonymous Windows clone with a disposable home. Updated installer/settings.py, tests/test_clients.py and the test, review, capability, issue, release and roadmap records for [#9](https://github.com/khisanthax/Klipper-MCP/issues/9).
+- **Failures and fixes.** Native removal failed for a lone Codex entry. TOML omitted an implicit parent and the integrity guard preserved the previous file. Handle implicit parents separately. Fixed a malformed line-break fixture and a subsequent inline-table method error. Added regression coverage for all targets.
+- **Evidence.** Clean setup registered all nine targets. Changing and removing only Cursor and Windsurf preserved the others. 119 tests passed in the clean clone. [Baseline hosted checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48984853387) passed 119 Windows and 117 Ubuntu with two skips. All ten focused cases and the expanded 129-test suite passed locally. Four real CLI lists confirmed removal. Codex read both synthetic jobs with 18 tools available. No printer changes.
+- **Remaining checks.** Verify final hosted results, release archive and public links for [#1](https://github.com/khisanthax/Klipper-MCP/issues/1). Remaining native checks are recorded in [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). No hardware or ChatGPT tunnel qualification claimed.
+
 ## 2026-12-12T09:20-05:00 · Pass 8 · Settings integrity and schema portability
 
 - **Scope and reason.** Audited [c943ce1](https://github.com/khisanthax/Klipper-MCP/commit/c943ce1920ecb9eb348f52e0e9c7dce0870feee7) for [#9](https://github.com/khisanthax/Klipper-MCP/issues/9). Changed installer settings, client and CLI modules, server.py, pyproject.toml, tests/test_clients.py, docs/CLIENTS and the compatibility, notices, test, review, roadmap, issue and release records.

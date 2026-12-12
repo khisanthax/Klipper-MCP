@@ -15,6 +15,8 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks incomplete native client tests, platform-specific paths and optional ChatGPT assessment. See the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). An executable or settings file can survive an uninstall. Clients may require trust, sign-in, organization approval or separate tool permissions. User settings backups may contain private data. Protect the backup directory. Close clients during setup. If different clients point at different profiles, explicitly select a common file and update the intended clients. Each running client has its own lock and cache.
 
+**Resolved during qualification.** Removal of the last Codex server initially kept the original file when its implicit parent disappeared. The current check distinguishes implicit, explicit and inline tables. The old registration can be removed with the updated manager.
+
 ## Operational boundaries
 
 - Discovery caches can survive external edits until expiry. Request refresh after maintenance. The loaded macro and the file on disk can differ.
