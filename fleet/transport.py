@@ -52,6 +52,10 @@ async def collect(tasks):
     }
 
 
+class MissingCredential(Failure):
+    """Never fall back to unauthenticated access for this profile."""
+
+
 class Printer:
     def __init__(self, name, profile, transport=None):
         self.name, self.profile = name, profile
@@ -71,7 +75,12 @@ class Printer:
             ("bearer_env", "Authorization", "Bearer "),
         ):
             if key in profile:
-                self.headers[header] = prefix + os.environ[profile[key]]
+                value = os.getenv(profile[key])
+                if not value:
+                    raise MissingCredential(
+                        f"{name} needs a credential variable. Check the profile and restart the AI client."
+                    )
+                self.headers[header] = prefix + value
         self.http = httpx.AsyncClient(
             trust_env=False,
             follow_redirects=False,
@@ -229,6 +238,7 @@ class Fleet:
     def __init__(self, path=PROFILES):
         self.path = path
         self.clients = {}
+        self.errors = {}
         self.version = None
 
     async def load(self):
@@ -247,10 +257,22 @@ class Fleet:
                     "Profiles require unique names made from letters, digits, underscore and dash"
                 )
             old = self.clients
-            self.clients = {
-                n: old[n] if n in old and old[n].profile == v else Printer(n, v)
-                for n, v in profiles.items()
-            }
+            clients, errors = {}, {}
+            try:
+                for name, row in profiles.items():
+                    if name in old and old[name].profile == row:
+                        clients[name] = old[name]
+                        continue
+                    try:
+                        clients[name] = Printer(name, row)
+                    except MissingCredential as exc:
+                        errors[name] = {"error": str(exc)}
+            except Exception:
+                for name, item in clients.items():
+                    if item is not old.get(name):
+                        await item.http.aclose()
+                raise
+            self.clients, self.errors = clients, errors
             self.version = version
             for item in old.values():
                 if item not in self.clients.values():
@@ -259,6 +281,8 @@ class Fleet:
 
     async def get(self, name):
         clients = await self.load()
+        if name in self.errors:
+            raise MissingCredential(self.errors[name]["error"])
         if name not in clients:
             raise Failure(f"Unknown printer. Choose from {list(clients)}")
         return clients[name]
@@ -268,6 +292,7 @@ class Fleet:
             await p.http.aclose()
         self.version = None
         self.clients = {}
+        self.errors = {}
 
 
 fleet = Fleet()

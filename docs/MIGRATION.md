@@ -31,3 +31,7 @@ $shadow = Join-Path $stage 'test-client.json'
 After a successful comparison and a deliberate decision to switch, close the AI clients, select the new `printers.json` using **Browse** and choose **Update** for only the intended registrations. Check the displayed server and profile destinations. Restart one client and repeat the read-only checks. Avoid running independent writers in the old and new installations at once. Old versions do not participate in the new file locks.
 
 If a check fails, close the affected client and restore its saved server entry or its exact settings backup from `.klipper-mcp\client-backups`. Preserve any unrelated later changes. Restart and repeat status on the original. Keep both profile trees and all backups until parity is confirmed. Never automatically replay an interrupted printer command.
+
+## Check the data directory as well as the profile path
+
+For a prepared legacy copy, **Other data folder** means the client points at the profile but its data binding differs from the marked destination. This can hide the expected backups and discovery hints. Inspect the separate test client first. Choose **Update** only in the disposable registration, then verify its profile and data directory together. Do not update the working client during rehearsal.

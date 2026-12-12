@@ -31,7 +31,7 @@ class Manager:
         self.tabs = ttk.Notebook(root)
         self.tabs.grid(row=1, column=0, sticky="nsew", padx=10, pady=(0, 10))
         self.editor = Editor(self.tabs, self.profiles, self.refresh)
-        ttk.Button(head, text="Reload", command=self.editor.reload).grid(row=0, column=3, padx=6)
+        ttk.Button(head, text="Reload", command=self.reload).grid(row=0, column=3, padx=6)
         self.tabs.add(self.editor, text="   Printers   ")
         box = ttk.Frame(self.tabs, padding=(18, 14))
         self.tabs.add(box, text="   AI clients   ")
@@ -87,13 +87,17 @@ class Manager:
         self.profiles.trace_add("write", lambda *_: self.refresh())
         self.refresh()
 
+    def reload(self):
+        self.editor.reload()
+        self.refresh()
+
     def browse(self):
         path = filedialog.askopenfilename(
             title="Select shared printer profiles", filetypes=[("JSON", "*.json"), ("All", "*")]
         )
         if path:
             self.profiles.set(path)
-            self.editor.reload()
+            self.reload()
 
     def choose(self, key):
         path = filedialog.asksaveasfilename(
@@ -111,11 +115,16 @@ class Manager:
         for key, client in self.clients.items():
             self.locations[key].set(str(client.path) if client else "")
             self.states[key].set(client.status(run) if client else "Choose a file")
-        self.note.set(
-            "Existing settings are backed up locally. Close selected apps before changing settings."
-            if run.profiles.is_file()
-            else "Choose an existing printer profile file before registering or updating."
-        )
+        if self.editor.db is None or self.editor.db.path != run.profiles.resolve():
+            hint = "Choose Reload to check the selected profile file before connecting an app."
+        elif not self.editor.db.rows:
+            hint = "Open Printers, enter a name and Moonraker URL, then choose Save printer."
+        else:
+            hint = (
+                "Close selected apps. Choose Register for a new connection or Update to change it. "
+                "Existing settings are backed up."
+            )
+        self.note.set(hint)
 
     def perform(self, operation):
         keys = [key for key, flag in self.selected.items() if flag.get()]

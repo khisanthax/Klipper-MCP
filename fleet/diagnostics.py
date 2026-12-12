@@ -44,7 +44,7 @@ def mesh_summary(mesh):
 
 
 def event_time(line):
-    match = re.search(r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:\d\d)?", line)
+    match = re.search(r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?", line)
     if match:
         try:
             dt = datetime.fromisoformat(match[0].replace(",", "."))
@@ -102,11 +102,15 @@ async def logs(
             raw = r.content[-window:].decode(errors="replace")
             notes.append(r.headers.get("content-range", "tail only"))
         lines = []
+        invalid = 0
         for row in raw.splitlines():
             if source == "recorder":
                 try:
                     sample = json.loads(row)
                 except ValueError:
+                    sample = None
+                if not isinstance(sample, dict):
+                    invalid += 1
                     continue
                 if sample.get("kind") == "heartbeat":
                     continue
@@ -114,6 +118,8 @@ async def logs(
                     {k: sample.get(k) for k in ("received_eastern", "kind", "message", "state")}
                 )
             lines.append((event_time(row), row))
+        if invalid:
+            notes.append(f"Skipped {invalid} incomplete or invalid recorder rows.")
         notes.append("Unzoned ISO dates assumed UTC. Untimed lines excluded from time filters.")
     matches = []
     for t, line in lines:

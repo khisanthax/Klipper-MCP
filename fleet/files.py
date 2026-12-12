@@ -294,11 +294,17 @@ async def history(p, path, limit):
 
 
 async def camera(p, name):
-    cams = (await p.request("/server/webcams/list"))["webcams"]
-    cams = p.profile.get("cameras", []) + cams
-    cam = next((c for c in cams if c["name"] == name or (not name and c.get("enabled", True))), None)
-    if not cam:
-        raise Failure("Available cameras: " + str([c["name"] for c in cams]))
+    def select(views):
+        return next((c for c in views if c["name"] == name or (not name and c.get("enabled", True))), None)
+
+    # Local sources already have priority. A registry outage must not mask them.
+    local = p.profile.get("cameras", [])
+    cam = select(local)
+    if cam is None:
+        remote = (await p.request("/server/webcams/list"))["webcams"]
+        cam = select(remote)
+        if cam is None:
+            raise Failure("Available cameras: " + str([c["name"] for c in local + remote]))
     url = cam.get("snapshot_url")
     if not url:
         raise Failure("No snapshot URL configured")
@@ -315,4 +321,6 @@ async def camera(p, name):
         raise Failure(f"Snapshot failed: {type(e).__name__}") from None
     if not r.is_success or not r.headers.get("content-type", "").startswith("image/"):
         raise Failure(f"Camera did not return an image ({r.status_code})")
+    if not r.content:
+        raise Failure("Camera returned an empty image")
     return r.content, r.headers["content-type"].split(";")[0]

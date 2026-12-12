@@ -46,3 +46,7 @@ The Windows manager uses pythonw and registers the console interpreter for stdio
 Migration reads constant history defaults from a parsed syntax tree. It retains original bytes, adds only missing host and repository fields in a private copy, checks manifests and refuses an existing target. A marker tells the manager to bind both profile and data locations. The staged server retains backup listings and handler hints.
 
 Use `expected_sha256` on configuration writes to detect stale edits. The per-endpoint OS lock prevents cooperating processes from entering the same write concurrently. It cannot coordinate external SSH sessions, macros, independent machines or unrelated aliases. Status and other endpoints remain available.
+
+## Partial availability
+
+A missing or empty named credential excludes that profile from network access. Status and backup summaries preserve an error for it while processing usable profiles. Direct access fails before transport. Restart the host after providing environment variables. A malformed reload closes newly constructed clients without closing the prior set. Failed status queries clear stale discovery caches and preserve primary and fallback errors separately. Explicit local camera definitions retain priority without requiring a working remote camera list. Snapshot HTTP requests carry no Moonraker credentials.

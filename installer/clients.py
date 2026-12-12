@@ -85,6 +85,10 @@ class Client:
                 "KLIPPER_PROFILES", str(run.root / "local" / "printers.json")
             ) != str(run.profiles):
                 return "Other profiles"
+            if (run.profiles.parent / ".klipper-migrated").is_file() and entry.get("env", {}).get(
+                "KLIPPER_DATA"
+            ) != str(run.profiles.parent):
+                return "Other data folder"
             return "Registered"
         except (OSError, ValueError):
             return "Check settings"

@@ -34,15 +34,11 @@ mcp = FastMCP(
 @mcp.tool()
 async def fleet_status(printer: str | None = None, detail: bool = False) -> dict[str, Any]:
     """Fresh parallel fleet summary, estimated remaining seconds when printing. Detail adds host, versions, motion and objects."""
-    clients = await fleet.load()
+    clients = {printer: await fleet.get(printer)} if printer else await fleet.load()
+    errors = {} if printer else fleet.errors
     return {
         "utc": disc.now(),
-        "printers": await collect(
-            {
-                k: disc.status(p, detail)
-                for k, p in ({printer: await fleet.get(printer)} if printer else clients).items()
-            }
-        ),
+        "printers": errors | await collect({k: disc.status(p, detail) for k, p in clients.items()}),
     }
 
 
@@ -341,7 +337,8 @@ async def configuration(
 async def backup_config(printer: str | None = None, all_files: bool = False) -> dict[str, Any]:
     """Capture local hash-indexed copies of active configuration and included files, or the entire listed config root. Omit printer for fleet."""
     clients = {printer: await fleet.get(printer)} if printer else await fleet.load()
-    return await collect({k: files.backup(p, all_files) for k, p in clients.items()})
+    errors = {} if printer else fleet.errors
+    return errors | await collect({k: files.backup(p, all_files) for k, p in clients.items()})
 
 
 @mcp.tool()

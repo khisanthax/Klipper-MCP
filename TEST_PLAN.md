@@ -13,7 +13,7 @@ python -m scripts.demo
 python -m scripts.review --history
 ```
 
-[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and history review on Windows and Ubuntu with Python 3.13. The public import added five tests, followed by two repository regressions for a baseline of 86. Client registration and launch checks extend this suite. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
+[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and history review on Windows, macOS and Ubuntu with Python 3.13. The public import added five tests, followed by two repository regressions for a baseline of 86. Client registration and launch checks extend this suite. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
 
 | Test source | Acceptance criteria |
 | --- | --- |
@@ -62,3 +62,11 @@ Run `python -m pytest tests/test_shared_processes.py tests/test_legacy.py -q`. H
 ## Public release checks
 
 Build from a clean clone. Use `python -m twine check --strict` on the wheel and source package. Inspect all members for private files. Setuptools generates an egg-info setup.cfg in the source archive. Inspect its contents separately from the forbidden printer configuration files. Compare the tagged GitHub source ZIP against `git archive` so the project's PowerShell line-ending attributes are applied. Verify the entire path set and each file. Download each release asset anonymously, compare it to the local build and verify SHA-256. Run `python -m scripts.windows_check` with the downloaded setup in dist. The windowed launcher must open both tabs, save a profile in a disposable user home and retain that exact profile through a second install and removal. Do not change active client settings.
+
+## Desktop and service qualification
+
+On Windows run `python -m scripts.desktop vscode "PATH_TO_CODE_EXE" "PATH_TO_INSTALLED_BUNDLE"` from a development checkout with dependencies. Pass the actual Code.exe and the folder containing the installed server. Use trusted binaries. The test creates a disposable profile, extension host, settings, loopback models and separate extension directory. Choose **klipper_fleet** and **Start Server** in the test window. Allow it to close and reopen by itself. Expect 18 matching tools, both states, exactly two fixture requests, then zero tools and requests. This uses [the editor extension API](https://code.visualstudio.com/api/references/vscode-api#lm). It cannot establish chat success.
+
+Repeat with `cursor` and Cursor.exe. Wait for automatic discovery. Do not sign in. Matching schema files in the new home prove enumeration only. Incomplete qualification exits unsuccessfully even when registration or the schema count succeeds. No changes to the operator's integrations are required. In a future authorized account session record the same discovery, invocation and removal checks, preserving the difference between an account block and an MCP failure.
+
+Use `python -m scripts.soak --calls 1000` for a repeatable stdio exercise. Optionally add `--bundle "INSTALLATION_FOLDER"` to test installed Windows server code. The ten labeled keyword examples run against the source checkout. Compare initialization, first and warm calls, compact structured bytes, per-path counts, primary and fallback errors, and next-call recovery. The test does not measure days of uptime or physical performance.

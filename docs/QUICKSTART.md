@@ -10,6 +10,8 @@ Double-click setup, keep the default location and choose **Install**. Open **Kli
 
 ## 2. Add and test a printer
 
+If the first screen is blank, that is expected. You can leave **Shared profiles** at its default. The first save creates this file for you.
+
 1. Open the **Printers** tab and choose **+ Add printer**. Enter a short, unique name such as `workbench`. Use letters, numbers, underscores or dashes.
 2. Enter your Moonraker base address, for example `http://printer.local:7125`. Replace this example with the address for your printer. Omit the web interface page, query and password. Use the correct port for each controller.
 3. Leave the remaining boxes empty for an ordinary trusted connection. Choose **Test & discover**. This reads Moonraker, controller state, commands, macros and object counts. It does not save the form, heat, move, home or start a job.
@@ -31,6 +33,10 @@ The capture shows a loopback simulator and disposable settings. Enter your own p
 Close the app you intend to configure. Open the **AI clients** tab and check only the clients you want to use. Review the settings paths. Choose **Register**, confirm, then reopen your AI application. Detection establishes that an app may be present. [Check native compatibility](../CAPABILITY_MATRIX.md#ai-client-compatibility) for tested behavior.
 
 ![Windows AI clients tab with two selections and disposable settings](images/clients.png)
+
+**If VS Code shows Stopped**, open the Command Palette with Ctrl+Shift+P on Windows. Choose **MCP: List Servers**, then **klipper_fleet** and **Start Server**. Check the executable and settings location against the installation you chose. The [VS Code reference](https://code.visualstudio.com/docs/agent-customization/mcp-servers) explains the trust prompt. The tested editor discovered 18 tools. Copilot chat needs separate verification.
+
+If a client shows **Registered** but offers no tools, first restart that application. Verify its active profile, server status and tool permissions. A successful registration only tells you the settings were written. If a printer reports a missing credential, check that the application can access the named variable and restart it. Never send the value to the assistant.
 
 Start a new conversation with your client and ask “Use fleet_status to tell me which printers are idle. Do not send any commands.” Check the printer names and current jobs against your normal printer interface. A connection error for one device can appear alongside successful results for others. These clients can send commands and access configured hosts. Keep tool permissions limited to trusted sessions.
 

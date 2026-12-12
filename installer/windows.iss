@@ -1,7 +1,7 @@
 [Setup]
 AppId=KlipperFleetMCP
 AppName=Klipper MCP
-AppVersion=1.0.0rc2
+AppVersion=1.0.0rc3
 AppPublisher=Klipper MCP project
 AppPublisherURL=https://github.com/khisanthax/Klipper-MCP
 DefaultDirName={localappdata}\Programs\Klipper MCP
@@ -11,7 +11,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 WizardStyle=modern
-OutputBaseFilename=Klipper-MCP-1.0.0rc2-Windows-x64
+OutputBaseFilename=Klipper-MCP-1.0.0rc3-Windows-x64
 Compression=lzma2/fast
 SolidCompression=yes
 CloseApplications=yes

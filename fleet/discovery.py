@@ -93,12 +93,16 @@ async def status(p, detail=False):
     try:
         s = await p.query(fields)
     except Exception as e:
-        server = await p.request("/server/info")
-        return {
-            "moonraker": server.get("moonraker_version"),
-            "klipper": server.get("klippy_state"),
-            "query_error": safe(e),
-        }
+        p.cache.clear()
+        try:
+            server = await p.request("/server/info")
+            return {
+                "moonraker": server.get("moonraker_version"),
+                "klipper": server.get("klippy_state"),
+                "query_error": safe(e),
+            }
+        except Exception as fallback:
+            return {"error": safe(fallback), "query_error": safe(e)}
     state = s.get("webhooks", {}).get("state")
     if state != "ready":
         p.cache.clear()

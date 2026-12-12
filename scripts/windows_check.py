@@ -47,10 +47,12 @@ try:
     assert not any(flag.get() for flag in screen.selected.values())
     editor=screen.editor
     if not run.profiles.exists():
+        assert "Save printer" in screen.note.get()
         editor.fields["name"].set("fixture")
         editor.fields["url"].set("http://demo.invalid")
         editor.buttons["Save printer"].invoke()
     assert editor.db.rows=={"fixture":{"url":"http://demo.invalid"}}
+    assert "Register" in screen.note.get()
     Path("gui-passed").touch()
 finally:
     root.destroy()
