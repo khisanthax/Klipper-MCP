@@ -1,10 +1,13 @@
 # Changelog
 
-## Unreleased · Operational review after RC4
+## 1.0.0-rc.5 · Incident reporting and discovery preview · 2026-12-12
+
+[Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) · [Upgrade and rollback](docs/MIGRATION.md#rc4-to-rc5)
 
 - Keep prints ending inside a short diagnostic or trend window, even if they began earlier. Preserve native `history` pagination and filters.
 - Show the matching text in long diagnostic leads and count untimed rows excluded by time filters.
 - Share a validated object listing between command and device discovery. Preserve usable data and identify malformed optional services. Existing RC4 downloads remain unchanged.
+- Derive the Windows version from the Python project version. Retire only the five previous RC4 distribution metadata files during upgrades. Keep profiles and client settings in place.
 
 ## 1.0.0-rc.4 · Diagnostics and reliability preview · 2026-12-12
 

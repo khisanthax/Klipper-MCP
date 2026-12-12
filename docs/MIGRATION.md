@@ -46,3 +46,12 @@ A saved setting alone cannot establish which program a running client uses. A co
 4. If results diverge, keep the earlier installation, both data directories and settings backups. Check for old sessions and incorrect paths first. Use the [rollback procedure](#switch-and-rollback) if the replacement lost required functionality. Retain newer data before reverting.
 
 See [the RC4 field audit](../REVIEW_REPORT.md#23--rc4-post-installation-field-audit) for an example of read-only acceptance.
+
+## RC4 to RC5
+
+An RC4 Windows installation already has the correct profile format. No printer edits, data conversion or new registration should be necessary. The program folder and the profile folder serve different purposes. Keep the existing profile and data locations even if their names contain an older version.
+
+1. Keep [RC4 setup and its checksum](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) for rollback. Save a private copy of client settings, profiles and the entire associated data directory including backups. Confirm that all paths and backup IDs are recorded. Store these copies outside the application directory.
+2. Once ready to switch, finish pending work and fully exit every connected AI host. Check the [RC5 download and checksum](QUICKSTART.md). Install into the existing **program** folder. Leave the profile file and registrations alone. Decline any offer to replace an existing profile.
+3. Reopen a client from a full exit. Check the launched version, all 18 tools, profile names, live status, backup IDs, archive and controller access. For a known long job, check a short interval enclosing its end and compare ID and status with history. Missing logs do not invalidate a job record. Stop before any writes if a check fails.
+4. **Rollback** by closing clients, uninstalling RC5 and reinstalling the verified RC4 executable into the same program folder. Leave the external settings and data in place. Installing the old installer directly over RC5 can leave metadata from both versions. Compare settings and data with the saved copies. Preserve newer changes and restore only what is missing. Repeat read checks and use the [RC4 time workaround](OPERATIONS.md#short-incident-windows). Never restore printer files as part of a desktop rollback.

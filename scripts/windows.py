@@ -7,11 +7,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import urllib.request
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf8"))["project"]["version"]
 ZIP = "python-3.13.17-embed-amd64.zip"
 CHECKSUM = "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
 
@@ -126,7 +128,7 @@ def payload(dest):
         + "\n",
         encoding="utf8",
     )
-    (wheel,) = (ROOT / "dist").glob("klipper_fleet_mcp-*.whl")
+    wheel = ROOT / "dist" / f"klipper_fleet_mcp-{VERSION}-py3-none-any.whl"
     with ZipFile(wheel) as z:
         if any(x.startswith(("/", ".")) or ".." in Path(x).parts for x in z.namelist()):
             raise ValueError("Unexpected wheel member")
@@ -158,6 +160,7 @@ def main():
             [
                 compiler,
                 "/Qp",
+                "/DVersion=" + VERSION,
                 "/DPayload=" + str(dest),
                 "/O" + str(ROOT / "dist"),
                 ROOT / "installer" / "windows.iss",

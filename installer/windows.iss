@@ -1,7 +1,7 @@
 [Setup]
 AppId=KlipperFleetMCP
 AppName=Klipper MCP
-AppVersion=1.0.0rc4
+AppVersion={#Version}
 AppPublisher=Klipper MCP project
 AppPublisherURL=https://github.com/khisanthax/Klipper-MCP
 DefaultDirName={localappdata}\Programs\Klipper MCP
@@ -11,7 +11,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 WizardStyle=modern
-OutputBaseFilename=Klipper-MCP-1.0.0rc4-Windows-x64
+OutputBaseFilename=Klipper-MCP-{#Version}-Windows-x64
 Compression=lzma2/fast
 SolidCompression=yes
 CloseApplications=yes
@@ -21,6 +21,15 @@ CreateUninstallRegKey=not IsQualification
 UninstallDisplayIcon={app}\pythonw.exe
 [Files]
 Source: "{#Payload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+[InstallDelete]
+; The RC4 wheel's metadata would otherwise still advertise RC4 to Python.
+#define Prior "klipper_fleet_mcp-1.0.0rc4.dist-info"
+Type: files; Name: "{app}\{#Prior}\METADATA"
+Type: files; Name: "{app}\{#Prior}\RECORD"
+Type: files; Name: "{app}\{#Prior}\entry_points.txt"
+Type: files; Name: "{app}\{#Prior}\top_level.txt"
+Type: files; Name: "{app}\{#Prior}\WHEEL"
+Type: dirifempty; Name: "{app}\{#Prior}"
 [Icons]
 Name: "{group}\Klipper MCP"; Filename: "{app}\pythonw.exe"; Parameters: "-B -m installer"; WorkingDir: "{app}"
 [Run]

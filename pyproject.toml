@@ -1,6 +1,6 @@
 [project]
 name = "klipper-fleet-mcp"
-version = "1.0.0rc4"
+version = "1.0.0rc5"
 readme = "README.md"
 description = "Local multi-printer Moonraker and Klipper MCP for local stdio clients"
 requires-python = ">=3.11"

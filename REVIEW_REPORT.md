@@ -279,3 +279,9 @@ A development-environment slowdown could have been mistaken for a code regressio
 | [macOS CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334/job/150820565953) | 218 | 1 | Windows-only SSH skipped |
 
 [All jobs](https://github.com/khisanthax/Klipper-MCP/actions/runs/49032809334) passed with packaging, the two-fixture demo, the diagnostic report and 100 mixed loopback calls each. Test builds stayed local or in CI. The installed preview and its release assets were preserved. No public package publication. Desktop account tests, separate hardware consent, Windows distribution decisions and long-running field checks remain [open](docs/OPERATIONAL_QUALIFICATION.md#recovery-and-remaining-gates).
+
+## 27 · RC5 packaging
+
+Started at [7c43883](https://github.com/khisanthax/Klipper-MCP/commit/7c4388315a508ed749c0b3fbd26a1ea179b6c338). The previous assumption that overwriting program files was sufficient failed a wheel overlay check. Python found both RC4 and RC5 metadata. Setup now removes only the five RC4 distribution metadata files and their directory if empty. The compiler uses the project version, and the builder selects the matching wheel. Added an [isolated upgrade and rollback test](scripts/upgrade_check.py) with a pinned previous installer and suppressed application restarts.
+
+All 219 existing Windows tests passed. Dependencies, lint, format and two-fixture demo passed. The unchanged 48-message review retained four misses and one false alarm. No runtime source changes or new printer operations. Verify the actual installer, clean build, downgrade procedure and release downloads separately. No claim about human acceptance, signatures or field reliability.

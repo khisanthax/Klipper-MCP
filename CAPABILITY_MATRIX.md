@@ -4,6 +4,10 @@
 
 **Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
 
+## RC5 candidate
+
+RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md#25--critical-review). The [Windows upgrade rehearsal](TEST_PLAN.md#windows-upgrade-rehearsal) checks the previous version and rollback. Native evidence below applies to the specific builds tested. A package update alone grants no additional client or hardware qualification.
+
 ## Operational evidence
 
 [All 18 interfaces and evidence by tool](docs/OPERATIONAL_QUALIFICATION.md#what-passed) · [Timing, requests and token estimates](docs/OPERATIONAL_QUALIFICATION.md#cost-and-consistency) · [Recovery and external gates](docs/OPERATIONAL_QUALIFICATION.md#recovery-and-remaining-gates)

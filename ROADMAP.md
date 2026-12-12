@@ -14,7 +14,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Compatibility delivery
 
-[Release candidate 4](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
+[Release candidate 5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) is packaged with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
 
 | Completed issue | Qualification |
 | --- | --- |
@@ -31,7 +31,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Operational adoption
 
-Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. Keep RC4 and its verified profiles in place. Qualify a versioned build before proposing a switch to the corrected source.
+Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. RC5 packages these corrections. Use the [RC4 migration guide](docs/MIGRATION.md#rc4-to-rc5) only when ready to change versions.
 
 ## Next approved qualification
 

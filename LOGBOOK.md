@@ -2,6 +2,11 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T17:41-05:00 · Pass 27 · Package RC5
+
+- From [7c43883](https://github.com/khisanthax/Klipper-MCP/commit/7c4388315a508ed749c0b3fbd26a1ea179b6c338), packaged Pass 26 source without changes to the tools. A wheel overlay advertised both versions. [Packaging review](REVIEW_REPORT.md#27--rc5-packaging) covers the targeted metadata fix, project version, Windows compiler and new rehearsal.
+- Preserved all 219 passing Windows tests. Demo, dependency, lint and format checks passed. Updated release notes, setup, migration, distribution, tests, operations, matrix, roadmap and known issues. Next build in a clean clone and verify setup and rollback for [#6](https://github.com/khisanthax/Klipper-MCP/issues/6). No active switch or printer changes.
+
 ## 2026-12-12T17:15-05:00 · Pass 26 · Independent operational qualification
 
 - Rechecked [5fa1e60](https://github.com/khisanthax/Klipper-MCP/commit/5fa1e60fbc77c330f7bf8fe20c70e70eabfe8ef6) from a clean public clone. Matched the saved read evidence to every required workflow and all 18 interfaces. Rechecked 22 installed files and 185 original data files. Kept the release, registrations and recovery data intact. The [operational report](docs/OPERATIONAL_QUALIFICATION.md) records installed limitations, fixes, cost, simulated recoveries and separate blockers.

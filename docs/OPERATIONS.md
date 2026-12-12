@@ -43,7 +43,7 @@ Use a single compact `fleet_status` for a fleet question. For one target supply 
 
 Choose a job from `history` first. Native Moonraker filtering requires a start later than `since` and an end earlier than `before`. **On installed RC4**, `diagnose` and `trends` inherit those filters. For a long print, set `since` one second before the job started and `before` just after its recorded end. Narrow `logs` separately if needed. An interrupted job can lack an end time. Do not invent one.
 
-**On current source**, `diagnose` and `trends` include outcomes in `[since, before)` using one bounded page. With no upper bound, a job without an end can qualify by its start. Check `examined` and `invalid_times`. Use `history` with pagination for a larger sample. Time-filtered logs report `excluded_untimed` across the scanned rows before text filtering. An empty window does not rule out a fault.
+**On RC5**, `diagnose` and `trends` include outcomes in `[since, before)` using one bounded page. With no upper bound, a job without an end can qualify by its start. Check `examined` and `invalid_times`. Use `history` with pagination for a larger sample. Time-filtered logs report `excluded_untimed` across the scanned rows before text filtering. An empty window does not rule out a fault.
 
 ## Configuration workflow
 

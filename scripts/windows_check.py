@@ -11,8 +11,9 @@ from mcp import StdioServerParameters
 from scripts.demo import run
 
 
-def install(dest):
-    (setup,) = Path("dist").resolve().glob("Klipper-MCP-*-Windows-x64.exe")
+def install(dest, setup=None):
+    if setup is None:
+        (setup,) = Path("dist").resolve().glob("Klipper-MCP-*-Windows-x64.exe")
     subprocess.run(
         [
             setup,
@@ -20,6 +21,8 @@ def install(dest):
             "/VERYSILENT",
             "/SUPPRESSMSGBOXES",
             "/NOICONS",
+            "/NOCLOSEAPPLICATIONS",
+            "/NORESTARTAPPLICATIONS",
             "/NORESTART",
             "/QUALIFY=1",
             "/DIR=" + str(dest),
