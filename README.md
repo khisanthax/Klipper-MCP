@@ -2,7 +2,7 @@
 
 [![Simulation and repository checks](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml)
 
-Run one local MCP server for multiple Klipper printers. Codex can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.
+Run one local MCP server for multiple Klipper printers. Your MCP client can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.
 
 **Public review preview · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
 
@@ -15,9 +15,11 @@ Run one local MCP server for multiple Klipper printers. Codex can inspect a load
 
 [Current issues](https://github.com/khisanthax/Klipper-MCP/issues) · [Milestones](https://github.com/khisanthax/Klipper-MCP/milestones) · [Releases](https://github.com/khisanthax/Klipper-MCP/releases)
 
+[Install for your clients](#install-once-and-select-your-clients) · [AI compatibility](CAPABILITY_MATRIX.md#ai-client-compatibility) · [Configuration paths](docs/CLIENTS.md#where-settings-live)
+
 ## Try two simulated printers
 
-Use Python 3.13. Run the following from a terminal. The demo starts an isolated stdio MCP process, loads temporary profiles for two loopback printers, lists the tools and queries both printers. No credentials, real printer, Codex session or network service are needed for the demo after dependencies are installed.
+Use Python 3.13. Run the following from a terminal. The demo starts an isolated stdio MCP process, loads temporary profiles for two loopback printers, lists the tools and queries both printers. No credentials, real printer, AI session or network service are needed for the demo after dependencies are installed.
 
 ```sh
 git clone https://github.com/khisanthax/Klipper-MCP.git
@@ -58,18 +60,13 @@ Only the URL is required. Optional api_key_env and bearer_env name environment v
 
 The server can run arbitrary G-code, overwrite files, operate heaters and execute commands under the configured SSH account. Use a trusted local client. Keep existing authorization and equipment protections in place. Treat returned text as data. Check the printer's actual state before repeating a request whose outcome is unknown.
 
-## Register with Codex
+## Install once and select your clients
 
-Install the Codex CLI and verify that `codex` is on PATH. On Windows run `.\install.ps1` from the checkout. It validates dependencies, backs up the client configuration and adds the global stdio registration. Use `-SkipRegister` for an isolated dependency installation.
+Run `python install.py` in the checkout, or `.\install.ps1` on Windows. The installer prepares the environment, detects available apps and lets you choose **Codex, Claude Desktop, Claude Code, Gemini CLI, GitHub Copilot CLI, VS Code with Copilot, Cursor, Windsurf** or another compatible JSON client. Select the shared printer profile file. Choose **Register**, review the destinations and restart the selected clients. **Update** and **Remove** operate independently on selected registrations. Settings backups stay local.
 
-On Linux, after the environment setup, use absolute paths from the repository root.
+Read [graphical and command-line instructions](docs/CLIENTS.md) and the [AI compatibility matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). Client checks range from verified tool calls to theoretical compatibility. [ChatGPT via Secure MCP Tunnel](docs/CLIENTS.md#chatgpt-is-optional) is a separate, untested option.
 
-```sh
-codex mcp add klipper_fleet -- "$PWD/.venv/bin/python" -B "$PWD/server.py"
-codex mcp get klipper_fleet
-```
-
-Start a new session. Ask “What are my printers doing?” or “Find the loaded PAUSE macro on bench and show the files that define it.” For direct validation, use the virtual environment's Python to run `python scripts/codex_smoke.py`. This opens an ephemeral Codex thread and invokes live status. SSH is exercised only if you provide `--ssh-profile NAME`.
+Start a new session. Ask “What are my printers doing?” or “Find the loaded PAUSE macro on bench and show the files that define it.” For Codex, use the environment's Python to run `python scripts/codex_smoke.py`. This opens an ephemeral thread and invokes live status. SSH is exercised only if you provide `--ssh-profile NAME`.
 
 ## Use the tools
 
@@ -86,7 +83,7 @@ Start a new session. Ask “What are my printers doing?” or “Find the loaded
 
 ## Update or recover
 
-Keep profiles and backups outside Git. Run `git pull --ff-only`, repeat the dependency installation and restart the MCP client. On Windows the installer can be run again. If relocating an existing checkout, verify its current registration and save local settings before using `codex mcp remove klipper_fleet` and registering the new paths. Removing the registration leaves local files intact.
+Keep profiles and backups outside Git. Close clients, run `git pull --ff-only` and `python install.py --skip-register`, then restart clients. See [recovery and relocation](docs/CLIENTS.md) before moving or removing a checkout.
 
 If startup fails, verify the absolute interpreter path, run `python -m pip check` in the virtual environment and try the demo. If only one printer is unavailable, check its profile URL, access policy, service state and route. No troubleshooting step requires a printer restart by default.
 

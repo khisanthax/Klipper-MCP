@@ -13,7 +13,7 @@ python -m scripts.demo
 python -m scripts.review --history
 ```
 
-[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and history review on Windows and Ubuntu with Python 3.13. The public import added five tests, followed by two repository regressions for a total of 86. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
+[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and history review on Windows and Ubuntu with Python 3.13. The public import added five tests, followed by two repository regressions for a baseline of 86. Client registration and launch checks extend this suite. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
 
 | Test source | Acceptance criteria |
 | --- | --- |
@@ -36,3 +36,9 @@ These operations access a locally configured deployment. Run them only in the in
 ## Release gate
 
 Repeat relevant tests before and after each change. Record expected skips, failures and corrections. Check the release from a fresh client and anonymous checkout. A preview requires a working demo and published evidence of software checks. A stable decision also requires review of [open acceptance gaps](KNOWN_ISSUES.md). Never substitute control dispatch, a successful HTTP result, a snapshot or current telemetry for an observed physical outcome.
+
+## Client compatibility
+
+Run `python -m pytest tests/test_clients.py -q`. For each target, create disposable settings, register and repeat, change the profile path, remove the integration and compare unrelated settings and backups. Simulate an external edit and invalid settings. The Tk control test skips when Tk or a display is unavailable. Each generated command, argument list and environment must complete SDK initialization, list 18 tools and invoke `fleet_status` on the loopback demo. Client-specific metadata is validated separately.
+
+For native evidence, use an isolated home and synthetic profile path. Record client and version, server registration, trust or sign-in barriers, actual tool-list response and the status result separately. Use `python scripts/codex_smoke.py` with the temporary Codex home. Check `claude mcp list`, `gemini mcp list` and `copilot mcp get klipper_fleet`. The latter only reads configuration. For Inspector CLI use `--config FILE --server klipper_fleet --method tools/list` and then `--method tools/call --tool-name fleet_status` with the same file and server. Review schema warnings separately. Prove that only selected registrations disappear. Never publish client configuration, absolute paths, credentials or native logs.

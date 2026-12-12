@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T09:16-05:00 · Pass 7 · Shared installation and native probes
+
+- **Objective and changes.** Extend [df662c3](https://github.com/khisanthax/Klipper-MCP/commit/df662c378b37888e61776da2f64816ff0b69687f) for [#9](https://github.com/khisanthax/Klipper-MCP/issues/9). Added installer/, install.py, docs/CLIENTS.md and tests/test_clients.py. Updated install.ps1, server description, dependency declarations, demo and review scripts, README and the governance and evidence documents. One interpreter, server and profile file serve all selected clients.
+- **Findings and fixes.** Replaced the Codex-only setup assumption with reversible per-user entries. Separated detection, registration, native listing, SDK checks and native invocation. Initial Claude and Gemini trust checks blocked connection. Retested in a disposable directory. Gemini provider and environment probes failed. A separate trusted list reported connected. No personal settings or printer controls changed.
+- **Tests and capabilities.** [Previous CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/48983162487) passed both jobs. 86 baseline tests grew to 115 passing locally, including GUI control interaction and nine real SDK launches. Codex and Inspector listed 18 tools and read both simulated jobs. Claude Code requested the tool list. Copilot CLI loaded its settings. Dependency and format checks passed.
+- **Blockers and next step.** Audit Inspector's JSON body warning, settings preservation and clean installation. [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks native platform gaps. Desktop qualification, optional tunnel authorization and [physical acceptance](https://github.com/khisanthax/Klipper-MCP/issues/3) remain separate.
+
 ## 2026-12-12T09:03-05:00 · Pass 6 · Independent checkout and publication audit
 
 - **Objective and work.** Verify the [public import 871a55f](https://github.com/khisanthax/Klipper-MCP/commit/871a55f6dc644599eefcf7bee57cca8a535d9230) independently of the development checkout. Updated .github/workflows/test.yml, tests/test_public.py, README, TEST_PLAN, CHANGELOG, ROADMAP, KNOWN_ISSUES, CAPABILITY_MATRIX and REVIEW_REPORT. Added a development pointer to the separate deployment records. No runtime migration.

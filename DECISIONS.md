@@ -19,3 +19,7 @@ Discover the active filament controller through live objects. Installed packages
 ## Future compatibility
 
 Review [Bambuddy's supported printer reference](https://wiki.bambuddy.cool/reference/printers/) for possible P3C and AMS 3P integration. Keep tray assignment and active feed separate. For the Saturn 4 Ultra 12K investigate firmware-specific protocol support against [Saturn client research](https://github.com/JacobZwang/elegoo-saturn-4-ultra) and [Cassini](https://github.com/vvuk/cassini). Share profile and reporting code only where the semantics match. Both topics remain research-only backlog items.
+
+## One installation for multiple applications
+
+Keep the SDK server independent of the AI host. The installer owns one named entry and leaves client policy, environment additions, custom timeouts and unrelated servers intact. A local file picker covers nonstandard locations. Each client manages its own stdio process, so adding another application needs no server copy. Connection evidence belongs in the [compatibility matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). OpenAI's optional tunnel requires separate account and data-access decisions. No network relay is enabled by installing Klipper MCP.

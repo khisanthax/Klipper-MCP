@@ -4,6 +4,27 @@
 
 **Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
 
+## AI client compatibility
+
+[Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
+
+**Verified** applies only to the step shown. **Theoretical** means the configuration or transport is plausible but a native end-to-end result is missing. **Unsupported** means this distribution offers no such connection. Each of the nine local settings recipes passed SDK discovery of 18 tools and an actual `fleet_status` call against two loopback fixtures. Those SDK tests launch the generated command, arguments and environment directly. They do not exercise proprietary client behavior. Native checks below used isolated Windows settings on 2026-12-12.
+
+| Client | Verified natively | Remaining compatibility |
+| --- | --- | --- |
+| Codex CLI 0.177.3 app-server | Discovered 18 tools and invoked `fleet_status`. Expected standby and printing states returned. | Other versions and app surfaces need checks. |
+| Claude Desktop | Settings lifecycle only, via fixtures | Theoretical native discovery and calls. No native desktop session tested. |
+| Claude Code 2.1.346 | Connected. Observed a native `tools/list` request. | Tool invocation theoretical. Workspace trust required for the test. |
+| Gemini CLI 0.73.0 | `mcp list` reported connected in a trusted test folder. | Native list contents and invocation unverified. |
+| GitHub Copilot CLI 1.0.125 | `mcp get` reported the enabled local user registration. | Discovery and calls theoretical. |
+| GitHub Copilot in VS Code | Editor detected. Settings tested with JSONC fixtures. | Copilot, extension policy and invocation unverified. |
+| Cursor | Editor detected. Settings tested with fixtures. | Native discovery and calls theoretical. |
+| Windsurf | Legacy settings tested with fixtures. | Theoretical. Confirm file location for the installed release. |
+| MCP Inspector CLI 2.13.0 using Other JSON | Listed 18 tools and called `fleet_status`. Both expected jobs returned. | Other `mcpServers` clients are theoretical until individually tested. |
+| ChatGPT direct local stdio | None | Unsupported by this installer. No ChatGPT desktop-file registration. |
+| ChatGPT via Secure MCP Tunnel | [Transport research only](docs/CLIENTS.md#chatgpt-is-optional) | Theoretical, optional. No credentials, connection or tunnel created. |
+| HTTP-only clients without a bridge | None | Unsupported. This server exposes stdio. |
+
 ## Printer and command coverage
 
 | Capability | Tool and inputs | Returned information | Dependency | Evidence and limit |

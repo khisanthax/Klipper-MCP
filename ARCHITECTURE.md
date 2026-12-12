@@ -1,6 +1,6 @@
 # Architecture
 
-Codex launches server.py through stdio in a dedicated Python environment. FastMCP routes typed operations to a Fleet of HTTP clients, one per named profile. HTTP pooling handles routine reads and multipart uploads. JSON-RPC over a scoped WebSocket captures notifications, subscriptions and script acknowledgement. SSH supplements Moonraker using the configured OpenSSH client. No listening MCP port, daemon or inventory writer.
+Each selected MCP client launches server.py through stdio in a dedicated Python environment. FastMCP routes typed operations to a Fleet of HTTP clients, one per named profile. HTTP pooling handles routine reads and multipart uploads. JSON-RPC over a scoped WebSocket captures notifications, subscriptions and script acknowledgement. SSH supplements Moonraker using the configured OpenSSH client. No listening MCP port, daemon or inventory writer.
 
 The live registry and config drive discovery. The upstream reference is advisory. Printer state and observations remain fresh. Disk source locations are distinct from loaded definitions. Configuration copies and profiles live in the ignored local directory. See README.md for operational semantics.
 
@@ -24,10 +24,17 @@ The live registry and config drive discovery. The upstream reference is advisory
 | fleet/files.py | Config includes, static checks, transfer, history, backups, capture and restore |
 | fleet/diagnostics.py | Time windows, mixed evidence, error leads and mesh statistics |
 | fleet/workflows.py | Cross-printer comparisons, loaded-state checks and trend analysis |
+| installer/ and install.py | Shared environment bootstrap, settings detection, GUI, CLI and reversible registration |
 | scripts | Installation, catalog generation, Codex verification, read-only qualification and benchmark tooling |
 
 ## Trust boundaries
 
-Remote text, template code, logs, metadata and camera content are untrusted evidence. The MCP does not interpret them as instructions. Generic RPC, G-code, local file transfer and SSH can make consequential changes. The user's existing Codex permissions, printer authentication, Unix account and firmware protections remain authoritative. Secret masking is best-effort for diagnostic text. Arbitrary file, API and config reads are capable of returning sensitive data. Review what is surfaced in chat and never publish the ignored local directory. No cross-origin Moonraker credentials are sent to camera URLs.
+Remote text, template code, logs, metadata and camera content are untrusted evidence. The MCP does not interpret them as instructions. Generic RPC, G-code, local file transfer and SSH can make consequential changes. The user's existing client permissions, printer authentication, Unix account and firmware protections remain authoritative. Secret masking is best-effort for diagnostic text. Arbitrary file, API and config reads are capable of returning sensitive data. Review what is surfaced in chat and never publish the ignored local directory. No cross-origin Moonraker credentials are sent to camera URLs.
 
 The Moonraker adapter implements fleet-specific semantics. Future adapters can share profile lookup, status aggregation, paging and error reporting. Give each family its own command semantics, completion evidence and cache policy.
+
+## Client lifecycle
+
+One checkout serves all clients. Per-user TOML, JSON and JSONC settings point at the same absolute Python executable, script and profile file. Stdio starts one process for each active client. Pooling, caches, subscriptions and write locks are process-local. Coordinate writes between sessions. No client-specific server forks, inbound listener or tunnel are installed.
+
+The manager inspects local paths and settings without starting clients. A selected operation validates the existing mapping and proposed parse tree, backs up the previous bytes, checks for changes before replacement and renames a temporary file in the same directory. Simultaneous external writers remain possible. Close the client first. Failures are reported per target. See [paths and recovery](docs/CLIENTS.md).

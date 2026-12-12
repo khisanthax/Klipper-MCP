@@ -1,9 +1,9 @@
 [project]
 name = "klipper-fleet-mcp"
 version = "1.0.0rc1"
-description = "Local multi-printer Moonraker and Klipper MCP for Codex"
+description = "Local multi-printer Moonraker and Klipper MCP for local stdio clients"
 requires-python = ">=3.11"
-dependencies = ["mcp>=1.20,<2","httpx>=0.28,<1","websockets>=15,<17"]
+dependencies = ["mcp>=1.20,<2","httpx>=0.28,<1","websockets>=15,<17","tomlkit>=0.13,<1"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

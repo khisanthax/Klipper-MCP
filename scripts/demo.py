@@ -44,7 +44,7 @@ class SimulatedMoonraker(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-async def run():
+async def run(launch=None):
     with TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), SimulatedMoonraker) as mock:
         Thread(target=mock.serve_forever, daemon=True).start()
         try:
@@ -62,6 +62,8 @@ async def run():
                 args=["-B", str(ROOT / "server.py")],
                 env={"KLIPPER_PROFILES": str(path)},
             )
+            if launch is not None:
+                params = launch(path)
             async with stdio_client(params) as streams, ClientSession(*streams) as client:
                 await client.initialize()
                 tools = await client.list_tools()

@@ -4,6 +4,7 @@ Heuristics flag candidate files without printing any matching lines. Review find
 """
 
 import argparse
+import posixpath
 import re
 import subprocess
 from pathlib import PurePosixPath
@@ -71,7 +72,7 @@ def check(history=False):
                 for dest in re.findall(r"\]\(([^)#]+)", data.decode()):
                     if (
                         "://" not in dest
-                        and (PurePosixPath(name).parent / unquote(dest)).as_posix() not in files
+                        and posixpath.normpath(PurePosixPath(name).parent / unquote(dest)) not in files
                     ):
                         failures.add(f"{name} (broken local link to {dest})")
         if rev is None:

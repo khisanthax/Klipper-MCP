@@ -1,4 +1,4 @@
-"""Local stdio server launched by Codex."""
+"""Shared local stdio server for MCP clients."""
 
 import base64
 import re

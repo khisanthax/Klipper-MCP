@@ -66,3 +66,13 @@ The first MCP diagnosis used 13 HTTP calls before caches warmed. The broader sta
 **Findings and fixes.** One initial raw README fetch returned 404. The exact commit was readable and subsequent branch, full-ref and HEAD retries returned the expected bytes. The repository and four mandatory review pages returned 200. The [initial CI run](https://github.com/khisanthax/Klipper-MCP/actions/runs/48982857647) passed both operating systems but warned about deprecated action runtimes. Pinned newer checkout and Python setup revisions and enabled full-history scanning. Added checks for accidental field output and undocumented MCP tools.
 
 **Result.** A credential-free checkout installed and passed 84 tests on Windows. Hosted checks passed 84 on Windows and 83 on Linux with one intentional skip. The enhanced local suite passed 86. These checks establish software behavior under simulation. Hardware outcomes, causal accuracy and general firmware parity remain open.
+
+## Shared client distribution
+
+### 7 · Integration design and implementation
+
+**Scope and baseline.** Reviewed governance, the Windows bootstrap, runtime paths, vendor configuration and the 86-test baseline. Codex was the only registration target. Its CLI dependency and global settings assumptions prevented an independent install.
+
+**Corrections.** Added an environment bootstrap, Tk and command-line managers, per-client detection, isolated backups and settings-preserving edits. Added launch checks using synthetic profiles for each generated entry. Kept all 18 server tools in the same implementation. [Client instructions](docs/CLIENTS.md) describe configuration and optional tunnel research.
+
+**Evidence and omissions.** 20 initial lifecycle and GUI cases passed. Nine additional SDK launches brought the full Windows suite to 115 passing. Both simulated jobs were read. Codex and Inspector also performed native calls. Claude Code and Gemini initially declined to start from an untrusted folder. A temporary test workspace resolved this. An attempted Gemini session without provider configuration failed. A separate probe rejected instrumentation and failed provider initialization. The successful list command only established connectivity. Copilot CLI read the entry. Inspector strict mode reported one unconstrained JSON body schema warning. Review that contract and installer edge cases next. No desktop or tunnel acceptance is implied.
