@@ -5,6 +5,7 @@
 - Established public development history with 18 local MCP tools for fleet status, discovery, control, file management, diagnostics and SSH.
 - Added an isolated two-printer demonstration, cross-platform simulation workflow, public review checks and an operator guide.
 - Generalized history and diagnostic profiles. Separated local evidence from public reference catalogs.
+- Added full-history checks, a published tool-list regression and a test for private output detection.
 - Preserved the previous four development passes as sanitized entries in [the review report](REVIEW_REPORT.md). Physical write acceptance is still open.
 
 ## Earlier private development

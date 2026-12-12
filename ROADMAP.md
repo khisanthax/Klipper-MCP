@@ -7,7 +7,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 | Discovery and implementation | Completed | Multi-profile transport, command discovery, configuration management, administration, simulation and Codex registration |
 | Critical review | Completed | Controller-aware evidence, command-path corrections, configuration verification, comparisons and trends |
 | Qualification and recovery | Completed for read operations and simulation | Repeated installation tests, live reads, partial recovery and backup verification. Hardware acceptance remains separate. |
-| [Public review preview](https://github.com/khisanthax/Klipper-MCP/milestone/1) | Publication and review | [#1](https://github.com/khisanthax/Klipper-MCP/issues/1) tracks privacy review, reproducible demonstration, CI, public links and versioned release. |
+| [Public review preview](https://github.com/khisanthax/Klipper-MCP/milestone/1) | Source published, preview qualification underway | [#1](https://github.com/khisanthax/Klipper-MCP/issues/1) tracks privacy review, reproducible demonstration, CI, public links and versioned release. |
 | [Compatibility and qualification](https://github.com/khisanthax/Klipper-MCP/milestone/2) | Next milestone | Resolve or explicitly document firmware, camera, test and platform gaps before stable release. |
 | [Future adapter investigations](https://github.com/khisanthax/Klipper-MCP/milestone/3) | Research backlog | Bambu Lab and resin compatibility notes only. No adapter implementation authorized. |
 

@@ -13,7 +13,7 @@ python -m scripts.demo
 python -m scripts.review --history
 ```
 
-[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and index review on Windows and Ubuntu with Python 3.13. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
+[GitHub Actions](.github/workflows/test.yml) runs the simulation, static checks, dependency validation and history review on Windows and Ubuntu with Python 3.13. The public import added five tests, followed by two repository regressions for a total of 86. The Windows OpenSSH environment regression is skipped on other platforms. The workflow uses a read-only repository token and does not contact a printer or run live qualification.
 
 | Test source | Acceptance criteria |
 | --- | --- |

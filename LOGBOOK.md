@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T09:03-05:00 · Pass 6 · Independent checkout and publication audit
+
+- **Objective and work.** Verify the [public import 871a55f](https://github.com/khisanthax/Klipper-MCP/commit/871a55f6dc644599eefcf7bee57cca8a535d9230) independently of the development checkout. Updated .github/workflows/test.yml, tests/test_public.py, README, TEST_PLAN, CHANGELOG, ROADMAP, KNOWN_ISSUES, CAPABILITY_MATRIX and REVIEW_REPORT. Added a development pointer to the separate deployment records. No runtime migration.
+- **Findings and decisions.** The initial credential-free HTTP check returned 19/20 successful checks. One raw README request briefly returned 404. The exact revision, branch and HEAD URLs subsequently returned matching bytes. All four requested review pages returned 200. A clean unauthenticated clone passed installation and the two-profile demo. GitHub warned that the initial Actions targeted a deprecated Node runtime. Pin updated checkout and Python setup action revisions, fetch all history and run the history scanner in CI. Added checks for private outputs and drift between the tool list and documentation.
+- **Evidence.** [Initial CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/48982857647) passed 84 Windows tests and 83 Linux tests with one intentional Windows-only skip. The anonymous Windows checkout passed 84. The expanded suite passed 86 locally. Both synthetic profiles were read successfully. No live writes or new hardware claims.
+- **Next step and blockers.** Verify the updated CI jobs and preview before closing [#1](https://github.com/khisanthax/Klipper-MCP/issues/1). The current hardware and platform gaps remain in [#3](https://github.com/khisanthax/Klipper-MCP/issues/3) and [#6](https://github.com/khisanthax/Klipper-MCP/issues/6).
+
 ## 2026-12-12 08:59 −05:00 · Pass 5 · Prepare the public review preview
 
 - **Objective and work.** Preserve the implemented server independently of private deployment history. Reviewed all three original commits and private governance. Prepared a fresh tree with server.py, fleet/, scripts/, tests/, reference catalogs, README, governance, project records, operator guide and a Windows and Linux workflow.

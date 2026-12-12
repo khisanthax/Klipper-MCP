@@ -58,3 +58,37 @@ def test_reference_records():
     )
     assert api["printer.objects.query"]["parameters"] == ["objects"]
     assert commands["G1"]["names"] == ["E", "F", "X", "Y", "Z"]
+
+
+def test_review_catches_live_output_without_exposing_it():
+    from scripts.review import inspect
+
+    for path in (
+        "local/profiles.json",
+        "docs/qualification.json",
+        "docs/matrix.csv",
+        "docs/fleet.json",
+        "backups/item",
+        "printer.cfg",
+    ):
+        assert "private artifact" in list(inspect(path, b""))
+    assert "LAN address" in list(inspect("sample.md", ".".join(map(str, (10, 1, 2, 3))).encode()))
+    assert not list(inspect("api.json", b"GET /access/users/list"))
+    assert "credential assignment" in list(inspect("sample", b"secret=" + b"x" * 20))
+
+
+def test_public_tool_inventory_is_current():
+    import asyncio
+
+    import server
+
+    names = {t.name for t in asyncio.run(server.mcp.list_tools())}
+    table = (
+        (ROOT / "docs" / "OPERATIONS.md").read_text(encoding="utf8").split("## Connection properties")[0]
+    )
+    documented = {
+        row.split("|")[1].strip()
+        for row in table.splitlines()
+        if row.startswith("| ") and row.split("|")[1].strip() not in ("Tool", "---")
+    }
+    assert documented == names

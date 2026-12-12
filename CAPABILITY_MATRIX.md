@@ -47,6 +47,10 @@
 | Diagnostics | diagnose by topic, logs by source, regex, Unix time and byte window | Job, macro, sensor and configuration evidence, time-ordered matches, leads | Field read and synthetic cases. Untimed evidence cannot establish causality. |
 | Failure and trend analysis | trends by source, limit and time | Durations, outcomes and explicit tool-change error counts | Simulated and field read. Repeated lines can describe one event. |
 
+## Public verification
+
+An isolated SDK subprocess checked 18 discoverable tools and two synthetic profiles. The regression suite checks the operator table against the registered names. The HTTP, socket and command simulators cover request formation, component-dependent telemetry and disconnect handling. See the [review evidence](REVIEW_REPORT.md) for the exact run and skip counts.
+
 ## Catalog boundaries
 
 The advisory Klipper index has **210 command records**. The Moonraker index has **186 entries**, including 26 events. These are reference counts, not a promise that any device implements every method. Each API entry records its group, method or route, parameter hints, result hints, implementation path and origin.

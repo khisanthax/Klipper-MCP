@@ -41,7 +41,7 @@ On Linux run
 .venv/bin/python -m pytest -q
 ```
 
-Look for `simulation: true`, a standby printer named `bench` and a printer named `enclosed` at 25% progress. The demo shuts down both fixtures on exit.
+Look for `"simulation": true`, a standby printer named `bench` and a printer named `enclosed` at 25% progress. The demo shuts down both fixtures on exit.
 
 ## Connect your printers
 

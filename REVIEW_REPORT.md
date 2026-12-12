@@ -58,3 +58,11 @@ The first MCP diagnosis used 13 HTTP calls before caches warmed. The broader sta
 **Findings and fixes.** Historical inventories could identify individual equipment. Some scripts embedded profile choices, produced field reports in documentation or relied on a specific Git mirror. Started independent history, moved generated field results into ignored storage, made archive and benchmark profiles configurable, replaced machine examples with reserved domains and added a loopback demo. Limited generated defaults to scalar facts and labels. Kept the project's license undecided.
 
 **Result.** 84 tests passed in the new Windows environment. The demo listed 18 tools and returned the expected synthetic job state and progress. Dependency checks passed. Publication and remote CI are tracked by [#1](https://github.com/khisanthax/Klipper-MCP/issues/1).
+
+### 6 · Independent checkout and publication audit
+
+**Scope and baseline.** Reviewed the initial public import 871a55f, its index, documentation links, SSH defaults, credential-free HTTP responses and a clean clone. The local baseline was 84 tests.
+
+**Findings and fixes.** One initial raw README fetch returned 404. The exact commit was readable and subsequent branch, full-ref and HEAD retries returned the expected bytes. The repository and four mandatory review pages returned 200. The [initial CI run](https://github.com/khisanthax/Klipper-MCP/actions/runs/48982857647) passed both operating systems but warned about deprecated action runtimes. Pinned newer checkout and Python setup revisions and enabled full-history scanning. Added checks for accidental field output and undocumented MCP tools.
+
+**Result.** A credential-free checkout installed and passed 84 tests on Windows. Hosted checks passed 84 on Windows and 83 on Linux with one intentional skip. The enhanced local suite passed 86. These checks establish software behavior under simulation. Hardware outcomes, causal accuracy and general firmware parity remain open.
