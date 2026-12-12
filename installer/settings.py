@@ -227,6 +227,13 @@ def render(text, client, runtime, operation):
 
 
 def apply(client, runtime, operation, backup_dir=None):
+    from fleet.locking import settings_lock
+
+    with settings_lock(client.path):
+        return _apply(client, runtime, operation, backup_dir)
+
+
+def _apply(client, runtime, operation, backup_dir):
     path = client.path.expanduser().resolve()
     old = path.read_bytes() if path.exists() else None
     text = (old or b"").decode("utf-8-sig")

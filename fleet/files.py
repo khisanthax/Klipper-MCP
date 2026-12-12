@@ -102,7 +102,7 @@ async def backup(p, all_files=False, paths=None):
 
 
 async def save_config(p, path, data, expected=None):
-    async with p.write_lock:
+    with p.edit():
         return await _save(p, path, data, expected)
 
 
@@ -124,6 +124,8 @@ async def _save(p, path, data, expected):
         raise Failure("Concurrent edit after backup")
     if digest(data) == old:
         return dict(changed=False, sha256=old)
+    if not exists and path in [r["path"] for r in await listing(p)]:
+        raise Failure("Concurrent create after inspection")
     try:
         result = await upload(p, "config/" + path, data)
         actual = digest(await download(p, "config/" + path))
@@ -140,6 +142,11 @@ async def _save(p, path, data, expected):
 
 
 async def restore(p, backup_id, paths=None):
+    with p.edit():
+        return await _restore(p, backup_id, paths)
+
+
+async def _restore(p, backup_id, paths):
     if not re.fullmatch(r"[0-9]{8}T[0-9]{12}Z", backup_id):
         raise ValueError("Invalid backup ID")
     folder = archive(p) / relative(backup_id)
@@ -162,7 +169,7 @@ async def restore(p, backup_id, paths=None):
     out = {}
     for path in selected:
         try:
-            out[path] = await save_config(p, path, read(path))
+            out[path] = await _save(p, path, read(path), None)
             if not out[path].get("verified", True):
                 break
         except Exception as exc:

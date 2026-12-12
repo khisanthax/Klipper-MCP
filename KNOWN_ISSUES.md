@@ -4,7 +4,7 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 | Issue | What is unresolved | Workaround or next check |
 | --- | --- | --- |
-| [#2 Firmware compatibility](https://github.com/khisanthax/Klipper-MCP/issues/2) | Some firmware omits the command registry. Help also omits unnamed handlers. Macro parameters, defaults and indirect calls can be incomplete. | Compare live config and help. Refresh after upgrades. Use raw command support for target-specific commands. |
+| [#2 Firmware compatibility](https://github.com/khisanthax/Klipper-MCP/issues/2) | Separate object reads and per-source coverage now handle registry omissions in simulation. Help also omits unnamed handlers. Macro parameters, defaults and indirect calls can be incomplete. | Compare live config and help. Refresh after upgrades. Use raw command support for target-specific commands. |
 | [#3 Physical acceptance](https://github.com/khisanthax/Klipper-MCP/issues/3) | Motion, heaters, filament operations, emergency stop, printer-side file updates, restore, firmware updates, power and service changes have no live write qualification. | Keep simulation and physical evidence separate. The issue does not authorize hardware actions. |
 | [#4 Optional cameras and services](https://github.com/khisanthax/Klipper-MCP/issues/4) | An original proxy feed returned HTTP 502 and another upstream source was intermittent. Journal visibility depends on existing permissions. | A separately configured snapshot source worked. Check the named source and access policy. The underlying outage remains unverified. |
 | [#5 Benchmark and accuracy](https://github.com/khisanthax/Klipper-MCP/issues/5) | The prior field sample was small. No labeled field failures establish causal accuracy. Untimed log entries, clock offsets and retention limit correlation. | Inspect observations separately from hypotheses. Develop reproducible cross-version fixtures and labeled cases. |
@@ -13,14 +13,14 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 ## Client qualification
 
-[#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks incomplete native client tests, platform-specific paths and optional ChatGPT assessment. See the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). An executable or settings file can survive an uninstall. Clients may require trust, sign-in, organization approval or separate tool permissions. User settings backups may contain private data. Protect the backup directory. Close clients during setup. If different clients point at different profiles, explicitly select a common file and update the intended clients. Each running client has its own lock and cache.
+[#10](https://github.com/khisanthax/Klipper-MCP/issues/10) tracks incomplete native client tests, platform-specific paths and optional ChatGPT assessment. See the [matrix](CAPABILITY_MATRIX.md#ai-client-compatibility). An executable or settings file can survive an uninstall. Clients may require trust, sign-in, organization approval or separate tool permissions. User settings backups may contain private data. Protect the backup directory. Close clients during setup. If different clients point at different profiles, explicitly select a common file and update the intended clients. Each running client has its own cache. File edits use shared locks.
 
 **Resolved during qualification.** Removal of the last Codex server initially kept the original file when its implicit parent disappeared. The current check distinguishes implicit, explicit and inline tables. The old registration can be removed with the updated manager.
 
 ## Operational boundaries
 
 - Discovery caches can survive external edits until expiry. Request refresh after maintenance. The loaded macro and the file on disk can differ.
-- Whole-tree restores are sequential. The local write lock cannot stop a different client from editing the same file. A checksum verifies bytes. It cannot verify firmware acceptance.
+- Whole-tree restores are sequential. Use expected_sha256 to catch stale edits. A different account, host, URL alias, arbitrary macro or external editor can bypass coordination. A checksum verifies bytes. It cannot verify firmware acceptance.
 - Files and camera frames are buffered. Large data transfers and unrestricted subscriptions can consume memory. Observation windows end when the request ends.
 - HTTP or WebSocket loss can leave an operation in an unknown state. Inspect live state before retrying.
 - Generic raw APIs and SSH can return sensitive data. Text masking is partial. Keep results in ignored storage.

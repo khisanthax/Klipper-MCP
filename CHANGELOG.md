@@ -16,3 +16,7 @@
 ## Earlier private development
 
 The implementation grew from 17 to 18 tools. The predecessor suite progressed through 34, 68, 76 and 79 passing tests. No earlier public releases are implied.
+
+## Compatibility preview
+
+Firmware discovery now reports gaps and recovers independent sources. Local clients coordinate conflicting configuration writes.

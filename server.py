@@ -2,7 +2,7 @@
 
 import base64
 import re
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -80,7 +80,12 @@ async def discover(
         for k, v in cat["commands"].items()
         if (kind == "commands" or v["kind"] == "macro") and match(k + " " + v["description"])
     ]
-    return {"as_of": cat["as_of"], "registry": cat["registry"], **page(vals, offset, limit)}
+    return {
+        "as_of": cat["as_of"],
+        "registry": cat["registry"],
+        "coverage": cat["coverage"],
+        **page(vals, offset, limit),
+    }
 
 
 @mcp.tool()
@@ -128,11 +133,32 @@ async def moonraker(
 ) -> dict[str, Any]:
     """Any HTTP /path with query params and JSON body, or JSON-RPC method with params and optional follow-up on the same socket. Supports mutations. Use discover api for methods."""
     p = await fleet.get(printer)
-    if endpoint.startswith("/"):
-        return {"result": await p.request(endpoint, method.upper(), params, body, timeout=timeout)}
-    return await p.rpc(
-        endpoint, params, timeout, watch_seconds, (follow_method, follow_params) if follow_method else None
-    )
+
+    def changes_files(target):
+        return target and (
+            target.startswith("/server/files/")
+            and method.upper() not in ("GET", "HEAD")
+            or target.startswith(
+                (
+                    "server.files.delete",
+                    "server.files.move",
+                    "server.files.copy",
+                    "server.files.post",
+                    "server.files.create",
+                )
+            )
+        )
+
+    with p.edit() if changes_files(endpoint) or changes_files(follow_method) else nullcontext():
+        if endpoint.startswith("/"):
+            return {"result": await p.request(endpoint, method.upper(), params, body, timeout=timeout)}
+        return await p.rpc(
+            endpoint,
+            params,
+            timeout,
+            watch_seconds,
+            (follow_method, follow_params) if follow_method else None,
+        )
 
 
 @mcp.tool()
@@ -374,21 +400,26 @@ async def file_manager(
         )
         if path.startswith("config/"):
             return await files.save_config(p, path[7:], data)
-        return {"result": await files.upload(p, path, data)}
-    if action == "delete":
-        return {"result": await p.request(files.endpoint(path), "DELETE")}
-    if action in ("mkdir", "rmdir"):
-        return {
-            "result": await p.request(
-                "/server/files/directory", "POST" if action == "mkdir" else "DELETE", params={"path": path}
-            )
-        }
-    if action in ("move", "copy"):
-        return {
-            "result": await p.request(
-                "/server/files/" + action, "POST", body={"source": path, "dest": destination}
-            )
-        }
+        with p.edit():
+            return {"result": await files.upload(p, path, data)}
+    if action in ("delete", "mkdir", "rmdir", "move", "copy"):
+        with p.edit():
+            p.cache.clear()
+            if action == "delete":
+                return {"result": await p.request(files.endpoint(path), "DELETE")}
+            if action in ("mkdir", "rmdir"):
+                return {
+                    "result": await p.request(
+                        "/server/files/directory",
+                        "POST" if action == "mkdir" else "DELETE",
+                        params={"path": path},
+                    )
+                }
+            return {
+                "result": await p.request(
+                    "/server/files/" + action, "POST", body={"source": path, "dest": destination}
+                )
+            }
     data = await files.download(p, path)
     meta = {"size": len(data), "sha256": files.digest(data)}
     if action == "download":

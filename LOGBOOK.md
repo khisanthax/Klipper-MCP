@@ -2,6 +2,10 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T09:55-05:00 · Pass 11 · Firmware evidence and shared writes
+
+Base `1af7506`. Extended fleet/commands.py, discovery, transport, file operations, server routes and settings locking. Added tests/test_variants.py for [#2](https://github.com/khisanthax/Klipper-MCP/issues/2) and [#12](https://github.com/khisanthax/Klipper-MCP/issues/12). The rejected-batch and cross-process cases were missing. Fixed a Windows child lifecycle test and busy exception regression. 129 baseline, 138/139 initially, 139 passed after correction. Demo, static and dependency checks passed. Updated architecture, tests, matrix, roadmap, issues, changelog and review. Next check native clients, packaging and the [printer editor](https://github.com/khisanthax/Klipper-MCP/issues/11). No hardware writes.
+
 ## 2026-12-12T09:27-05:00 · Pass 10 · Public release and handoff
 
 - **Objective and work.** Published [v1.0.0-rc.1](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) from [1df083b](https://github.com/khisanthax/Klipper-MCP/commit/1df083b2af6fc458874c8068344b05527ca6997f). Updated README, ROADMAP, CAPABILITY_MATRIX, CHANGELOG, KNOWN_ISSUES, REVIEW_REPORT and this log. Closed [#1](https://github.com/khisanthax/Klipper-MCP/issues/1), [#9](https://github.com/khisanthax/Klipper-MCP/issues/9) and the [public preview milestone](https://github.com/khisanthax/Klipper-MCP/milestone/1).

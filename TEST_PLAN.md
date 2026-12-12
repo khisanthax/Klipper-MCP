@@ -46,3 +46,5 @@ For native evidence, use an isolated home and synthetic profile path. Record cli
 Test custom path reuse, non-destructive failures and the schema for arbitrary JSON values. Run Inspector with `--strict` on discovery. Retain support for nested arrays and objects, scalars and null. A clean schema report covers the declarations only.
 
 Test both the only-entry and neighboring-server cases. In TOML, retain explicit, inline and unrelated settings when the last server is removed. An implicit parent can disappear. For the release audit, use a credential-free checkout with a space in its path, an isolated user home, the locked installer, independent changes to two clients and native CLI listing after removal.
+
+Run tests/test_variants.py for simulated firmware differences, source conflicts, dynamic macros, unknown dispatch, two-process contention, killed writers and stale hashes.

@@ -12,8 +12,8 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 | [Compatibility and qualification](https://github.com/khisanthax/Klipper-MCP/milestone/2) | Next milestone | Extend [native client checks](https://github.com/khisanthax/Klipper-MCP/issues/10) and assess optional ChatGPT access separately. Resolve or explicitly document firmware, camera, test and platform gaps before stable release. |
 | [Future adapter investigations](https://github.com/khisanthax/Klipper-MCP/milestone/3) | Research backlog | Bambu Lab and resin compatibility notes only. No adapter implementation authorized. |
 
-## Next approved development task
+## Compatibility delivery
 
-Extend the compatibility fixtures in [#2](https://github.com/khisanthax/Klipper-MCP/issues/2). Simulate a missing command registry and firmware-specific help omissions, check the catalog against loaded definitions, preserve unknown parameter labels and demonstrate that native dispatch remains available. Review the remaining work in [known issues](KNOWN_ISSUES.md) and the [test plan](TEST_PLAN.md).
+Implemented the compatibility fixtures in [#2](https://github.com/khisanthax/Klipper-MCP/issues/2). The simulated variants exercise missing registries, help omissions, template inference and unrestricted dispatch. Continue with [Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11), [distribution and concurrency](https://github.com/khisanthax/Klipper-MCP/issues/12) and [migration](https://github.com/khisanthax/Klipper-MCP/issues/13). Review the remaining work in [known issues](KNOWN_ISSUES.md) and the [test plan](TEST_PLAN.md).
 
 No stable release is scheduled. The preview demonstrates software behavior. Hardware acceptance, diagnostic accuracy and the remaining native client checks are open. See [#10](https://github.com/khisanthax/Klipper-MCP/issues/10) for the client qualification checklist.

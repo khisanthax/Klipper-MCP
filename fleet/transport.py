@@ -12,13 +12,11 @@ from urllib.parse import urlsplit
 import httpx
 from websockets.asyncio.client import connect
 
+from .locking import Failure, lease
+
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL = ROOT / "local"
 PROFILES = Path(os.environ.get("KLIPPER_PROFILES", LOCAL / "printers.json"))
-
-
-class Failure(RuntimeError):
-    pass
 
 
 def safe(value):
@@ -70,8 +68,11 @@ class Printer:
         )
         self.cache = {}
         self.lock = asyncio.Lock()
-        self.write_lock = asyncio.Lock()
         self.requests = 0
+
+    def edit(self):
+        # HTTPX canonicalizes case and default ports. Ignore trailing slash.
+        return lease("files:" + str(httpx.URL(self.url)))
 
     async def request(
         self, path, method="GET", params=None, body=None, *, raw=False, timeout=10, headers=None, **kwargs
@@ -219,7 +220,8 @@ class Fleet:
         self.version = None
 
     async def load(self):
-        version = self.path.stat().st_mtime_ns
+        stat = self.path.stat()
+        version = (stat.st_mtime_ns, stat.st_ino, stat.st_size)
         if version != self.version:
 
             def unique(pairs):
