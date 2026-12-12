@@ -2,6 +2,16 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T17:48-05:00 · Pass 29 · Published RC5 verification
+
+- Verified [RC5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) at [e0872d8](https://github.com/khisanthax/Klipper-MCP/commit/e0872d8dc0a22f09335fb7350824e43e6dd2b0c3). Corrected a missing download directory in the test harness. Anonymous retrieval matched all four assets, three checksums and all 92 tagged paths. Downloaded uvx, setup, upgrade and rollback checks passed. See the [public review](REVIEW_REPORT.md#29--independent-release-qualification).
+- Updated README, matrix, roadmap, known issues and review. Keep the installed RC4 version pending authorization. [Migration procedure](docs/MIGRATION.md#rc4-to-rc5) and [desktop checks](https://github.com/khisanthax/Klipper-MCP/issues/10) remain separate from physical approval and [stable release decisions](https://github.com/khisanthax/Klipper-MCP/issues/6).
+
+## 2026-12-12T17:47-05:00 · Pass 28 · RC5 software and migration checks
+
+- Repeated all 219 Windows tests on [e0872d8](https://github.com/khisanthax/Klipper-MCP/commit/e0872d8dc0a22f09335fb7350824e43e6dd2b0c3) from a clean public clone. [Three-platform CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470), Twine, uvx, isolated Codex, setup, repeat, upgrade and rollback passed. The targeted metadata correction yielded one version at every stage.
+- [Regression review](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) records 15 field read interfaces, three simulated operations, five ready profiles, the three recovered shutdowns, preserved cancellation and 25 simulated recoveries. Added migration evidence to the review, roadmap and matrix. No installed switch. Next verify the published assets and tag. [#6](https://github.com/khisanthax/Klipper-MCP/issues/6) · [#13](https://github.com/khisanthax/Klipper-MCP/issues/13).
+
 ## 2026-12-12T17:41-05:00 · Pass 27 · Package RC5
 
 - From [7c43883](https://github.com/khisanthax/Klipper-MCP/commit/7c4388315a508ed749c0b3fbd26a1ea179b6c338), packaged Pass 26 source without changes to the tools. A wheel overlay advertised both versions. [Packaging review](REVIEW_REPORT.md#27--rc5-packaging) covers the targeted metadata fix, project version, Windows compiler and new rehearsal.

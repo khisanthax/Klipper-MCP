@@ -285,3 +285,32 @@ A development-environment slowdown could have been mistaken for a code regressio
 Started at [7c43883](https://github.com/khisanthax/Klipper-MCP/commit/7c4388315a508ed749c0b3fbd26a1ea179b6c338). The previous assumption that overwriting program files was sufficient failed a wheel overlay check. Python found both RC4 and RC5 metadata. Setup now removes only the five RC4 distribution metadata files and their directory if empty. The compiler uses the project version, and the builder selects the matching wheel. Added an [isolated upgrade and rollback test](scripts/upgrade_check.py) with a pinned previous installer and suppressed application restarts.
 
 All 219 existing Windows tests passed. Dependencies, lint, format and two-fixture demo passed. The unchanged 48-message review retained four misses and one false alarm. No runtime source changes or new printer operations. Verify the actual installer, clean build, downgrade procedure and release downloads separately. No claim about human acceptance, signatures or field reliability.
+
+## 28 · Regression and RC4 migration readiness
+
+The [RC5 build revision](https://github.com/khisanthax/Klipper-MCP/commit/e0872d8dc0a22f09335fb7350824e43e6dd2b0c3) came from a clean, unauthenticated public clone. All pre-existing tests, server and fleet source, Python manager modules and both catalogs matched Pass 26. No test was removed or weakened. [CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470) ran the demo, diagnostic report, recovery exercise, history check, build and isolated wheel test on every platform.
+
+| Platform | Passed | Skipped | Evidence |
+| --- | ---: | ---: | --- |
+| Windows x64 local and clean clone | 219 each | 0 | Dependency, format, lint, two-printer demo and unchanged synthetic diagnostic scores |
+| [Windows CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470/job/150830363264) | 219 | 0 | All steps passed |
+| [Ubuntu CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470/job/150830363238) | 214 | 5 | Four display checks and Windows-only SSH excluded |
+| [macOS CI](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470/job/150830363054) | 218 | 1 | Windows-only SSH excluded |
+
+**Windows lifecycle.** Clean install, repeat, both manager tabs, first profile save, invalid update rejection, selected client changes, uninstallation and profile retention passed. The previous upgrade assumption was tested by [rehearsing](scripts/upgrade_check.py) RC4 → RC5 → uninstall → RC4 in the same program location. Each stage reported just the expected version, listed 18 tools and read both simulated printers. Client settings, unrelated content, profile and sample backup index stayed byte-identical. Use the [tested rollback sequence](docs/MIGRATION.md#rc4-to-rc5). The tests suppress shell integration. They do not measure an interactive trust prompt, Start menu behavior or a first-time user's experience.
+
+**Runtime.** All 26 wheel members matched the installed payload. An isolated native Codex app-server discovered and called the installed candidate on both fixtures and passed removal. The real stdio interfaces for `gcode`, `control` and `backup_config` passed with temporary loopback data only. Mixed loopback testing saw 25 faults in 500 calls with 25 next-call recoveries. These samples cannot establish continuous uptime.
+
+**Field reads.** A separate RC5 installation using the existing profile and data paths returned all five controllers without query errors. Its 18 tool names matched the prior list. Fifteen interfaces exercised real read paths, including macro and object inspection, controller discovery, four configured SSH and archive routes, ten backup IDs and a decoded camera sample. The saved client configuration and 187-file data manifest were unchanged. All 158 indexed blob references verified.
+
+For the [previous incident sample](docs/OPERATIONAL_QUALIFICATION.md#incident-reconstruction), the packaged server found all three previously missed shutdown IDs in `diagnose` and in the failure examples from `trends` using the original 180 seconds before and 61 seconds after each end. A cancellation remained outside failure examples. One interrupted job without a recorded end was verified only in history. No root cause or population detection rate follows from this result. No switch or printer change. Next verify public downloads against the tested bytes.
+
+## 29 · Independent release qualification
+
+The [published RC5 preview](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) targets [e0872d8](https://github.com/khisanthax/Klipper-MCP/commit/e0872d8dc0a22f09335fb7350824e43e6dd2b0c3). This was a separate download and installation pass by the implementer. No independent human study was performed.
+
+The first download check stopped before transfer because the test destination lacked a parent folder. Creating the full temporary directory fixed the harness. Downloaded all four assets without authentication. All bytes matched the local release build, the [checksum manifest](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/SHA256SUMS.txt) matched the three packages, and all 92 tagged archive paths and contents matched Git archive. Installer SHA-256 is `a96460005f26d3a086d98e24b82d1cfc04b23e17d73870e4a88adf7731459d87`.
+
+Inspected 26 wheel entries and 33 source package files, including generated setup metadata. Both packages passed strict Twine checks. Building a new wheel from the source archive reproduced all 25 non-RECORD entries. The downloaded wheel launched the manager and returned both fixture states through uvx. The downloaded setup passed clean install, repeat, graphical form checks, client settings checks, uninstall, in-place RC4 upgrade and rollback by reinstalling RC4 after uninstall. The matching prepublication package supplied the field evidence in [Pass 28](#28--regression-and-rc4-migration-readiness). No repeat field access was needed.
+
+The existing deployment stays on RC4 pending owner authorization. Licensing, signing, broader desktop evidence, physical acceptance and sustained field observation remain open under [release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6). No PyPI upload.

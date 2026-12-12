@@ -4,9 +4,9 @@
 
 **Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
 
-## RC5 candidate
+## RC5 qualification
 
-RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md#25--critical-review). The [Windows upgrade rehearsal](TEST_PLAN.md#windows-upgrade-rehearsal) checks the previous version and rollback. Native evidence below applies to the specific builds tested. A package update alone grants no additional client or hardware qualification.
+RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md#25--critical-review). The [Windows upgrade rehearsal](TEST_PLAN.md#windows-upgrade-rehearsal) checks the previous version and rollback. The [packaged server](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) passed 15 live read interfaces, three simulated operations, five-profile checks and recovery of three previously omitted job IDs. Native evidence below applies to the specific builds tested. A package update alone grants no additional client or hardware qualification.
 
 ## Operational evidence
 
@@ -16,7 +16,7 @@ RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md
 
 ## AI client compatibility
 
-[Release candidate 1.0.0-rc.4](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/49012251774) · [Audit](REVIEW_REPORT.md#22--rc4-qualification)
+[Release candidate 1.0.0-rc.5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/49035841470) · [Audit](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness)
 
 [Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
 
@@ -24,7 +24,7 @@ RC5 packages the [incident reporting and discovery corrections](REVIEW_REPORT.md
 
 | Client | Verified natively | Remaining compatibility |
 | --- | --- | --- |
-| Codex CLI 0.177.3 app-server | Two new Windows sessions launched the installed RC4 executable and script with saved settings. Each discovered 18 tools, read all five live profiles and listed the expected local backup IDs. [Field audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit). | Other versions and app surfaces need checks. |
+| Codex CLI 0.177.3 app-server | Isolated RC5 native discovery, status invocation for both fixtures and removal passed. Two new Windows sessions launched the installed RC4 executable and script with saved settings. Each discovered 18 tools, read all five live profiles and listed the expected local backup IDs. [Field audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit). | Other versions and app surfaces need checks. |
 | Claude Desktop | Settings lifecycle only, via fixtures | Theoretical native discovery and calls. No native desktop session tested. |
 | Claude Code 2.1.346 | Native status discovery and invocation against both fixtures. | Test provider, isolated home and status permission only. |
 | Gemini CLI 0.73.0 | Native discovery and status invocation on both fixtures. | Explicit trust for fixture server. Removal verified using the native list. |
