@@ -6,7 +6,7 @@
 
 ## AI client compatibility
 
-[Release candidate 1.0.0-rc.2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48990670706) · [Audit](REVIEW_REPORT.md#14--release-qualification)
+[Release candidate 1.0.0-rc.3](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) · [Windows, macOS and Ubuntu results](https://github.com/khisanthax/Klipper-MCP/actions/runs/48996248831) · [Audit](REVIEW_REPORT.md#18--published-preview-verification)
 
 [Installer and client paths](docs/CLIENTS.md) · [Native qualification backlog](https://github.com/khisanthax/Klipper-MCP/issues/10)
 
@@ -20,7 +20,7 @@
 | Gemini CLI 0.73.0 | Native discovery and status invocation on both fixtures. | Explicit trust for fixture server. Removal verified using the native list. |
 | GitHub Copilot CLI 1.0.125 | Offline provider mode exposed and invoked the status tool on both fixtures. | No GitHub-hosted model or desktop qualification. |
 | VS Code 1.139.0 on Windows | Native editor listed the global entry. Start Server exposed 18 tools. The editor tool API invoked `fleet_status` against both fixtures. Zero matching tools or requests after removal and restart. | Copilot chat, model selection, sign-in and managed policies unverified. |
-| Cursor 3.21.18 on Windows | Native stdio connection and 18 tool schemas, including `fleet_status`, in a clean home. Entry removed. | Signed-out session gave zero calls. Native invocation and cache cleanup unverified. |
+| Cursor 3.21.18 on Windows | RC2 native stdio connection and 18 tool schemas, including `fleet_status`, in a clean home. Entry removed. | Signed-out session gave zero calls. Native invocation and cache cleanup unverified. |
 | Windsurf | Legacy settings tested with fixtures. | Theoretical. Confirm file location for the installed release. |
 | MCP Inspector CLI 2.13.0 using Other JSON | Listed 18 tools in strict mode without warnings and called `fleet_status`. Both expected jobs returned. | Other `mcpServers` clients are theoretical until individually tested. |
 | ChatGPT direct local stdio | None | Unsupported by this installer. No ChatGPT desktop-file registration. |
@@ -61,7 +61,7 @@ The installed Windows runtime also passed discovery, invocation and removal in C
 | AFC and ViViD | AFC lanes, mappings, prep, load, hub, buffer, tool_loaded, bypass and feed path | Controller commands and tool shortcuts | Field reads and simulated calls. Inventory assignment is independent of feed evidence. |
 | Custom MMU, tool changers, cutters, servos, lights, purge and runout | Discover their objects, macro graphs, sections and runtime fields | Native commands or macros | Generic paths implemented. No universal hardware semantics or per-device acceptance. |
 | Spoolman | Native status and active spool when available | Explicit Moonraker integration methods and proxy | Read evidence. No automatic assignment or inventory migration. Writes unverified. |
-| Webcams, snapshots, power and sensors | discover overview, snapshot by camera, device API | Native methods and power shortcut | Snapshot reads observed historically. Named source isolation, empty body, timeout and recovery simulated. Feed failures tracked in [#4](https://github.com/khisanthax/Klipper-MCP/issues/4). Power simulated. |
+| Webcams, snapshots, power and sensors | discover overview, snapshot by camera, device API | Native methods and power shortcut | Snapshot reads observed historically. Named source isolation, empty body, timeout and recovery simulated. Service recovery tests recorded in [#4](https://github.com/khisanthax/Klipper-MCP/issues/4). Power simulated. |
 | Other printer families | Future Bambu Lab, AMS, Bambuddy and Elegoo research | None | Planned investigations only. |
 
 ## Configuration, files and administration

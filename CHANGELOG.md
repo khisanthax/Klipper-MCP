@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.3 · Desktop and reliability preview · 2026-12-12
+
+[Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) · [Software checks](https://github.com/khisanthax/Klipper-MCP/actions/runs/48996248831)
+
+Added clearer first-save guidance and detection of mismatched migration data folders. Isolated missing credentials to the affected printer, closed partial reloads and preserved both errors on a failed status fallback. Corrected compact time offsets and malformed recorder rows. Locally configured snapshot sources now work through a camera registry outage and empty responses fail explicitly.
+
+The native VS Code test and the repeatable loopback exercise are documented in the [test plan](TEST_PLAN.md#desktop-and-service-qualification). Account-based desktop invocations, physical acceptance, code signing and licensing remain open.
+
 ## 1.0.0-rc.2 · Compatibility preview · 2026-12-12
 
 [Release assets](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) · [Windows installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/Klipper-MCP-1.0.0rc2-Windows-x64.exe) · [Wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/klipper_fleet_mcp-1.0.0rc2-py3-none-any.whl) · [Checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.2/SHA256SUMS.txt)

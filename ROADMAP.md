@@ -14,15 +14,17 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Compatibility delivery
 
-[Release candidate 2](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.2) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
+[Release candidate 3](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.3) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
 
 | Completed issue | Qualification |
 | --- | --- |
 | [#2 Firmware variants](https://github.com/khisanthax/Klipper-MCP/issues/2) | Absent, partial and split-query results, runtime-only macros, source labels and unrestricted dispatch. |
+| [#4 Camera availability](https://github.com/khisanthax/Klipper-MCP/issues/4) | Simulated registry outage, named feed failure, alternate access, timeouts and recovery. |
+| [#5 Benchmark](https://github.com/khisanthax/Klipper-MCP/issues/5) | [Source and installed session](REVIEW_REPORT.md#18--published-preview-verification) with 1,000 status calls each and a ten-message keyword evaluation. |
 | [#11 Windows setup](https://github.com/khisanthax/Klipper-MCP/issues/11) | Downloaded setup, windowed editor, profile retention, registration, status and uninstall. |
 | [#12 Packaging and coordination](https://github.com/khisanthax/Klipper-MCP/issues/12) | Three-platform wheel and uvx checks, competing MCP processes and stale-write protection. |
 | [#13 Migration](https://github.com/khisanthax/Klipper-MCP/issues/13) | Verified the staged server against the private installation and rehearsed rollback. Original registration retained. |
 
 ## Next approved qualification
 
-Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, camera reliability, benchmark coverage and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.
+Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, real camera reliability, field diagnostic accuracy and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.
