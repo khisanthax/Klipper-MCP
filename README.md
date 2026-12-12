@@ -19,6 +19,13 @@ Run one local MCP server for multiple Klipper printers. Your MCP client can insp
 
 [Install for your clients](#install-once-and-select-your-clients) · [AI compatibility](CAPABILITY_MATRIX.md#ai-client-compatibility) · [Configuration paths](docs/CLIENTS.md#where-settings-live)
 
+## Choose an installation
+
+- **Windows x64** — the [illustrated guide](docs/QUICKSTART.md) covers the offline installer and graphical printer editor. Python and Tk are included.
+- **Linux, macOS or Windows with uv** — use [the wheel or uvx](docs/DISTRIBUTION.md). Download from this repository. No PyPI upload has been made.
+- **Existing deployments** — [rehearse the migration](docs/MIGRATION.md) before changing an active client.
+- **Contributors** — follow the source checkout steps below. [Licensing options](docs/LICENSING.md) await an owner decision.
+
 ## Try two simulated printers
 
 Use Python 3.13. Run the following from a terminal. The demo starts an isolated stdio MCP process, loads temporary profiles for two loopback printers, lists the tools and queries both printers. No credentials, real printer, AI session or network service are needed for the demo after dependencies are installed.

@@ -52,3 +52,9 @@ Run tests/test_variants.py for simulated firmware differences, source conflicts,
 Build with python -m build. Run python -m scripts.package_check with uvx on PATH. Windows builders can run python -m scripts.windows and python -m scripts.windows_check. The latter uses temporary isolated settings and suppresses shell integration.
 
 Use one Tk interpreter with separate top-level windows for the two editor tests. On a Windows desktop, verify both tabs with synthetic data and capture only those windows. Check the real Test & discover result on a loopback target. Review the pixels and pin the file hashes before adding screenshots.
+
+### Native Windows hosts
+
+Run `python -m scripts.native codex`. Repeat for `claude-code`, `gemini` and `copilot`. Use `--bundle` with an installed Windows directory to test embedded Python. For native CLI binaries use `--executable` with the absolute client path. Gemini expects its JavaScript entry point and Node on PATH. Each client uses an isolated home. Codex uses its app-server. The other three receive a deterministic function request from a local provider fixture. Require two printer requests, both paths and both job states. Verify removal independently. Review provider settings before trying a different client version.
+
+Run `python -m pytest tests/test_shared_processes.py tests/test_legacy.py -q`. Hold an upload, try a competing writer and concurrent reader, finish the upload and verify a stale edit is rejected. Check indexed blobs, original bytes, archive routes and unrecognized options. Follow [the deployment checks](docs/MIGRATION.md).

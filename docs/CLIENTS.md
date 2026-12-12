@@ -1,5 +1,7 @@
 # Setting up AI clients
 
+For the [Windows installer](QUICKSTART.md), open Klipper MCP from Start and use the AI clients tab. For a [wheel installation](DISTRIBUTION.md), launch `klipper-mcp-setup`. The source instructions below are for a local checkout.
+
 Use one checkout, one Python environment, one `server.py` and a single absolute profile path. Each stdio client starts its own process. The server has no dependency on a specific AI product, model, account or cloud service. Clients may have their own sign-in, policy and trust requirements. [Check the evidence for your client](../CAPABILITY_MATRIX.md#ai-client-compatibility).
 
 ## Graphical installation

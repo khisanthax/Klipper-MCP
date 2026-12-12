@@ -40,3 +40,9 @@ One checkout serves all clients. Per-user TOML, JSON and JSONC settings point at
 The manager inspects local paths and settings without starting clients. A selected operation validates the existing mapping and proposed parse tree, backs up the previous bytes, checks for changes before replacement and renames a temporary file in the same directory. Simultaneous external writers remain possible. Close the client first. Failures are reported per target. See [paths and recovery](docs/CLIENTS.md).
 
 The Windows manager uses pythonw and registers the console interpreter for stdio. The editor validates settings, snapshots profile bytes, takes the shared settings lock, compares again and replaces via a sibling file. Network tests run off the Tk thread and discard superseded results.
+
+## Migrated data and competing writers
+
+Migration reads constant history defaults from a parsed syntax tree. It retains original bytes, adds only missing host and repository fields in a private copy, checks manifests and refuses an existing target. A marker tells the manager to bind both profile and data locations. The staged server retains backup listings and handler hints.
+
+Use `expected_sha256` on configuration writes to detect stale edits. The per-endpoint OS lock prevents cooperating processes from entering the same write concurrently. It cannot coordinate external SSH sessions, macros, independent machines or unrelated aliases. Status and other endpoints remain available.

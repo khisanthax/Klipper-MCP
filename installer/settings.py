@@ -73,8 +73,29 @@ def object_members(text, start):
     return left, items
 
 
+def remove_member(text, positions):
+    i, _, k = positions
+    # Remove the adjacent delimiter, even if it was a JSONC trailing comma.
+    tokens = TOKENS.sub(lambda m: " " * len(m[0]) if m[0].startswith("/") else m[0], text)
+    after = re.match(r"\s*,", tokens[k:])
+    if after:
+        comma = k + after.end() - 1
+        return text[:i] + text[k:comma] + text[comma + 1 :]
+    before = tokens[:i].rstrip()
+    if before.endswith(","):
+        comma = len(before) - 1
+        return text[:comma] + text[comma + 1 : i] + text[k:]
+    return text[:i] + text[k:]
+
+
 def update_object(text, value):
     """Keep comments and formatting inside a managed JSONC entry."""
+    for key in set(json.loads(clean(text))) - value.keys():
+        # Only installer-managed environment keys are ever removed on update.
+        if key != "KLIPPER_DATA":
+            raise Conflict("Unexpected field removal.")
+        _, fields = object_members(clean(text), 0)
+        text = remove_member(text, fields[key])
     for key, wanted in value.items():
         source = clean(text)
         left, fields = object_members(source, 0)
@@ -111,17 +132,7 @@ def json_edit(text, table, value):
     if key in fields:
         i, j, k = fields[key]
         if value is None:
-            # Remove the adjacent delimiter, even if it was a JSONC trailing comma.
-            tokens = TOKENS.sub(lambda m: " " * len(m[0]) if m[0].startswith("/") else m[0], text)
-            after = re.match(r"\s*,", tokens[k:])
-            if after:
-                comma = k + after.end() - 1
-                return text[:i] + text[k:comma] + text[comma + 1 :]
-            before = tokens[:i].rstrip()
-            if before.endswith(","):
-                comma = len(before) - 1
-                return text[:comma] + text[comma + 1 : i] + text[k:]
-            return text[:i] + text[k:]
+            return remove_member(text, fields[key])
         if json.loads(source[j:k]) == value:
             return text
         return text[:j] + update_object(text[j:k], value) + text[k:]
@@ -168,9 +179,11 @@ def render(text, client, runtime, operation):
         return text
     if current is not None and not isinstance(current.get("env", {}), dict):
         raise Conflict("Expected an environment mapping.")
+    migrated = (runtime.profiles.parent / ".klipper-migrated").is_file()
     if operation == "register" and current is not None:
         if (
-            current.get("command") == str(runtime.python)
+            (not migrated or current.get("env", {}).get("KLIPPER_DATA") == str(runtime.profiles.parent))
+            and current.get("command") == str(runtime.python)
             and current.get("args") == ["-B", str(runtime.script)]
             and current.get("env", {}).get(
                 "KLIPPER_PROFILES", str(runtime.root / "local" / "printers.json")
@@ -193,7 +206,17 @@ def render(text, client, runtime, operation):
         entry.update(command=str(runtime.python), args=["-B", str(runtime.script)])
         if not isinstance(entry.get("env", {}), dict):
             raise Conflict("Expected an environment mapping.")
-        entry.setdefault("env", {})["KLIPPER_PROFILES"] = str(runtime.profiles)
+        env = entry.setdefault("env", {})
+        previous = env.get("KLIPPER_DATA")
+        if migrated:
+            env["KLIPPER_DATA"] = str(runtime.profiles.parent)
+        elif (
+            isinstance(previous, str)
+            and env.get("KLIPPER_PROFILES") == str(Path(previous) / "printers.json")
+            and (Path(previous) / ".klipper-migrated").is_file()
+        ):
+            del env["KLIPPER_DATA"]
+        env["KLIPPER_PROFILES"] = str(runtime.profiles)
         for key, val in client.defaults.items():
             entry.setdefault(key, val)
     if data == expected:
@@ -211,7 +234,11 @@ def render(text, client, runtime, operation):
             section = doc[table][NAME]
             for k, v in entry.items():
                 if k == "env" and k in section:
-                    section[k]["KLIPPER_PROFILES"] = str(runtime.profiles)
+                    for key in ("KLIPPER_PROFILES", "KLIPPER_DATA"):
+                        if key in v:
+                            section[k][key] = v[key]
+                        elif key in section[k]:
+                            del section[k][key]
                 elif section.get(k) != v:
                     section[k] = v
         changed = tomlkit.dumps(doc)

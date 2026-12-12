@@ -21,3 +21,7 @@ No stable release is scheduled. The preview demonstrates software behavior. Hard
 The first desktop editor and offline x64 build passed an isolated local rehearsal. Next verify packaged deployment parity, screenshots and three-platform workflows before releasing the next preview.
 
 [Beginner instructions](docs/QUICKSTART.md) include both tabs and a synthetic discovery result. The [three platform jobs](https://github.com/khisanthax/Klipper-MCP/actions/runs/48989159124) passed the wheel and uvx checks. Continue the release audit and verify the migration.
+
+### Migration and qualification
+
+[#2](https://github.com/khisanthax/Klipper-MCP/issues/2) closed after split-query, partial-registry and object-only checks. A copy of the existing deployment matched the installed candidate in [migration](docs/MIGRATION.md). Four native CLI hosts reached two fixtures. Next verify release assets and public downloads. Desktop qualification continues under [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). The [license decision](docs/LICENSING.md) stays with the owner.

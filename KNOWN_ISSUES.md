@@ -4,7 +4,7 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 | Issue | What is unresolved | Workaround or next check |
 | --- | --- | --- |
-| [#2 Firmware compatibility](https://github.com/khisanthax/Klipper-MCP/issues/2) | Separate object reads and per-source coverage now handle registry omissions in simulation. Help also omits unnamed handlers. Macro parameters, defaults and indirect calls can be incomplete. | Compare live config and help. Refresh after upgrades. Use raw command support for target-specific commands. |
+| [#2 Firmware compatibility · closed](https://github.com/khisanthax/Klipper-MCP/issues/2) | Separate object reads and per-source coverage now handle registry omissions in simulation. Help also omits unnamed handlers. Macro parameters, defaults and indirect calls can be incomplete. | Compare live config and help. Refresh after upgrades. Use raw command support for target-specific commands. |
 | [#3 Physical acceptance](https://github.com/khisanthax/Klipper-MCP/issues/3) | Motion, heaters, filament operations, emergency stop, printer-side file updates, restore, firmware updates, power and service changes have no live write qualification. | Keep simulation and physical evidence separate. The issue does not authorize hardware actions. |
 | [#4 Optional cameras and services](https://github.com/khisanthax/Klipper-MCP/issues/4) | An original proxy feed returned HTTP 502 and another upstream source was intermittent. Journal visibility depends on existing permissions. | A separately configured snapshot source worked. Check the named source and access policy. The underlying outage remains unverified. |
 | [#5 Benchmark and accuracy](https://github.com/khisanthax/Klipper-MCP/issues/5) | The prior field sample was small. No labeled field failures establish causal accuracy. Untimed log entries, clock offsets and retention limit correlation. | Inspect observations separately from hypotheses. Develop reproducible cross-version fixtures and labeled cases. |
@@ -29,3 +29,5 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 The x64 setup candidate is unsigned. Shell integration, native desktop AI hosts and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
 
 A previously skipped second Tk test on Windows was resolved with one shared Tk interpreter. On Linux without a display, GUI tests still skip. The [setup guide](docs/QUICKSTART.md) documents unsigned distribution and optional SSH requirements.
+
+The [migration guide](docs/MIGRATION.md) covers known literal history defaults. Customized predecessor code or unresolved history routes may need review. The rehearsal leaves the active installation in place. The CLI has passed isolated wheel tests on Windows, macOS and Ubuntu.

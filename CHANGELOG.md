@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.2 · Compatibility preview · 2026-12-12
+
+Firmware discovery now reports gaps and recovers independent sources. Local clients coordinate conflicting configuration writes.
+
+Added the graphical profile editor, offline x64 setup builder, packaged server and manager commands, and native CLI evidence. Added a macOS CI runner.
+
+Added a checked migration rehearsal, a two-server conflict test, native CLI invocation checks and illustrated setup instructions.
+
 ## 1.0.0-rc.1 · Public review preview · 2026-12-12
 
 [Source release](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.1) · [Tested commit 1df083b](https://github.com/khisanthax/Klipper-MCP/commit/1df083b2af6fc458874c8068344b05527ca6997f)
@@ -16,9 +24,3 @@
 ## Earlier private development
 
 The implementation grew from 17 to 18 tools. The predecessor suite progressed through 34, 68, 76 and 79 passing tests. No earlier public releases are implied.
-
-## Compatibility preview
-
-Firmware discovery now reports gaps and recovers independent sources. Local clients coordinate conflicting configuration writes.
-
-Added the graphical profile editor, offline x64 setup builder, packaged server and manager commands, and native CLI evidence. Added a macOS CI runner.

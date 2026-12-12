@@ -2,6 +2,13 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T10:18-05:00 · Pass 13 · Packaged migration and client qualification
+
+- **Objective.** Review [a12f4db](https://github.com/khisanthax/Klipper-MCP/commit/a12f4db943a0550d80f2f671c3ef0195d911d49d) and [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Added migration modules, registration data binding, scripts/native.py, two-process and migration tests, licensing and packaging guides. Updated setup, architecture, review and project records. Closed [#2](https://github.com/khisanthax/Klipper-MCP/issues/2).
+- **Findings.** Added the old history defaults to the staged copy only. Identified one local path match as the generated uninstall record. No build path in shipped files. Verified Gemini removal independently.
+- **Evidence.** 151 to 154 passing locally. A conflicting write and a stale digest were rejected while reads remained available. Four native CLI hosts read two synthetic jobs and confirmed removal. Windows installation, repeat and uninstall passed. Verified 185 files, 158 indexed entries, five profiles, four history reads, 18 tool argument sets and shadow rollback. Original deployment unchanged.
+- **Next.** Verify assets and hosted results under [#11](https://github.com/khisanthax/Klipper-MCP/issues/11), [#12](https://github.com/khisanthax/Klipper-MCP/issues/12) and [#13](https://github.com/khisanthax/Klipper-MCP/issues/13). Desktop verification, signing and licensing remain open.
+
 ## 2026-12-12T10:09-05:00 · Pass 12b · Recheck discovery, editor and packaging
 
 - **Scope.** Reviewed [bd4f159](https://github.com/khisanthax/Klipper-MCP/commit/bd4f159df32af3e2b64b982affaf30dc040b2c2d), [#2](https://github.com/khisanthax/Klipper-MCP/issues/2) and [#11](https://github.com/khisanthax/Klipper-MCP/issues/11). Updated fleet commands and history, editor and profile validation, Windows build and notices, screenshot checks, tests and continuity records. Added [first-run guide](docs/QUICKSTART.md) with two reviewed synthetic screenshots.

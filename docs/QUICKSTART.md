@@ -6,7 +6,7 @@ Open [Klipper MCP releases](https://github.com/khisanthax/Klipper-MCP/releases) 
 
 The preview is unsigned. Check that the download came from the project release. To check integrity, open PowerShell in Downloads and run `Get-FileHash .\Klipper-MCP-1.0.0rc2-Windows-x64.exe`. Compare the SHA-256 value with the release checksum file. If your computer blocks unsigned apps, follow your organization's policy.
 
-Double-click setup, keep the default location and choose **Install**. Open **Klipper MCP** from the last screen or from the Start menu. It installs for your account. Existing users should [review migration](../ROADMAP.md#compatibility-delivery) before changing an existing registration.
+Double-click setup, keep the default location and choose **Install**. Open **Klipper MCP** from the last screen or from the Start menu. It installs for your account. Existing users should [review migration](MIGRATION.md) before changing an existing registration.
 
 ## 2. Add and test a printer
 
