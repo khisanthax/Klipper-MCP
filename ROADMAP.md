@@ -31,7 +31,18 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Operational adoption
 
-Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. RC5 packages these corrections. [Packaged regression checks](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) passed on real reads and isolated simulated changes. Use the [RC4 migration guide](docs/MIGRATION.md#rc4-to-rc5) only when ready to change versions.
+Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25](REVIEW_REPORT.md#24--operational-adoption). The source now handles short incident windows and shares discovery reads. See the [independent qualification](docs/OPERATIONAL_QUALIFICATION.md) for call counts and outstanding decisions. RC5 packages these corrections. [Packaged regression checks](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) passed on real reads and isolated simulated changes. [Deployment and recovery](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) passed. Keep the [migration guide](docs/MIGRATION.md#rc4-to-rc5) for older installations.
+
+## Maintenance priorities
+
+RC5 is the standing baseline for the verified deployment until an explicit change is approved. Public distribution remains a preview. These priorities guide triage during ordinary use. They do not initiate development.
+
+| Priority | Evidence or decision needed | Tracker |
+| --- | --- | --- |
+| 0 · Immediate | If a confirmed problem risks data, unsafe replay or loss of access, stop affected writes, preserve evidence and verify recovery. No current migration blocker. | [Reporting workflow](AGENTS.md#operational-findings) |
+| 1 · Operational accuracy | Check older incident coverage, independently label diagnostic misses and false alarms, and record observed connection, camera or latency failures during normal use. Track reproducible unnecessary calls with before and after counts. | [History #14](https://github.com/khisanthax/Klipper-MCP/issues/14) · [Reliability #6](https://github.com/khisanthax/Klipper-MCP/issues/6) |
+| 2 · Compatibility and packaging | Complete native desktop checks when environments are available. Keep optional ChatGPT assessment separate. Check ordinary-user setup, obsolete metadata and automated installer coverage before a future release. | [Clients #10](https://github.com/khisanthax/Klipper-MCP/issues/10) · [Packaging #6](https://github.com/khisanthax/Klipper-MCP/issues/6) |
+| Gated | Require separate approval for physical tests, licensing, signing, stable release and package-index publication. Other printer families remain deferred research only. | [Hardware #3](https://github.com/khisanthax/Klipper-MCP/issues/3) · [Release #6](https://github.com/khisanthax/Klipper-MCP/issues/6) · [Research #7](https://github.com/khisanthax/Klipper-MCP/issues/7) and [#8](https://github.com/khisanthax/Klipper-MCP/issues/8) |
 
 ## After RC5 deployment
 
@@ -41,6 +52,6 @@ Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25
 - Clean up superseded installer metadata on future version changes while preserving external profiles and rollback.
 - Automate published installer qualification on disposable Windows systems, including clean setup, upgrade, rollback, shortcut targets, uninstall registration and native client invocation.
 
-## Next approved qualification
+## Outstanding desktop qualification
 
 Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, real camera reliability, field diagnostic accuracy and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.

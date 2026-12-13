@@ -26,3 +26,9 @@ This public repository is the development record for the standalone Klipper and 
 5. Commit completed work and push it to GitHub. Verify remote revision, public readability, Actions and logbook freshness. If blocked, record the exact unsynchronized commit and recovery step. Keep public main current with reviewed development. Create versioned releases at meaningful tested milestones, clearly labeling preview status and unresolved hardware acceptance.
 
 Public development happens here. Keep any private deployment on an explicitly verified revision. Never expose that deployment's Git objects in public history.
+
+## Operational findings
+
+During normal printer work, use the installed, approved MCP first. Preserve its registration and data. For confirmed MCP deficiencies, reproducible errors or observed workflow inefficiencies, search GitHub Issues, update a matching issue or open one and cross-link it with a dated LOGBOOK.md entry. Include version, tool, safe reproduction or measured sequence, expected and observed behavior, impact, [priority](ROADMAP.md#maintenance-priorities), workaround and verification needed. Sanitize both records before publication. If blocked, retain a private note and report what remains unsynced.
+
+Distinguish upstream or client failures from server defects. Never repeat an uncertain write for evidence. Routine success needs no finding. Recording an issue authorizes no speculative fixes or deployment changes.

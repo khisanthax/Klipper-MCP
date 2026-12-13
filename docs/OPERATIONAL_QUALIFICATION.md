@@ -1,5 +1,7 @@
 # RC4 operational qualification
 
+Historical evidence from the earlier runtime follows. For current RC5 results see [fleet regression](../REVIEW_REPORT.md#31--fleet-regression-and-performance), [instruction verification](../REVIEW_REPORT.md#33--operational-baseline) and [maintenance priorities](../ROADMAP.md#maintenance-priorities).
+
 2026-12-12 · [Installed preview](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) · [Source corrections](https://github.com/khisanthax/Klipper-MCP/commit/5fa1e60fbc77c330f7bf8fe20c70e70eabfe8ef6) · [Pass findings](../REVIEW_REPORT.md#24--operational-adoption)
 
 ## What passed
@@ -66,7 +68,7 @@ Each row is **one logical MCP call**. Timings are median milliseconds from clien
 
 Both the installed runtime and corrected source completed 1,000 loopback calls with ten each of gateway failures, dropped connections, broken JSON, empty status and missing status. Each recovered on all 50 subsequent requests, with 32 HTTP connections, 2,000 primary queries and 50 fallback reads. No submitted action was replayed. The tests ran for seconds. Multi-day behavior and real network outages remain unqualified.
 
-1. Keep the installed RC4 workaround in place. Qualify the next versioned build and obtain approval before changing an installed runtime. Preserve a recovery copy and close earlier client hosts.
+1. Use the RC4 workaround only on RC4. On RC5 check history pages for older incidents. Qualify the next versioned build and obtain approval before changing an installed runtime. Preserve a recovery copy and close earlier client hosts.
 2. [Desktop clients](https://github.com/khisanthax/Klipper-MCP/issues/10) need approved test accounts for Cursor and Copilot Chat plus suitable Claude Desktop and Windsurf environments. Require actual tool invocation, returned fixture data and removal checks. Optional ChatGPT connectivity is separate.
 3. Obtain independent, privacy-reviewed diagnostic labels and sustained field observation. Track camera intermittency separately. The existing application-level mapping and service discrepancies remain outside MCP changes.
 4. Obtain separate [physical test approval](https://github.com/khisanthax/Klipper-MCP/issues/3) before any live write. [Release readiness](https://github.com/khisanthax/Klipper-MCP/issues/6) also needs ordinary-user Windows acceptance, an owner [license decision](LICENSING.md) and a signing decision. No stable release or public package-index upload follows from this review.

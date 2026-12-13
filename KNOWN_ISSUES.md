@@ -13,7 +13,7 @@ Track milestones and closure criteria in [GitHub Issues](https://github.com/khis
 
 ## RC4 and RC5
 
-After switching versions, fully close older clients before writes. [Fresh RC5 sessions](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) passed. Historical summaries still examine one bounded page. Check older pages in history. [Timing samples](REVIEW_REPORT.md#31--fleet-regression-and-performance) showed a higher median first response with overlapping ranges.
+After switching versions, fully close older clients before writes. [Fresh RC5 sessions](REVIEW_REPORT.md#32--independent-launch-and-recovery-review) passed. [Historical summaries](https://github.com/khisanthax/Klipper-MCP/issues/14) still examine one bounded page. Check older pages in history. [Timing samples](REVIEW_REPORT.md#31--fleet-regression-and-performance) showed a higher median first response with overlapping ranges.
 
 RC4 can omit a long job from a short incident query because it forwards the start filter. Use the [RC4 workaround](docs/OPERATIONS.md#short-incident-windows). Compact text can also hide a late trigger. Check `logs` for context. Malformed optional metadata can block an overview. Try a targeted command or object lookup. RC5 includes the corrections. Use the [documented rollback sequence](docs/MIGRATION.md#rc4-to-rc5) to avoid mixing version metadata. The [RC5 check](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) confirmed the shutdown IDs on real job history. The [operational review](docs/OPERATIONAL_QUALIFICATION.md#incident-reconstruction) recovered four recorded outcomes in source. One undated interruption lacked a usable end time. Eight camera images decoded once. Continued availability and image freshness remain unverified.
 
@@ -34,7 +34,7 @@ VS Code's editor API made a native call. Copilot chat remains open. Cursor disco
 - Generic raw APIs and SSH can return sensitive data. Text masking is partial. Keep results in ignored storage.
 - No project software license has been approved. See [provenance](THIRD_PARTY.md).
 
-The [published x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.4) is unsigned. Shell integration, signed-in desktop AI chat and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
+The [published x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) is unsigned. Shell integration, signed-in desktop AI chat and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
 
 A previously skipped second Tk test on Windows was resolved with one shared Tk interpreter. On Linux without a display, GUI tests still skip. The [setup guide](docs/QUICKSTART.md) documents unsigned distribution and optional SSH requirements.
 

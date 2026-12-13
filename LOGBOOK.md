@@ -2,6 +2,10 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-12T20:55-05:00 · Pass 33 · RC5 operational baseline
+
+Following 8657dee, verified persistent MCP-first instructions in a fresh read-only Codex session. Registration still selects RC5. Runtime and profile fingerprints matched. No printer action or software change. AGENTS.md and ROADMAP.md define reporting and priorities. Updated KNOWN_ISSUES.md, CAPABILITY_MATRIX.md, docs/OPERATIONAL_QUALIFICATION.md and [review evidence](REVIEW_REPORT.md#33--operational-baseline). All 197 internal links resolved. Privacy, dependency, lint and format checks passed. The sandbox delayed fixture testing. The normal Windows run passed the 18-tool demo and 219 tests. Track [history coverage #14](https://github.com/khisanthax/Klipper-MCP/issues/14) and [release gates #6](https://github.com/khisanthax/Klipper-MCP/issues/6). Next record confirmed findings during ordinary work. No speculative implementation.
+
 ## 2026-12-12T18:16-05:00 · Pass 32 · Native acceptance
 
 Two new Codex processes launched RC5 and invoked tools after a probe variable collision was corrected. Verified package, data and recovery integrity. No migration defect found. REVIEW_REPORT.md, KNOWN_ISSUES.md and ROADMAP.md record session lifetime, pagination and future Windows setup work. Close older hosts before writes. Continue [desktop qualification](https://github.com/khisanthax/Klipper-MCP/issues/10) separately. [Migration record](https://github.com/khisanthax/Klipper-MCP/issues/13).
