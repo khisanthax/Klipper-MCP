@@ -1,5 +1,6 @@
 import re
 
+from . import mms
 from .discovery import catalog
 from .transport import Failure
 
@@ -81,6 +82,16 @@ async def execute(p, script, params=None, wait_moves=False, verify=None, timeout
 
 
 async def control(p, action, params, timeout, wait_moves):
+    if re.fullmatch(mms.COMMAND, action, re.I) and not action.startswith("_"):
+        name = action.upper()
+        if any(
+            not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key) or re.search(r"[\r\n;#]", str(value))
+            for key, value in params.items()
+        ):
+            raise ValueError("Use simple MMS parameter names and single-line values")
+        if name not in (await catalog(p, True))["commands"]:
+            raise Failure("MMS command not advertised. Inspect the installed controller before dispatch.")
+        return await execute(p, name, params, timeout=timeout, wait_moves=wait_moves)
     if action in ROUTES:
         route = ROUTES[action]
         if action == "queue_delete":

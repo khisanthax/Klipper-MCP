@@ -39,3 +39,7 @@ The [published x64 installer](https://github.com/khisanthax/Klipper-MCP/releases
 A previously skipped second Tk test on Windows was resolved with one shared Tk interpreter. On Linux without a display, GUI tests still skip. The [setup guide](docs/QUICKSTART.md) documents unsigned distribution and optional SSH requirements.
 
 The [migration guide](docs/MIGRATION.md) covers known literal history defaults. Customized predecessor code or unresolved history routes may need review. The rehearsal leaves the active installation in place. After an authorized switch, previously opened clients can retain old server processes. Fully quit them and reopen before writing. [Field audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit). The CLI has passed isolated wheel tests on Windows, macOS and Ubuntu.
+
+## Native MMS coverage
+
+[RC5 #15](https://github.com/khisanthax/Klipper-MCP/issues/15) lacks a native MMS summary. Use object queries and filtered discovery on that version. [Source support](docs/OPERATIONS.md#btt-mms-and-vivid) depends on the fields and commands the controller exposes. Missing fields, inactive values and observed sensor transitions require distinct interpretation. Command group names describe function and give no safety classification.

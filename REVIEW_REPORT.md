@@ -350,3 +350,15 @@ The prior instructions named RC5 but lacked a durable reporting workflow. Preser
 The session selected registered RC5, one compact fleet status request, direct command inspection and routed fallback. It identified both reporting destinations, duplicate checks, cross-links, privacy and the limit on changes. Rechecked the saved instructions, server script, interpreter and profile fingerprints. No live calls or installation changes. This checks instruction inheritance and reasoning only. [Pass 32](#32--independent-launch-and-recovery-review) covers actual invocation.
 
 Corrected a stale installer link and separated historical guidance from current practice. [Issue 14](https://github.com/khisanthax/Klipper-MCP/issues/14) tracks the existing history limit. No new field failure inferred.
+
+## 34 · Native MMS discovery
+
+From 50e57e0, reviewed [#15](https://github.com/khisanthax/Klipper-MCP/issues/15). RC5 recognizes AFC ViViD but a native mms object with numbered slots falls through to an unknown controller. Raw inspection required separate queries. A read-only object survey confirmed native status, swap, recovery and environmental fields. One unrelated endpoint timed out, so its software is unqualified. Implemented projection and detail discovery. Four initial fixture tests passed. No motion or command invocation on equipment.
+
+## 35 · Command and diagnostic review
+
+Separated internal helpers from public names, expanded functional groups, retained zero and unknown readings and restricted compact mapping keys. Commands use refreshed inventory and a single dispatch. Added tests for partial status, unknown outcomes and firmware-dependent names. Regrouping load commands left one stale test expecting the old miscellaneous category. Six passed and one failed. Updated the expectation to the feed path group. All seven passed with the full suite. The diagnostic topic retrieves matching evidence. Existing severity rules still miss some faults and can flag routine activity.
+
+## 36 · MMS qualification
+
+Replayed object field names with placeholder values and classified 114 observed command names including four internal helpers. A separate loopback MCP client invoked filament detail, correlated a simulated failure through diagnose and verified refusal of an absent control action. Windows passed 226 tests including the prior 219. Demo listed 18 tools. The mixed 100-call simulation recovered after all five injected faults. Dependency, lint and format checks passed. The frozen four-family evaluation remains at four misses and one false alarm. It supplies no MMS accuracy estimate. Physical verification, packaging and switching the active runtime remain separate.

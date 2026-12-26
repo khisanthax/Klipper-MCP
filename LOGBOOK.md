@@ -2,6 +2,18 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-26T18:51-05:00 · Pass 36 · MMS qualification
+
+After 50e57e0, checked 114 advertised names and replayed object field layouts with synthetic values. Loopback invocation passed. Windows passed 226 tests, the demo and 100 mixed calls. Updated README.md, CAPABILITY_MATRIX.md, TEST_PLAN.md and [review](REVIEW_REPORT.md#36--mms-qualification). Next compare [#15](https://github.com/khisanthax/Klipper-MCP/issues/15) during authorized field use. RC5 stays active.
+
+## 2026-12-26T18:51-05:00 · Pass 35 · MMS review
+
+Reviewed fleet/actions.py and fleet/diagnostics.py for [#15](https://github.com/khisanthax/Klipper-MCP/issues/15). Added advertised actions, incident filtering and tests/test_mms.py coverage for uncertain outcomes. Corrected a stale group expectation after one failure. Seven targeted cases passed. See docs/OPERATIONS.md. Next verify through the MCP protocol.
+
+## 2026-12-26T18:51-05:00 · Pass 34 · Native MMS gap
+
+From 50e57e0, [#15](https://github.com/khisanthax/Klipper-MCP/issues/15) records a priority 1 RC5 gap. With mms and mms slot 0, filament should show slot evidence but reported an unknown controller. Operators needed separate object and command queries. Use query_objects and discover on RC5. Added fleet/mms.py, fleet/discovery.py and server.py integration. Four fixture tests passed. ARCHITECTURE.md, KNOWN_ISSUES.md and ROADMAP.md track scope. Next verify command grouping and missing evidence.
+
 ## 2026-12-12T20:55-05:00 · Pass 33 · RC5 operational baseline
 
 Following 8657dee, verified persistent MCP-first instructions in a fresh read-only Codex session. Registration still selects RC5. Runtime and profile fingerprints matched. No printer action or software change. AGENTS.md and ROADMAP.md define reporting and priorities. Updated KNOWN_ISSUES.md, CAPABILITY_MATRIX.md, docs/OPERATIONAL_QUALIFICATION.md and [review evidence](REVIEW_REPORT.md#33--operational-baseline). All 197 internal links resolved. Privacy, dependency, lint and format checks passed. The sandbox delayed fixture testing. The normal Windows run passed the 18-tool demo and 219 tests. Track [history coverage #14](https://github.com/khisanthax/Klipper-MCP/issues/14) and [release gates #6](https://github.com/khisanthax/Klipper-MCP/issues/6). Next record confirmed findings during ordinary work. No speculative implementation.

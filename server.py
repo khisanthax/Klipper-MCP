@@ -177,13 +177,13 @@ async def gcode(
 async def control(
     printer: str, action: str, params: dict | None = None, wait_moves: bool = False, timeout: float = 120
 ) -> dict[str, Any]:
-    """Shortcuts start(filename), pause, resume, cancel, emergency_stop, home(axes), move(X,Y,Z,E,F,relative), extrude(E,F), heat(heater,target), cool, fan(value 0-255), speed/flow(value percent), tool(number), load/unload, led, pressure, shaper, offset, probe, mesh, level, pid, resonance, exclude, motors_off, queue_add/queue_delete/queue_pause/queue_start/queue_jump, restart, firmware_restart, service_start/stop/restart, power, shutdown, reboot. Pass native parameters."""
+    """For BTT MMS use an advertised MMS_* or VIVID_* action name with native params. Can change hardware and data. Shortcuts start(filename), pause, resume, cancel, emergency_stop, home(axes), move(X,Y,Z,E,F,relative), extrude(E,F), heat(heater,target), cool, fan(value 0-255), speed/flow(value percent), tool(number), load/unload, led, pressure, shaper, offset, probe, mesh, level, pid, resonance, exclude, motors_off, queue_add/queue_delete/queue_pause/queue_start/queue_jump, restart, firmware_restart, service_start/stop/restart, power, shutdown, reboot. Pass native parameters."""
     return await actions.control(await fleet.get(printer), action, params or {}, timeout, wait_moves)
 
 
 @mcp.tool()
 async def filament(printer: str, detail: bool = False) -> dict[str, Any]:
-    """AFC, Happy Hare, toolchanger, lane/gate, feed sensors, mapping, runout and Spoolman observations. Detail includes raw objects. No inventory synchronization."""
+    """BTT MMS ViViD slots, recovery, buffer, cutter, dryer and detailed command groups, AFC, Happy Hare, toolchanger, lane/gate, feed sensors, mapping, runout and Spoolman observations. Detail includes raw objects. No inventory synchronization."""
     return await disc.filament_status(await fleet.get(printer), detail)
 
 
@@ -195,7 +195,7 @@ async def diagnose(
     since: float | None = None,
     before: float | None = None,
 ) -> dict[str, Any]:
-    """Consolidate jobs, configuration, sensors and log evidence for toolchange, first_layer, communications, thermal, services, general or a regex. Unix seconds [since, before). One job page by end time, open jobs by start when before is omitted."""
+    """Consolidate jobs, configuration, sensors and log evidence for mms (BTT ViViD), toolchange, first_layer, communications, thermal, services, general or a regex. Unix seconds [since, before). One job page by end time, open jobs by start when before is omitted."""
     return await diag.diagnose(await fleet.get(printer), topic, detail, since, before)
 
 

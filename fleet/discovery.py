@@ -3,6 +3,7 @@ import math
 import re
 from datetime import UTC, datetime
 
+from . import mms
 from .commands import inventory
 from .transport import ROOT, collect, safe
 
@@ -161,9 +162,11 @@ async def status(p, detail=False):
     return {k: v for k, v in out.items() if v is not None and v != "" and v != []}
 
 
-def filament(s):
+def filament(s, *, native=False):
     afc = s.get("AFC", {})
     mmu = s.get("mmu", {})
+    if not afc and not mmu and (native or mms.detected(s)):
+        return mms.snapshot(s)
     lanes = []
     if afc:
         for key, row in s.items():
@@ -257,11 +260,26 @@ FILAMENT = (
 )
 
 
+async def command_groups(p):
+    return mms.commands(await catalog(p))
+
+
 async def filament_status(p, detail=False):
     objects = await p.objects()
-    wanted = {k: None for k in objects if re.search(FILAMENT, k, re.I) and not k.startswith("gcode_macro ")}
+    native = mms.detected(objects)
+    wanted = {
+        k: None
+        for k in objects
+        if (re.search(FILAMENT, k, re.I) or (native and re.search(mms.DEVICE, k, re.I)))
+        and not k.startswith("gcode_macro ")
+    }
     s = await p.query(wanted) if wanted else {}
-    out = filament(s)
+    out = filament(s, native=native)
+    if native:
+        if out["controller"] != "BTT MMS":
+            out["mms"] = mms.snapshot(s)
+        if detail:
+            out.update(await collect({"mms_commands": command_groups(p)}))
     if detail:
         out["objects"] = s
     if "spoolman" in (await p.request("/server/info")).get("components", []):
@@ -341,7 +359,7 @@ async def overview(p, refresh=False):
             o
             for o in (objs if isinstance(objs, list) else [])
             if re.search(
-                r"^(?:mmu$|mmu_machine|afc(?:$|_lane|_vivid)|servo |probe|mcu|toolchanger|filament_switch_sensor)",
+                r"^(?:mms(?:$| slot )|mmu$|mmu_machine|afc(?:$|_lane|_vivid)|servo |probe|mcu|toolchanger|filament_switch_sensor)",
                 o,
                 re.IGNORECASE,
             )

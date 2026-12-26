@@ -117,3 +117,7 @@ The advisory Klipper index has **210 command records**. The Moonraker index has 
 | Notifications | 26 | Bounded WebSocket observation, no permanent listener |
 
 For a machine-specific inventory, follow [the test plan](TEST_PLAN.md). Local evidence includes live configuration identifiers and must stay private. The public matrix describes common functionality and evidence quality without reconstructing any personal setup.
+
+## Native BTT MMS and ViViD
+
+[Development source](docs/OPERATIONS.md#btt-mms-and-vivid) extends filament, diagnose, discover and control within the same 18 interfaces. Read-only object and command discovery informed the schema. Grouping, extraction and MCP calls passed offline. Execution uses simulated responses only. Firmware variants, sensor polarity, RFID operations, motion, dryer and recovery acceptance remain open under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).

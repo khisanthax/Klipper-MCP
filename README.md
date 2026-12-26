@@ -101,3 +101,7 @@ If startup fails, verify the absolute interpreter path, run `python -m pip check
 ## Public review and licensing
 
 The public history starts from a reviewed source snapshot. Deployment history, machine inventories, backups, logs, camera frames and local configurations are excluded. Read the [latest logbook entry](LOGBOOK.md) and [review evidence](REVIEW_REPORT.md) before drawing conclusions about hardware support. The owner has not selected a project license. [Third-party notices](THIRD_PARTY.md) describe dependency provenance.
+
+## Native BTT MMS for ViViD
+
+The [development version](docs/OPERATIONS.md#btt-mms-and-vivid) adds slot and sensor readings, tool mapping, recovery, buffer, cutter and dryer diagnostics, plus command discovery and dispatch through existing tools. The RC5 download predates this work.

@@ -8,6 +8,7 @@ import statistics
 from collections import Counter
 from datetime import UTC, datetime
 
+from . import mms
 from .discovery import catalog, filament_status, now, status
 from .files import endpoint
 from .transport import collect, page, safe
@@ -65,7 +66,9 @@ def excerpt(message, width):
 
 
 TOPICS = {
-    "toolchange": r"(?<![a-z])(?:MMU|AFC|tool.?change|lane|(?:un)?load)|filament|buffer|spool|purge|cutter|extruder|^T\d+",
+    "toolchange": mms.LOG
+    + "|"
+    + r"(?<![a-z])(?:MMU|AFC|tool.?change|lane|(?:un)?load)|filament|buffer|spool|purge|cutter|extruder|^T\d+",
     "first_layer": r"probe|mesh|gantry|z_tilt|offset|homing|eddy|cartographer|print_start|start_print",
     "communications": r"canbus|can0|mcu|retransmit|disconnect|serial|communication|usb|timer too close",
     "thermal": r"heater|temperature|thermistor|adc|extruder|fan",
@@ -282,7 +285,7 @@ async def incident_jobs(p, limit, since, before):
 
 
 async def diagnose(p, topic, detail=False, since=None, before=None):
-    regex = TOPICS.get(topic, ISSUES if topic == "general" else topic)
+    regex = mms.LOG if topic == "mms" else TOPICS.get(topic, ISSUES if topic == "general" else topic)
     matches = ISSUES if topic == "general" else ISSUES + "|" + regex
     probe = await collect({"objects": p.objects()}) if topic != "services" else {"objects": []}
     objects = probe["objects"] if isinstance(probe["objects"], list) else []
@@ -299,7 +302,7 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
                 if k in objects
             }
         )
-    if topic == "toolchange":
+    if topic in ("toolchange", "mms"):
         wanted = {}
 
     async def config():
@@ -338,7 +341,7 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
     }
     if wanted:
         tasks["objects"] = p.query(wanted)
-    if topic in ("general", "toolchange"):
+    if topic in ("general", "toolchange", "mms"):
         tasks["filament_now"] = filament_status(p, detail)
     if topic in ("communications", "services", "general"):
         tasks.update(
@@ -347,7 +350,7 @@ async def diagnose(p, topic, detail=False, since=None, before=None):
             versions=p.request("/machine/update/status", params={"refresh": "false"}),
         )
     sources = ["console", "klippy", "moonraker"]
-    if topic == "toolchange" and p.profile.get("recorder"):
+    if topic in ("toolchange", "mms") and p.profile.get("recorder"):
         sources.append("recorder")
     if topic == "services" and p.profile.get("ssh"):
         sources.append("journal")

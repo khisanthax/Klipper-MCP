@@ -55,3 +55,7 @@ RC5 is the standing baseline for the verified deployment until an explicit chang
 ## Outstanding desktop qualification
 
 Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify native tool discovery, a status result and removal in individual desktop applications using isolated settings and fixture printers. Record application version, OS and permission barriers. CLI evidence is complete for the documented versions. The [desktop check](TEST_PLAN.md#desktop-and-service-qualification) verified VS Code discovery, invocation and removal through the editor API. Cursor discovered 18 schemas. Verify signed-in Cursor and Copilot chat and obtain test environments for Claude Desktop and Windsurf. Physical acceptance, real camera reliability, field diagnostic accuracy and stable readiness remain [open](KNOWN_ISSUES.md). The [license decision](docs/LICENSING.md) stays with the owner. No public package-index upload is scheduled.
+
+## BTT MMS maintenance
+
+[Issue #15](https://github.com/khisanthax/Klipper-MCP/issues/15) covers native ViViD discovery, status, diagnostics and advertised commands. [Qualification](REVIEW_REPORT.md#36--mms-qualification) covers source and simulation. Keep RC5 active until owner approval. Compare future incident evidence during ordinary work. Physical actions stay under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).

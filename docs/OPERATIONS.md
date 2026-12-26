@@ -80,3 +80,21 @@ Start with the time of the event and the relevant printer. Ask for `diagnose` wi
 For example, an AFC lane index of zero can accompany a real jam. A zero error counter is routine. An upload failure is not evidence of filament loading. Klipper connection loss can affect several subsystems. Happy Hare gate assignment alone cannot establish whether filament moved. Keep the [Klipper communication notes](https://www.klipper3d.org/FAQ.html), [AFC project](https://github.com/AFCProject/AFC-Klipper-Add-On) and [Happy Hare operating sequence](https://github.com/moggieuk/Happy-Hare/wiki/Basic-Operation) separate when comparing evidence.
 
 If a script returns an unexpected response, preserve the original result and check printer state before deciding what to do next. The server makes no automatic retry. A changed profile can require a new read on the replacement connection.
+
+## BTT MMS and ViViD
+
+Development source after RC5. Start with `filament` for the target. The server recognizes native `mms` and numbered `mms slot` objects independently of AFC and Happy Hare. An AFC ViViD remains an AFC unit. When both stacks expose status, look for the additional `mms` entry.
+
+| Question | Read path |
+| --- | --- |
+| Which slot has filament? | Compare `lanes` in numeric order with inlet, gate, runout and outlet readings. Compare `selection` with the exit sensor and `feed_evidence`. Retain unknown readings. Spool IDs, numeric mapping and intended swap destinations describe assignments. |
+| Why is the change paused? | Check `attention`, `recovery`, `finish`, `cutter` and `purge`. Compare the physical slot reported by recovery with the commanded target. Check buffer warnings and selector and drive activity. These flags can occur during normal transitions. |
+| What happened earlier? | Use `history` to bound a job and `diagnose(topic="mms", since=..., before=...)` for MMS, ViViD and RFID evidence plus general errors. Use `toolchange` for wider path context. Current readings describe the observation time. |
+| Is drying active? | Read `dryer` and `telemetry`. Compare target, power, independent temperature and humidity channels, fan and MCU readings where exposed. Missing telemetry is unknown. |
+| Which features are available? | `filament(detail=true)` includes raw objects and `mms_commands` with section names, command groups, catalog time and source availability. A configured RFID section and an advertised RFID read command each provide different evidence. Neither confirms a readable tag. |
+
+Use `discover(kind="commands", search="^_?(MMS|VIVID)", refresh=true)` after software changes. Follow result offsets. Inspect a specific handler with `inspect_command(name="MMS_LOAD_SLOT")`. Check the loaded template or installed handler when arguments are unknown. Internal helpers and numeric aliases can vary by firmware.
+
+For an explicitly requested action use `control` with the exact advertised public name as `action` and its native arguments in `params`. For example a **simulated** request is `{"printer":"bench","action":"MMS_LOAD","params":{"SLOT":0}}`. Confirm the installed signature before use. Parameter names and values receive syntax checks. Firmware interprets their meaning. The server refreshes discovery before sending a single script. The existing `gcode` route still accepts arbitrary scripts. Inspect the current state before any decision about an uncertain outcome. Acknowledgement alone cannot establish motion, feed, cutter return, successful tag programming or safe drying.
+
+On RC5 use filtered discovery, `query_objects` for the named objects, `logs` with a matching pattern and `gcode` for authorized scripts. The new summaries and shortcuts require a separately approved update.
