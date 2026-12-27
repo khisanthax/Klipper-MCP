@@ -43,7 +43,7 @@ Use a single compact `fleet_status` for a fleet question. For one target supply 
 
 Choose a job from `history` first. Native Moonraker filtering requires a start later than `since` and an end earlier than `before`. **On installed RC4**, `diagnose` and `trends` inherit those filters. For a long print, set `since` one second before the job started and `before` just after its recorded end. Narrow `logs` separately if needed. An interrupted job can lack an end time. Do not invent one.
 
-**On RC5**, `diagnose` and `trends` include outcomes in `[since, before)` using one bounded page. With no upper bound, a job without an end can qualify by its start. Check `examined` and `invalid_times`. Use `history` with pagination for a larger sample. Time-filtered logs report `excluded_untimed` across the scanned rows before text filtering. An empty window does not rule out a fault.
+**On RC5 and RC6**, `diagnose` and `trends` include outcomes in `[since, before)` using one bounded page. With no upper bound, a job without an end can qualify by its start. Check `examined` and `invalid_times`. Use `history` with pagination for a larger sample. Time-filtered logs report `excluded_untimed` across the scanned rows before text filtering. An empty window does not rule out a fault.
 
 ## Configuration workflow
 
@@ -97,4 +97,4 @@ Use `discover(kind="commands", search="^_?(MMS|VIVID)", refresh=true)` after sof
 
 For an explicitly requested action use `control` with the exact advertised public name as `action` and its native arguments in `params`. For example a **simulated** request is `{"printer":"bench","action":"MMS_LOAD","params":{"SLOT":0}}`. Confirm the installed signature before use. Parameter names and values receive syntax checks. Firmware interprets their meaning. The server refreshes discovery before sending a single script. The existing `gcode` route still accepts arbitrary scripts. Inspect the current state before any decision about an uncertain outcome. Acknowledgement alone cannot establish motion, feed, cutter return, successful tag programming or safe drying.
 
-On RC5 use filtered discovery, `query_objects` for the named objects, `logs` with a matching pattern and `gcode` for authorized scripts. The new summaries and shortcuts are included in RC6.
+For rollback to RC5 use filtered discovery, `query_objects` for the named objects, `logs` with a matching pattern and `gcode` for authorized scripts. The new summaries and shortcuts are included in RC6.

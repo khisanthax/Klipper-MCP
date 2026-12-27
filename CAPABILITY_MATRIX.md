@@ -4,6 +4,10 @@
 
 **Evidence key.** Implemented means a code path exists. Simulated means this class of behavior was exercised against a test double or loopback server. Field read means an earlier local run observed data on real equipment. Public simulation is repeatable without hardware. Hardware writes, individual extension behavior and causal accuracy are unverified unless specifically recorded. Planned items have no adapter.
 
+## RC6 qualification
+
+The [RC6 preview](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.6) passed [Windows setup and rollback](REVIEW_REPORT.md#38--rc6-independent-windows-checks) and [read-only qualification](REVIEW_REPORT.md#40--rc6-deployment). Native MMS status, raw comparisons, grouped commands, inspection and incident evidence passed on one controller. Physical tests are separate. RC5 remains a recovery option.
+
 ## RC5 qualification
 
 [Pass 33](REVIEW_REPORT.md#33--operational-baseline) verified persistent Codex guidance through a fresh read-only session. Runtime evidence comes from the earlier live checks.
@@ -120,4 +124,4 @@ For a machine-specific inventory, follow [the test plan](TEST_PLAN.md). Local ev
 
 ## Native BTT MMS and ViViD
 
-[Development source](docs/OPERATIONS.md#btt-mms-and-vivid) extends filament, diagnose, discover and control within the same 18 interfaces. Read-only object and command discovery informed the schema. Grouping, extraction and MCP calls passed offline. Execution uses simulated responses only. Firmware variants, sensor polarity, RFID operations, motion, dryer and recovery acceptance remain open under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).
+[RC6](docs/OPERATIONS.md#btt-mms-and-vivid) extends filament, diagnose, discover and control within the same 18 interfaces. Read-only object and command discovery informed the schema. Slot comparisons, command discovery and diagnostics also passed live reads. Command dispatch used simulated responses only. Firmware variants, sensor polarity, RFID operations, motion, dryer and recovery acceptance remain open under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).

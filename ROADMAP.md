@@ -14,7 +14,7 @@ The approved objective is comprehensive local Klipper and Moonraker access throu
 
 ## Compatibility delivery
 
-[Release candidate 5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
+[Release candidate 6](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.6) is available with an offline Windows x64 installer, Python wheel, source package and checksums. [Start here](docs/QUICKSTART.md) or [review migration](docs/MIGRATION.md).
 
 | Completed issue | Qualification |
 | --- | --- |
@@ -35,7 +35,7 @@ Five real controllers and 18 tool interfaces were rechecked in [passes 24 and 25
 
 ## Maintenance priorities
 
-RC5 is the standing baseline for the verified deployment until an explicit change is approved. Public distribution remains a preview. These priorities guide triage during ordinary use. They do not initiate development.
+RC6 is the approved operational baseline. Keep verified RC5 recovery material. Public distribution remains a preview. These priorities guide triage during ordinary use. They do not initiate development.
 
 | Priority | Evidence or decision needed | Tracker |
 | --- | --- | --- |
@@ -58,4 +58,4 @@ Prioritize [#10](https://github.com/khisanthax/Klipper-MCP/issues/10). Verify na
 
 ## BTT MMS maintenance
 
-[Issue #15](https://github.com/khisanthax/Klipper-MCP/issues/15) covers native ViViD discovery, status, diagnostics and advertised commands. [Qualification](REVIEW_REPORT.md#36--mms-qualification) covers source and simulation. Keep RC5 active until owner approval. Compare future incident evidence during ordinary work. Physical actions stay under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).
+[Issue #15](https://github.com/khisanthax/Klipper-MCP/issues/15) covers native ViViD discovery, status, diagnostics and advertised commands. [Qualification](REVIEW_REPORT.md#36--mms-qualification) covers source and simulation. [RC6 field reads](REVIEW_REPORT.md#40--rc6-deployment) passed on a native controller. Complete the outstanding connection check when the existing endpoint is available. Compare future incident evidence during ordinary work. Physical actions stay under [#3](https://github.com/khisanthax/Klipper-MCP/issues/3).

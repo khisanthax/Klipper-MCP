@@ -2,9 +2,9 @@
 
 ## 1. Install on Windows
 
-[Download Klipper MCP for Windows x64](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/Klipper-MCP-1.0.0rc5-Windows-x64.exe) from [release candidate 5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5). The ZIP named Source code is for development. The setup includes Python, the graphical interface and all required runtime packages. You do not need to install Git, Python, pip or a compiler.
+[Download Klipper MCP for Windows x64](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.6/Klipper-MCP-1.0.0rc6-Windows-x64.exe) from [release candidate 6](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.6). The ZIP named Source code is for development. The setup includes Python, the graphical interface and all required runtime packages. You do not need to install Git, Python, pip or a compiler.
 
-The preview is unsigned. Check that the download came from the project release. To check integrity, open PowerShell in Downloads and run `Get-FileHash .\Klipper-MCP-1.0.0rc5-Windows-x64.exe`. Compare the SHA-256 value with the [release checksum file](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/SHA256SUMS.txt). If your computer blocks unsigned apps, follow your organization's policy.
+The preview is unsigned. Check that the download came from the project release. To check integrity, open PowerShell in Downloads and run `Get-FileHash .\Klipper-MCP-1.0.0rc6-Windows-x64.exe`. Compare the SHA-256 value with the [release checksum file](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.6/SHA256SUMS.txt). If your computer blocks unsigned apps, follow your organization's policy.
 
 Double-click setup, keep the default location and choose **Install**. Open **Klipper MCP** from the last screen or from the Start menu. It installs for your account. Existing users should [review migration](MIGRATION.md) before changing an existing registration.
 
@@ -64,4 +64,4 @@ A successful connection test does not save your edits. Choose **Save printer** b
 
 ## Already running RC4?
 
-Follow the [upgrade and rollback steps](MIGRATION.md#rc4-to-rc5) before opening setup. Close the entire AI application first. A new chat in an old application can keep an earlier server running. Keep your existing printer profiles and client registrations.
+Follow the [upgrade and rollback steps](MIGRATION.md#rc5-to-rc6) before opening setup. Close the entire AI application first. A new chat in an old application can keep an earlier server running. Keep your existing printer profiles and client registrations.

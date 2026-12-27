@@ -34,11 +34,15 @@ VS Code's editor API made a native call. Copilot chat remains open. Cursor disco
 - Generic raw APIs and SSH can return sensitive data. Text masking is partial. Keep results in ignored storage.
 - No project software license has been approved. See [provenance](THIRD_PARTY.md).
 
-The [published x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) is unsigned. Shell integration, signed-in desktop AI chat and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
+The [published x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.6) is unsigned. Shell integration, signed-in desktop AI chat and cloud model behavior still need acceptance. The CLI is tested from a wheel. There is no approved PyPI publication or project license.
 
 A previously skipped second Tk test on Windows was resolved with one shared Tk interpreter. On Linux without a display, GUI tests still skip. The [setup guide](docs/QUICKSTART.md) documents unsigned distribution and optional SSH requirements.
 
 The [migration guide](docs/MIGRATION.md) covers known literal history defaults. Customized predecessor code or unresolved history routes may need review. The rehearsal leaves the active installation in place. After an authorized switch, previously opened clients can retain old server processes. Fully quit them and reopen before writing. [Field audit](REVIEW_REPORT.md#23--rc4-post-installation-field-audit). The CLI has passed isolated wheel tests on Windows, macOS and Ubuntu.
+
+## RC6 field coverage
+
+[RC6](REVIEW_REPORT.md#40--rc6-deployment) reproduced an existing network timeout on one profile. Its actual controller state remains unknown until the endpoint can be reached. Scope a fresh fleet_status to that target once online. Fully exit old hosts before writes. Use the [RC5 rollback procedure](docs/MIGRATION.md#rc5-to-rc6) if required.
 
 ## Native MMS coverage
 

@@ -2,6 +2,10 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-26T19:18-05:00 · Pass 40 · RC6 deployment and rollback
+
+Published [996ca0a](https://github.com/khisanthax/Klipper-MCP/commit/996ca0a77b798ae96fa0d92479a29f1aca68035c) and checked all four anonymous downloads. [Review](REVIEW_REPORT.md#40--rc6-deployment) records the initial comparison, registration and probe errors and successful corrections. Native read calls verified [MMS #15](https://github.com/khisanthax/Klipper-MCP/issues/15) after setup. Public workflows passed on all three systems. Updated CAPABILITY_MATRIX.md, KNOWN_ISSUES.md, ROADMAP.md, README.md and download guides. Prior data and rollback material verified. One prior endpoint timeout still limits acceptance. Next confirm connectivity once available. [Release work #6](https://github.com/khisanthax/Klipper-MCP/issues/6) and [supervised hardware #3](https://github.com/khisanthax/Klipper-MCP/issues/3) remain separate.
+
 ## 2026-12-26T19:12-05:00 · Pass 39 · RC6 read checks
 
 From 4f67a7c, checked slot and accessory evidence and reconciled command groups after correcting a probe argument. [Review](REVIEW_REPORT.md#39--rc6-read-only-staging) records the pre-existing connectivity gap. README.md and docs/OPERATIONS.md distinguish versions. Next verify published packages and fresh-session routing under [#6](https://github.com/khisanthax/Klipper-MCP/issues/6).

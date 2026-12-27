@@ -1,14 +1,14 @@
 # Klipper MCP
 
-**[Download Windows x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/Klipper-MCP-1.0.0rc5-Windows-x64.exe)** · [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/klipper_fleet_mcp-1.0.0rc5-py3-none-any.whl) · [SHA-256 checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.5/SHA256SUMS.txt)
+**[Download Windows x64 installer](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.6/Klipper-MCP-1.0.0rc6-Windows-x64.exe)** · [Python wheel](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.6/klipper_fleet_mcp-1.0.0rc6-py3-none-any.whl) · [SHA-256 checksums](https://github.com/khisanthax/Klipper-MCP/releases/download/v1.0.0-rc.6/SHA256SUMS.txt)
 
-[Windows setup and first printer](docs/QUICKSTART.md) · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility) · [RC5 qualification](REVIEW_REPORT.md#28--regression-and-rc4-migration-readiness) · [RC4 upgrade and rollback](docs/MIGRATION.md#rc4-to-rc5)
+[Windows setup and first printer](docs/QUICKSTART.md) · [Downloads](https://github.com/khisanthax/Klipper-MCP/releases) · [Native client checks](CAPABILITY_MATRIX.md#ai-client-compatibility) · [RC6 qualification](REVIEW_REPORT.md#40--rc6-deployment) · [RC5 upgrade and rollback](docs/MIGRATION.md#rc5-to-rc6)
 
 [![Simulation and repository checks](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml/badge.svg)](https://github.com/khisanthax/Klipper-MCP/actions/workflows/test.yml)
 
 Run one local MCP server for multiple Klipper printers. Your MCP client can inspect a loaded macro, trace its includes, compare printer settings, gather failure evidence, manage files and send commands through Moonraker. Optional SSH profiles cover host operations.
 
-**[Release candidate 1.0.0-rc.5](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
+**[Release candidate 1.0.0-rc.6](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.6) · 18 tools.** The simulator exercises write paths. Previous field checks covered read operations. Physical-control acceptance remains open. This repository is independent of Klippy Assistant.
 
 | Start here | Implementation | Review and release |
 | --- | --- | --- |
@@ -104,4 +104,4 @@ The public history starts from a reviewed source snapshot. Deployment history, m
 
 ## Native BTT MMS for ViViD
 
-The [RC6 candidate](docs/OPERATIONS.md#btt-mms-and-vivid) adds slot and sensor readings, tool mapping, recovery, buffer, cutter and dryer diagnostics, plus command discovery and dispatch through existing tools. The RC5 download predates this work.
+The [RC6 candidate](docs/OPERATIONS.md#btt-mms-and-vivid) adds slot and sensor readings, tool mapping, recovery, buffer, cutter and dryer diagnostics, plus command discovery and dispatch through existing tools.
