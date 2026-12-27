@@ -1,4 +1,4 @@
-"""Rehearse RC4 to the current Windows build and back in one disposable installation."""
+"""Rehearse RC5 to the current Windows build and back in one disposable installation."""
 
 import argparse
 import asyncio
@@ -15,7 +15,7 @@ from scripts.demo import run
 from scripts.windows import VERSION
 from scripts.windows_check import install
 
-RC4_SHA256 = "04adae71cf6cdda95d2fbae5988f6c65bf6746881964751bc7fadb8d7e7da838"
+RC5_SHA256 = "a96460005f26d3a086d98e24b82d1cfc04b23e17d73870e4a88adf7731459d87"
 
 
 def uninstall(dest):
@@ -25,8 +25,8 @@ def uninstall(dest):
 
 
 def check(previous):
-    if hashlib.sha256(previous.read_bytes()).hexdigest() != RC4_SHA256:
-        raise ValueError("Expected the published RC4 Windows setup")
+    if hashlib.sha256(previous.read_bytes()).hexdigest() != RC5_SHA256:
+        raise ValueError("Expected the published RC5 Windows setup")
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         dest = home / "Isolated installation"
@@ -95,17 +95,17 @@ def check(previous):
         )
         assert json.loads(settings.read_bytes())["theme"] == "light"
         saved = {p: p.read_bytes() for p in (profiles, backup / "index.json", settings)}
-        verify("1.0.0rc4")
+        verify("1.0.0rc5")
         install(dest)
         verify(VERSION)
         uninstall(dest)
         install(dest, previous)
-        verify("1.0.0rc4")
+        verify("1.0.0rc5")
         uninstall(dest)
         assert all(p.read_bytes() == content for p, content in saved.items())
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("previous", type=Path, help="Verified RC4 Windows setup")
+    parser.add_argument("previous", type=Path, help="Verified RC5 Windows setup")
     check(parser.parse_args().previous.resolve())

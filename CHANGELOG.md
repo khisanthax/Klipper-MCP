@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.6 · BTT MMS and ViViD preview · 2026-12-26
+
+- Recognize native MMS slots, sensor readings, swap mapping, recovery, cutter, buffer, drive and dryer evidence. Use [filament and diagnose](docs/OPERATIONS.md#btt-mms-and-vivid) for read-only inspection.
+- Group advertised commands and check availability before control dispatch. Retain all 18 tools. Commands may move hardware, heat or change tags. Physical acceptance remains open.
+- Retain external profiles. Windows setup removes known RC5 distribution metadata during upgrades. See [migration and rollback](docs/MIGRATION.md#rc5-to-rc6). Unsigned preview.
+
 ## 1.0.0-rc.5 · Incident reporting and discovery preview · 2026-12-12
 
 [Downloads and checksums](https://github.com/khisanthax/Klipper-MCP/releases/tag/v1.0.0-rc.5) · [Upgrade and rollback](docs/MIGRATION.md#rc4-to-rc5)

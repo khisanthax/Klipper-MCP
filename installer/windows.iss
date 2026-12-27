@@ -22,7 +22,7 @@ UninstallDisplayIcon={app}\pythonw.exe
 [Files]
 Source: "{#Payload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 [InstallDelete]
-; The RC4 wheel's metadata would otherwise still advertise RC4 to Python.
+; Remove only known files from earlier wheel metadata during an upgrade.
 #define Prior "klipper_fleet_mcp-1.0.0rc4.dist-info"
 Type: files; Name: "{app}\{#Prior}\METADATA"
 Type: files; Name: "{app}\{#Prior}\RECORD"
@@ -30,6 +30,13 @@ Type: files; Name: "{app}\{#Prior}\entry_points.txt"
 Type: files; Name: "{app}\{#Prior}\top_level.txt"
 Type: files; Name: "{app}\{#Prior}\WHEEL"
 Type: dirifempty; Name: "{app}\{#Prior}"
+#define Previous "klipper_fleet_mcp-1.0.0rc5.dist-info"
+Type: files; Name: "{app}\{#Previous}\METADATA"
+Type: files; Name: "{app}\{#Previous}\RECORD"
+Type: files; Name: "{app}\{#Previous}\entry_points.txt"
+Type: files; Name: "{app}\{#Previous}\top_level.txt"
+Type: files; Name: "{app}\{#Previous}\WHEEL"
+Type: dirifempty; Name: "{app}\{#Previous}"
 [Icons]
 Name: "{group}\Klipper MCP"; Filename: "{app}\pythonw.exe"; Parameters: "-B -m installer"; WorkingDir: "{app}"
 [Run]

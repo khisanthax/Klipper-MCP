@@ -104,4 +104,4 @@ The public history starts from a reviewed source snapshot. Deployment history, m
 
 ## Native BTT MMS for ViViD
 
-The [development version](docs/OPERATIONS.md#btt-mms-and-vivid) adds slot and sensor readings, tool mapping, recovery, buffer, cutter and dryer diagnostics, plus command discovery and dispatch through existing tools. The RC5 download predates this work.
+The [RC6 candidate](docs/OPERATIONS.md#btt-mms-and-vivid) adds slot and sensor readings, tool mapping, recovery, buffer, cutter and dryer diagnostics, plus command discovery and dispatch through existing tools. The RC5 download predates this work.

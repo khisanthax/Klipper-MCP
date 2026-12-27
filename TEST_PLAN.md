@@ -98,7 +98,7 @@ For an authorized field audit use the [read workflows](docs/OPERATIONS.md#read-w
 
 ## Windows upgrade rehearsal
 
-Build in a fresh clone with one installer in `dist`. Run `python -m scripts.windows_check` for clean setup. Then run `python -m scripts.upgrade_check "PATH_TO_RC4_SETUP"`. The test pins the RC4 setup checksum, registers a temporary client, upgrades in place, uninstalls the candidate and reinstalls RC4. At each stage require one matching package version, the saved command, intact profile, backup index and unrelated settings, 18 tools and both simulated printer states. These unattended checks use isolated paths and omit Start menu and uninstall registry changes.
+Build in a fresh clone with one installer in `dist`. Run `python -m scripts.windows_check` for clean setup. Then run `python -m scripts.upgrade_check "PATH_TO_RC5_SETUP"`. The test pins the RC5 setup checksum, registers a temporary client, upgrades in place, uninstalls the candidate and reinstalls RC5. At each stage require one matching package version, the saved command, intact profile, backup index and unrelated settings, 18 tools and both simulated printer states. These unattended checks use isolated paths and omit Start menu and uninstall registry changes.
 
 ## MMS regression
 

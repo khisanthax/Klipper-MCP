@@ -2,6 +2,18 @@
 
 Newest entries come first. Times are Eastern with UTC offsets. Historical entries preserve the original results using sanitized descriptions and recorded commit times. The earlier identifiers describe the predecessor work only. The public source starts with a separate initial commit. For an entry in its own commit, use [file history](https://github.com/khisanthax/Klipper-MCP/commits/main/LOGBOOK.md) to find the recording revision.
 
+## 2026-12-26T19:12-05:00 · Pass 39 · RC6 read checks
+
+From 4f67a7c, checked slot and accessory evidence and reconciled command groups after correcting a probe argument. [Review](REVIEW_REPORT.md#39--rc6-read-only-staging) records the pre-existing connectivity gap. README.md and docs/OPERATIONS.md distinguish versions. Next verify published packages and fresh-session routing under [#6](https://github.com/khisanthax/Klipper-MCP/issues/6).
+
+## 2026-12-26T19:12-05:00 · Pass 38 · Windows checks
+
+From 4f67a7c, verified clean, repeat, upgrade and rollback with isolated clients. Fixed the test environment after a missing uvx executable. Windows passed 226 tests, demo, soak and package checks. Updated TEST_PLAN.md and docs/MIGRATION.md. Next check [native MMS](https://github.com/khisanthax/Klipper-MCP/issues/15) with authorized observations.
+
+## 2026-12-26T19:12-05:00 · Pass 37 · Package RC6
+
+After 4f67a7c, updated pyproject.toml, CHANGELOG.md, installer/windows.iss and scripts/upgrade_check.py for [MMS #15](https://github.com/khisanthax/Klipper-MCP/issues/15). Corrected the test-plan edit. Built the offline package and both Python archives. Next check rollback under [#6](https://github.com/khisanthax/Klipper-MCP/issues/6).
+
 ## 2026-12-26T18:51-05:00 · Pass 36 · MMS qualification
 
 After 50e57e0, checked 114 advertised names and replayed object field layouts with synthetic values. Loopback invocation passed. Windows passed 226 tests, the demo and 100 mixed calls. Updated README.md, CAPABILITY_MATRIX.md, TEST_PLAN.md and [review](REVIEW_REPORT.md#36--mms-qualification). Next compare [#15](https://github.com/khisanthax/Klipper-MCP/issues/15) during authorized field use. RC5 stays active.
